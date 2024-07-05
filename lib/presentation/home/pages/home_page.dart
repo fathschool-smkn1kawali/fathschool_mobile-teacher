@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -49,6 +50,7 @@ class _HomePageState extends State<HomePage> {
     _initializeFaceEmbedding();
     context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
     context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
+    context.read<IsQredinBloc>().add(const IsQredinEvent.isQredin());
     _requestPermission();
   }
 
@@ -94,7 +96,7 @@ class _HomePageState extends State<HomePage> {
     _startListeningToPositionStream();
     _fetchUserName();
     _updateTime();
-}
+  }
 
   Future<void> _startListeningToPositionStream() async {
     _positionStreamSubscription = Geolocator.getPositionStream().listen(
@@ -118,25 +120,25 @@ class _HomePageState extends State<HomePage> {
   Future<void> _fetchUserName() async {
     final authData = await AuthLocalDatasource().getAuthData();
     setState(() {
-      _userName = authData?.user?.name?? 'Hello, Chopper Sensei';
+      _userName = authData?.user?.name ?? 'Hello, Chopper Sensei';
     });
   }
 
-Future<void> _refreshData() async {
-  _initializeFaceEmbedding();
-  context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
-  context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
-  await _startListeningToPositionStream();
-  await _fetchUserName();
-  await  _requestPermission();
-}
+  Future<void> _refreshData() async {
+    _initializeFaceEmbedding();
+    context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
+    context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
+    context.read<IsQredinBloc>().add(const IsQredinEvent.isQredin());
+    await _startListeningToPositionStream();
+    await _fetchUserName();
+    await _requestPermission();
+  }
 
   @override
   void dispose() {
     _positionStreamSubscription.cancel();
     super.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
@@ -146,11 +148,10 @@ Future<void> _refreshData() async {
         child: SingleChildScrollView(
           child: Container(
             decoration: const BoxDecoration(
-            image: DecorationImage(
+                image: DecorationImage(
               image: AssetImage("assets/images/bg_color.png"),
               fit: BoxFit.cover,
-              )
-          ),
+            )),
             child: Container(
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
@@ -222,50 +223,52 @@ Future<void> _refreshData() async {
                           ),
                         ),
                         const SpaceHeight(6.0),
-                       BlocBuilder<GetSchoolBloc, GetSchoolState>(
-                        builder: (context, state) {
-                          final latitudePoint = state.maybeWhen(
-                            orElse: () => 0.0,
-                            success: (data) => double.parse(data.latitude!),
-                          );
-                          final longitudePoint = state.maybeWhen(
-                            orElse: () => 0.0,
-                            success: (data) => double.parse(data.longtitude!),
-                          );
-            
-                           final radiusPoint = state.maybeWhen(
-                            orElse: () => 0.0,
-                            success: (data) => double.parse(data.radius!),
-                          );
-            
-                          final distanceKm = RadiusCalculate.calculateDistance(
-                            _latitude?? 0.0,
-                            _longitude?? 0.0,
-                            latitudePoint,
-                            longitudePoint,
-                          );
-            
-                           final formattedDistance = distanceKm.toStringAsFixed(2);
-            
-                          if (distanceKm <= radiusPoint) {
-                            return const Text(
-                              'Kamu berada di jangkauan absensi',
-                              style: TextStyle(
-                                color: AppColors.green,
-                                fontSize: 12.0,
-                              ),
+                        BlocBuilder<GetSchoolBloc, GetSchoolState>(
+                          builder: (context, state) {
+                            final latitudePoint = state.maybeWhen(
+                              orElse: () => 0.0,
+                              success: (data) => double.parse(data.latitude!),
                             );
-                          } else {
-                            return Text(
-                              'Kamu berada di luar jangkauan absensi sejauh $formattedDistance KM',
-                              style: const TextStyle(
-                                color: AppColors.grey,
-                                fontSize: 12.0,
-                              ),
+                            final longitudePoint = state.maybeWhen(
+                              orElse: () => 0.0,
+                              success: (data) => double.parse(data.longtitude!),
                             );
-                          }
-                        },
-                      ),
+
+                            final radiusPoint = state.maybeWhen(
+                              orElse: () => 0.0,
+                              success: (data) => double.parse(data.radius!),
+                            );
+
+                            final distanceKm =
+                                RadiusCalculate.calculateDistance(
+                              _latitude ?? 0.0,
+                              _longitude ?? 0.0,
+                              latitudePoint,
+                              longitudePoint,
+                            );
+
+                            final formattedDistance =
+                                distanceKm.toStringAsFixed(2);
+
+                            if (distanceKm <= radiusPoint) {
+                              return const Text(
+                                'Kamu berada di jangkauan absensi',
+                                style: TextStyle(
+                                  color: AppColors.green,
+                                  fontSize: 12.0,
+                                ),
+                              );
+                            } else {
+                              return Text(
+                                'Kamu berada di luar jangkauan absensi sejauh $formattedDistance KM',
+                                style: const TextStyle(
+                                  color: AppColors.grey,
+                                  fontSize: 12.0,
+                                ),
+                              );
+                            }
+                          },
+                        ),
                         const SpaceHeight(6.0),
                         BlocBuilder<GetSchoolBloc, GetSchoolState>(
                           builder: (context, state) {
@@ -277,7 +280,7 @@ Future<void> _refreshData() async {
                               orElse: () => "00:00",
                               success: (data) => data.timeOut,
                             );
-                    
+
                             return Text(
                               '${timeInString ?? 'N/A'} - ${timeOutString ?? 'N/A'}',
                               style: const TextStyle(
@@ -287,8 +290,6 @@ Future<void> _refreshData() async {
                             );
                           },
                         ),
-                    
-                    
                       ],
                     ),
                   ),
@@ -296,7 +297,8 @@ Future<void> _refreshData() async {
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: GridView(
-                      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 3,
                         crossAxisSpacing: 16.0,
                         mainAxisSpacing: 16.0,
@@ -314,12 +316,13 @@ Future<void> _refreshData() async {
                               orElse: () => 0.0,
                               success: (data) => double.parse(data.longtitude!),
                             );
-                    
+
                             final radiusPoint = state.maybeWhen(
                               orElse: () => 0.0,
                               success: (data) => double.parse(data.radius!),
                             );
-                            return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
+                            return BlocConsumer<IsCheckedinBloc,
+                                IsCheckedinState>(
                               listener: (context, state) {
                                 //
                               },
@@ -328,56 +331,60 @@ Future<void> _refreshData() async {
                                   orElse: () => false,
                                   success: (data) => data.isCheckedin,
                                 );
-                    
+
                                 return MenuButton(
                                   label: 'Datang',
                                   iconPath: Assets.icons.menu.datang.path,
                                   onPressed: () async {
                                     // Deteksi lokasi palsu
-                    
+
                                     // masuk page checkin
-                    
+
                                     final distanceKm =
                                         RadiusCalculate.calculateDistance(
                                             _latitude ?? 0.0,
                                             _longitude ?? 0.0,
                                             latitudePoint,
                                             longitudePoint);
-                    
+
                                     final position =
                                         await Geolocator.getCurrentPosition();
-                    
+
                                     if (position.isMocked) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
-                                          content:
-                                              Text('Anda menggunakan lokasi palsu'),
+                                          content: Text(
+                                              'Anda menggunakan lokasi palsu'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                       return;
                                     }
-                    
+
                                     if (distanceKm > radiusPoint) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
-                                          content:
-                                              Text('Anda diluar jangkauan absen'),
+                                          content: Text(
+                                              'Anda diluar jangkauan absen'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                       return;
                                     }
-                    
+
                                     if (isCheckin) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
                                           content: Text('Anda sudah checkin'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                     } else {
-                                      context.push(const AttendanceCheckinPage());
+                                      context
+                                          .push(const AttendanceCheckinPage());
                                     }
                                   },
                                 );
@@ -395,12 +402,13 @@ Future<void> _refreshData() async {
                               orElse: () => 0.0,
                               success: (data) => double.parse(data.longtitude!),
                             );
-                    
+
                             final radiusPoint = state.maybeWhen(
                               orElse: () => 0.0,
                               success: (data) => double.parse(data.radius!),
                             );
-                            return BlocBuilder<IsCheckedinBloc, IsCheckedinState>(
+                            return BlocBuilder<IsCheckedinBloc,
+                                IsCheckedinState>(
                               builder: (context, state) {
                                 final isCheckout = state.maybeWhen(
                                   orElse: () => false,
@@ -422,46 +430,51 @@ Future<void> _refreshData() async {
                                             longitudePoint);
                                     final position =
                                         await Geolocator.getCurrentPosition();
-                    
+
                                     if (position.isMocked) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
-                                          content:
-                                              Text('Anda menggunakan lokasi palsu'),
+                                          content: Text(
+                                              'Anda menggunakan lokasi palsu'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                       return;
                                     }
-                    
+
                                     print('jarak radius:  $distanceKm');
-                    
+
                                     if (distanceKm > radiusPoint) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
-                                          content:
-                                              Text('Anda diluar jangkauan absen'),
+                                          content: Text(
+                                              'Anda diluar jangkauan absen'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                       return;
                                     }
                                     if (!isCheckIn) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
                                           content: Text('Anda belum checkin'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                     } else if (isCheckout) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
                                           content: Text('Anda sudah checkout'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                     } else {
-                                      context.push(const AttendanceCheckoutPage());
+                                      context
+                                          .push(const AttendanceCheckoutPage());
                                     }
                                   },
                                 );
@@ -476,182 +489,71 @@ Future<void> _refreshData() async {
                             context.push(const HistoryPage());
                           },
                         ),
-                        // BlocBuilder<GetSchoolBloc, GetSchoolState>(
-                        //   builder: (context, state) {
-                        //     final latitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.latitude!),
-                        //     );
-                        //     final longitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.longtitude!),
-                        //     );
-                    
-                        //     final radiusPoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.radius!),
-                        //     );
-                        //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
-                        //       listener: (context, state) {
-                        //         //
-                        //       },
-                        //       builder: (context, state) {
-                        //         final isCheckin = state.maybeWhen(
-                        //           orElse: () => false,
-                        //           success: (data) => data.isCheckedin,
-                        //         );
-                    
-                        //         return MenuButton(
-                        //           label: 'Masuk',
-                        //           iconPath: Assets.icons.menu.masuk.path,
-                        //           onPressed: () async {
-                        //             // Deteksi lokasi palsu
-                    
-                        //             // masuk page checkin
-                    
-                        //             final distanceKm =
-                        //                 RadiusCalculate.calculateDistance(
-                        //                     _latitude ?? 0.0,
-                        //                     _longitude ?? 0.0,
-                        //                     latitudePoint,
-                        //                     longitudePoint);
-                    
-                        //             final position =
-                        //                 await Geolocator.getCurrentPosition();
-                    
-                        //             if (position.isMocked) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda menggunakan lokasi palsu'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-                    
-                        //             if (distanceKm > radiusPoint) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda diluar jangkauan absen'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-                    
-                        //             // if (isCheckin) {
-                        //             //   ScaffoldMessenger.of(context).showSnackBar(
-                        //             //     const SnackBar(
-                        //             //       content: Text('Anda sudah checkin'),
-                        //             //       backgroundColor: AppColors.red,
-                        //             //     ),
-                        //             //   );
-                        //             // } else {
-                        //               context.push(QRInPage());
-                        //             // }
-                        //           },
-                        //         );
-                        //       },
-                        //     );
-                        //   },
-                        // ),
-                        // BlocBuilder<GetSchoolBloc, GetSchoolState>(
-                        //   builder: (context, state) {
-                        //     final latitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.latitude!),
-                        //     );
-                        //     final longitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.longtitude!),
-                        //     );
-                    
-                        //     final radiusPoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.radius!),
-                        //     );
-                        //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
-                        //       listener: (context, state) {
-                        //         //
-                        //       },
-                        //       builder: (context, state) {
-                        //         final isCheckin = state.maybeWhen(
-                        //           orElse: () => false,
-                        //           success: (data) => data.isCheckedin,
-                        //         );
-                    
-                        //         return MenuButton(
-                        //           label: 'Keluar',
-                        //           iconPath: Assets.icons.menu.keluar.path,
-                        //           onPressed: () async {
-                        //             // Deteksi lokasi palsu
-                    
-                        //             // masuk page checkin
-                    
-                        //             final distanceKm =
-                        //                 RadiusCalculate.calculateDistance(
-                        //                     _latitude ?? 0.0,
-                        //                     _longitude ?? 0.0,
-                        //                     latitudePoint,
-                        //                     longitudePoint);
-                    
-                        //             final position =
-                        //                 await Geolocator.getCurrentPosition();
-                    
-                        //             if (position.isMocked) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda menggunakan lokasi palsu'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-                    
-                        //             if (distanceKm > radiusPoint) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda diluar jangkauan absen'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-                    
-                        //             // if (isCheckin) {
-                        //             //   ScaffoldMessenger.of(context).showSnackBar(
-                        //             //     const SnackBar(
-                        //             //       content: Text('Anda sudah checkin'),
-                        //             //       backgroundColor: AppColors.red,
-                        //             //     ),
-                        //             //   );
-                        //             // } else {
-                        //               context.push(QROutPage());
-                        //             // }
-                        //           },
-                        //         );
-                        //       },
-                        //     );
-                        //   },
-                        // ),
-                         MenuButton(
-                          label: 'Masuk',
-                          iconPath: Assets.icons.menu.masuk.path,
-                          onPressed: () {
-                            context.push(QRInPage());
-                          },
-                        ),
-                        MenuButton(
-                          label: 'Keluar',
-                          iconPath: Assets.icons.menu.keluar.path,
-                          onPressed: () {
-                            context.push(QROutPage());
-                          },
-                        ),
+BlocConsumer<IsQredinBloc, IsQredinState>(
+  listener: (context, state) {},
+  builder: (context, state) {
+    final isCheckin = state.maybeWhen(
+      orElse: () => false,
+      success: (data) => data.isCheckedin,
+    );
+
+    return MenuButton(
+      label: 'Masuk',
+      iconPath: Assets.icons.menu.masuk.path,
+      onPressed: () {
+        if (isCheckin) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Anda sudah melakukan QR In'),
+              backgroundColor: AppColors.red,
+            ),
+          );
+        } else {
+          context.push(QRInPage());
+        }
+      },
+    );
+  },
+),
+
+BlocConsumer<IsQredinBloc, IsQredinState>(
+  listener: (context, state) {},
+  builder: (context, state) {
+    final isCheckin = state.maybeWhen(
+      orElse: () => false,
+      success: (data) => data.isCheckedin,
+    );
+    final isCheckout = state.maybeWhen(
+      orElse: () => false,
+      success: (data) => data.isCheckedout,
+    );
+
+    return MenuButton(
+      label: 'Keluar',
+      iconPath: Assets.icons.menu.keluar.path,
+      onPressed: () {
+        if (!isCheckin) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Anda belum melakukan QR In'),
+              backgroundColor: AppColors.red,
+            ),
+          );
+        } else if (isCheckout) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(
+              content: Text('Anda sudah melakukan QR Out'),
+              backgroundColor: AppColors.red,
+            ),
+          );
+        } else {
+          context.push(QROutPage());
+        }
+      },
+    );
+  },
+),
+
                         MenuButton(
                           label: 'Riwayat Siswa',
                           iconPath: Assets.icons.menu.riwayat.path,
@@ -691,7 +593,7 @@ Future<void> _refreshData() async {
                           label: 'Info Siswa',
                           iconPath: Assets.icons.menu.info.path,
                           onPressed: () {
-                             context.push(const ClassInfoPage());
+                            context.push(const ClassInfoPage());
                           },
                         ),
                       ],
@@ -713,13 +615,15 @@ Future<void> _refreshData() async {
                               builder: (context, state) {
                                 final latitudePoint = state.maybeWhen(
                                   orElse: () => 0.0,
-                                  success: (data) => double.parse(data.latitude!),
+                                  success: (data) =>
+                                      double.parse(data.latitude!),
                                 );
                                 final longitudePoint = state.maybeWhen(
                                   orElse: () => 0.0,
-                                  success: (data) => double.parse(data.longtitude!),
+                                  success: (data) =>
+                                      double.parse(data.longtitude!),
                                 );
-                    
+
                                 final radiusPoint = state.maybeWhen(
                                   orElse: () => 0.0,
                                   success: (data) => double.parse(data.radius!),
@@ -732,47 +636,52 @@ Future<void> _refreshData() async {
                                             _longitude ?? 0.0,
                                             latitudePoint,
                                             longitudePoint);
-                    
+
                                     final position =
                                         await Geolocator.getCurrentPosition();
-                    
+
                                     if (position.isMocked) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
-                                          content:
-                                              Text('Anda menggunakan lokasi palsu'),
+                                          content: Text(
+                                              'Anda menggunakan lokasi palsu'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                       return;
                                     }
-                    
+
                                     print('jarak radius:  $distanceKm');
-                    
+
                                     if (distanceKm > radiusPoint) {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
-                                          content:
-                                              Text('Anda diluar jangkauan absen'),
+                                          content: Text(
+                                              'Anda diluar jangkauan absen'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                       return;
                                     }
-                    
+
                                     if (!isCheckIn) {
-                                      context.push(const AttendanceCheckinPage());
+                                      context
+                                          .push(const AttendanceCheckinPage());
                                     } else if (!isCheckout) {
-                                      context.push(const AttendanceCheckoutPage());
+                                      context
+                                          .push(const AttendanceCheckoutPage());
                                     } else {
-                                      ScaffoldMessenger.of(context).showSnackBar(
+                                      ScaffoldMessenger.of(context)
+                                          .showSnackBar(
                                         const SnackBar(
                                           content: Text('Anda sudah checkout'),
                                           backgroundColor: AppColors.red,
                                         ),
                                       );
                                     }
-                    
+
                                     // context.push(const SettingPage());
                                   },
                                   label: 'Attendance Using Face ID',
@@ -797,7 +706,8 @@ Future<void> _refreshData() async {
                                     const SizedBox(
                                       width: 60.0,
                                       height: 8.0,
-                                      child: Divider(color: AppColors.lightSheet),
+                                      child:
+                                          Divider(color: AppColors.lightSheet),
                                     ),
                                     const CloseButton(),
                                     const Center(
@@ -852,3 +762,167 @@ Future<void> _refreshData() async {
     );
   }
 }
+
+
+            // BlocBuilder<GetSchoolBloc, GetSchoolState>(
+                        //   builder: (context, state) {
+                        //     final latitudePoint = state.maybeWhen(
+                        //       orElse: () => 0.0,
+                        //       success: (data) => double.parse(data.latitude!),
+                        //     );
+                        //     final longitudePoint = state.maybeWhen(
+                        //       orElse: () => 0.0,
+                        //       success: (data) => double.parse(data.longtitude!),
+                        //     );
+
+                        //     final radiusPoint = state.maybeWhen(
+                        //       orElse: () => 0.0,
+                        //       success: (data) => double.parse(data.radius!),
+                        //     );
+                        //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
+                        //       listener: (context, state) {
+                        //         //
+                        //       },
+                        //       builder: (context, state) {
+                        //         final isCheckin = state.maybeWhen(
+                        //           orElse: () => false,
+                        //           success: (data) => data.isCheckedin,
+                        //         );
+
+                        //         return MenuButton(
+                        //           label: 'Masuk',
+                        //           iconPath: Assets.icons.menu.masuk.path,
+                        //           onPressed: () async {
+                        //             // Deteksi lokasi palsu
+
+                        //             // masuk page checkin
+
+                        //             final distanceKm =
+                        //                 RadiusCalculate.calculateDistance(
+                        //                     _latitude ?? 0.0,
+                        //                     _longitude ?? 0.0,
+                        //                     latitudePoint,
+                        //                     longitudePoint);
+
+                        //             final position =
+                        //                 await Geolocator.getCurrentPosition();
+
+                        //             if (position.isMocked) {
+                        //               ScaffoldMessenger.of(context).showSnackBar(
+                        //                 const SnackBar(
+                        //                   content:
+                        //                       Text('Anda menggunakan lokasi palsu'),
+                        //                   backgroundColor: AppColors.red,
+                        //                 ),
+                        //               );
+                        //               return;
+                        //             }
+
+                        //             if (distanceKm > radiusPoint) {
+                        //               ScaffoldMessenger.of(context).showSnackBar(
+                        //                 const SnackBar(
+                        //                   content:
+                        //                       Text('Anda diluar jangkauan absen'),
+                        //                   backgroundColor: AppColors.red,
+                        //                 ),
+                        //               );
+                        //               return;
+                        //             }
+
+                        //             // if (isCheckin) {
+                        //             //   ScaffoldMessenger.of(context).showSnackBar(
+                        //             //     const SnackBar(
+                        //             //       content: Text('Anda sudah checkin'),
+                        //             //       backgroundColor: AppColors.red,
+                        //             //     ),
+                        //             //   );
+                        //             // } else {
+                        //               context.push(QRInPage());
+                        //             // }
+                        //           },
+                        //         );
+                        //       },
+                        //     );
+                        //   },
+                        // ),
+                        // BlocBuilder<GetSchoolBloc, GetSchoolState>(
+                        //   builder: (context, state) {
+                        //     final latitudePoint = state.maybeWhen(
+                        //       orElse: () => 0.0,
+                        //       success: (data) => double.parse(data.latitude!),
+                        //     );
+                        //     final longitudePoint = state.maybeWhen(
+                        //       orElse: () => 0.0,
+                        //       success: (data) => double.parse(data.longtitude!),
+                        //     );
+
+                        //     final radiusPoint = state.maybeWhen(
+                        //       orElse: () => 0.0,
+                        //       success: (data) => double.parse(data.radius!),
+                        //     );
+                        //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
+                        //       listener: (context, state) {
+                        //         //
+                        //       },
+                        //       builder: (context, state) {
+                        //         final isCheckin = state.maybeWhen(
+                        //           orElse: () => false,
+                        //           success: (data) => data.isCheckedin,
+                        //         );
+
+                        //         return MenuButton(
+                        //           label: 'Keluar',
+                        //           iconPath: Assets.icons.menu.keluar.path,
+                        //           onPressed: () async {
+                        //             // Deteksi lokasi palsu
+
+                        //             // masuk page checkin
+
+                        //             final distanceKm =
+                        //                 RadiusCalculate.calculateDistance(
+                        //                     _latitude ?? 0.0,
+                        //                     _longitude ?? 0.0,
+                        //                     latitudePoint,
+                        //                     longitudePoint);
+
+                        //             final position =
+                        //                 await Geolocator.getCurrentPosition();
+
+                        //             if (position.isMocked) {
+                        //               ScaffoldMessenger.of(context).showSnackBar(
+                        //                 const SnackBar(
+                        //                   content:
+                        //                       Text('Anda menggunakan lokasi palsu'),
+                        //                   backgroundColor: AppColors.red,
+                        //                 ),
+                        //               );
+                        //               return;
+                        //             }
+
+                        //             if (distanceKm > radiusPoint) {
+                        //               ScaffoldMessenger.of(context).showSnackBar(
+                        //                 const SnackBar(
+                        //                   content:
+                        //                       Text('Anda diluar jangkauan absen'),
+                        //                   backgroundColor: AppColors.red,
+                        //                 ),
+                        //               );
+                        //               return;
+                        //             }
+
+                        //             // if (isCheckin) {
+                        //             //   ScaffoldMessenger.of(context).showSnackBar(
+                        //             //     const SnackBar(
+                        //             //       content: Text('Anda sudah checkin'),
+                        //             //       backgroundColor: AppColors.red,
+                        //             //     ),
+                        //             //   );
+                        //             // } else {
+                        //               context.push(QROutPage());
+                        //             // }
+                        //           },
+                        //         );
+                        //       },
+                        //     );
+                        //   },
+                        // ),

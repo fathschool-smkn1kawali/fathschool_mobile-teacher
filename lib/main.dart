@@ -1,4 +1,5 @@
 import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrout_attendance/qrout_attendance_bloc.dart';
 import 'package:flutter/material.dart';
@@ -73,6 +74,9 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               QroutAttendanceBloc(AttendanceRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) => IsQredinBloc(AttendanceRemoteDatasource()),
         ),
       ],
       child: MaterialApp(

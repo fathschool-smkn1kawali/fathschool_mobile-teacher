@@ -179,4 +179,27 @@ Future<Either<String, LessonResponseModel>> getLesson() async {
       return const Left('Failed to get lesson schedule');
     }
   }
+
+    Future<Either<String, (bool, bool)>> isQredin() async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final url = Uri.parse('${Variables.baseUrl}/api/is-qrin');
+    final response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authData?.token}',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      final responseData = jsonDecode(response.body);
+      return Right((
+        responseData['checkedin'] as bool,
+        responseData['checkedout'] as bool
+      ));
+    } else {
+      return const Left('Failed to get checkedin status');
+    }
+  }
 }
