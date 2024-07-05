@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/core/assets/assets.gen.dart';
-import 'package:flutter_absensi_app/core/components/components.dart';
+import 'package:fath_school/core/assets/assets.gen.dart';
+import 'package:fath_school/core/components/components.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AppInfoPage extends StatefulWidget {

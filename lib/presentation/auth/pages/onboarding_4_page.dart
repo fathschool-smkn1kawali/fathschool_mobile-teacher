@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/login_page.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/onboarding_2_page.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/onboarding_3_page.dart';
+import 'package:fath_school/presentation/auth/pages/login_page.dart';
+import 'package:fath_school/presentation/auth/pages/onboarding_2_page.dart';
+import 'package:fath_school/presentation/auth/pages/onboarding_3_page.dart';
 
 
 import '../../../core/core.dart';
@@ -38,7 +38,7 @@ class _OnBoarding4PageState extends State<OnBoarding4Page> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Image(
-                image: AssetImage('assets/images/4on.png') 
+                image: AssetImage('assets/images/on4.png') 
               ),
             ),
             Padding(

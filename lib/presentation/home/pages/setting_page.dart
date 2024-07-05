@@ -1,12 +1,12 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/core/core.dart';
-import 'package:flutter_absensi_app/data/datasources/auth_local_datasource.dart';
-import 'package:flutter_absensi_app/presentation/auth/bloc/logout/logout_bloc.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/login_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/app_info_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/change_password_page.dart';
+import 'package:fath_school/core/core.dart';
+import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/presentation/auth/bloc/logout/logout_bloc.dart';
+import 'package:fath_school/presentation/auth/pages/login_page.dart';
+import 'package:fath_school/presentation/home/pages/app_info_page.dart';
+import 'package:fath_school/presentation/home/pages/change_password_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 
@@ -64,7 +64,7 @@ class _SettingPageState extends State<SettingPage> {
             padding: const EdgeInsets.symmetric(horizontal: 25.0),
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: Assets.images.bgHome.provider(),
+                image: Assets.images.bgSecond.provider(),
                 alignment: Alignment.topCenter,
                 fit: BoxFit.cover,
               ),
@@ -178,7 +178,7 @@ class _SettingPageState extends State<SettingPage> {
                                         maxLines: 2,
                                       ),
                                       Text(
-                                        user?.position ?? 'Cashier',
+                                        user?.role ?? 'Cashier',
                                         style: const TextStyle(
                                           fontSize: 18.0,
                                           color: AppColors.white,

@@ -1,6 +1,7 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
+import 'package:fath_school/presentation/home/pages/home_page.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 import '../../../core/core.dart';
@@ -22,7 +23,7 @@ class AttendanceSuccessPage extends StatelessWidget {
           children: [
             Assets.images.success.image(),
             const Text(
-              'Asiap !',
+              'Berhasil !',
               style: TextStyle(
                 fontSize: 24.0,
                 fontWeight: FontWeight.w700,
@@ -46,7 +47,7 @@ class AttendanceSuccessPage extends StatelessWidget {
                 context
                     .read<IsCheckedinBloc>()
                     .add(const IsCheckedinEvent.isCheckedIn());
-                context.popToRoot();
+                context.push(const HomePage());
               },
               label: 'Oke, dimengerti',
             ),

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/data/datasources/auth_local_datasource.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/onboarding_1_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/main_page.dart';
+import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/presentation/auth/pages/onboarding_1_page.dart';
+import 'package:fath_school/presentation/home/pages/main_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../../core/core.dart';
@@ -54,10 +54,10 @@ class _SplashPageState extends State<SplashPage> {
             const Spacer(),
             Padding(
               padding: const EdgeInsets.all(8.0),
-              child: Assets.images.logoWhite.image(),
+              child: Assets.images.logoSMKN1Kawali.image(),
             ),
             const Spacer(),
-            Assets.images.logoCodeWithBahri.image(height: 70),
+            Assets.images.component.image(height: 70),
             const SpaceHeight(20.0),
           ],
         ),

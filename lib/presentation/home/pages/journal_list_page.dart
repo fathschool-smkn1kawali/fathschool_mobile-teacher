@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/core/core.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/journal_detail_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/journal_page.dart';
+import 'package:fath_school/core/core.dart';
+import 'package:fath_school/presentation/home/pages/journal_detail_page.dart';
+import 'package:fath_school/presentation/home/pages/journal_page.dart';
 
 class JournalListPage extends StatefulWidget {
   const JournalListPage({super.key});

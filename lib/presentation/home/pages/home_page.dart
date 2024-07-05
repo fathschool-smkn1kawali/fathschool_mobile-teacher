@@ -3,23 +3,23 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_absensi_app/core/helper/radius_calculate.dart';
-import 'package:flutter_absensi_app/data/datasources/auth_local_datasource.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/get_company/get_company_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/attendance_checkin_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/attendance_checkout_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/class_info_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/history_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/journal_list_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/journal_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/permission_list_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/permission_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/qr_in_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/qr_out_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/register_face_attendance_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/setting_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/student_history_page.dart';
+import 'package:fath_school/core/helper/radius_calculate.dart';
+import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/presentation/home/bloc/get_school/get_school_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
+import 'package:fath_school/presentation/home/pages/attendance_checkin_page.dart';
+import 'package:fath_school/presentation/home/pages/attendance_checkout_page.dart';
+import 'package:fath_school/presentation/home/pages/class_info_page.dart';
+import 'package:fath_school/presentation/home/pages/history_page.dart';
+import 'package:fath_school/presentation/home/pages/journal_list_page.dart';
+import 'package:fath_school/presentation/home/pages/journal_page.dart';
+import 'package:fath_school/presentation/home/pages/permission_list_page.dart';
+import 'package:fath_school/presentation/home/pages/permission_page.dart';
+import 'package:fath_school/presentation/home/pages/qr_in_page.dart';
+import 'package:fath_school/presentation/home/pages/qr_out_page.dart';
+import 'package:fath_school/presentation/home/pages/register_face_attendance_page.dart';
+import 'package:fath_school/presentation/home/pages/setting_page.dart';
+import 'package:fath_school/presentation/home/pages/student_history_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:location/location.dart';
@@ -48,7 +48,7 @@ class _HomePageState extends State<HomePage> {
     super.initState();
     _initializeFaceEmbedding();
     context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
-    context.read<GetCompanyBloc>().add(const GetCompanyEvent.getCompany());
+    context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
     _requestPermission();
   }
 
@@ -125,7 +125,7 @@ class _HomePageState extends State<HomePage> {
 Future<void> _refreshData() async {
   _initializeFaceEmbedding();
   context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
-  context.read<GetCompanyBloc>().add(const GetCompanyEvent.getCompany());
+  context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
   await _startListeningToPositionStream();
   await _fetchUserName();
   await  _requestPermission();
@@ -155,7 +155,7 @@ Future<void> _refreshData() async {
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: Assets.images.bgHome.provider(),
+                  image: Assets.images.bgSecond.provider(),
                   alignment: Alignment.topCenter,
                 ),
               ),
@@ -222,7 +222,7 @@ Future<void> _refreshData() async {
                           ),
                         ),
                         const SpaceHeight(6.0),
-                       BlocBuilder<GetCompanyBloc, GetCompanyState>(
+                       BlocBuilder<GetSchoolBloc, GetSchoolState>(
                         builder: (context, state) {
                           final latitudePoint = state.maybeWhen(
                             orElse: () => 0.0,
@@ -230,12 +230,12 @@ Future<void> _refreshData() async {
                           );
                           final longitudePoint = state.maybeWhen(
                             orElse: () => 0.0,
-                            success: (data) => double.parse(data.longitude!),
+                            success: (data) => double.parse(data.longtitude!),
                           );
             
                            final radiusPoint = state.maybeWhen(
                             orElse: () => 0.0,
-                            success: (data) => double.parse(data.radiusKm!),
+                            success: (data) => double.parse(data.radius!),
                           );
             
                           final distanceKm = RadiusCalculate.calculateDistance(
@@ -267,14 +267,14 @@ Future<void> _refreshData() async {
                         },
                       ),
                         const SpaceHeight(6.0),
-                        BlocBuilder<GetCompanyBloc, GetCompanyState>(
+                        BlocBuilder<GetSchoolBloc, GetSchoolState>(
                           builder: (context, state) {
                             String? timeInString = state.maybeWhen(
-                              orElse: () => null,
+                              orElse: () => "00:00",
                               success: (data) => data.timeIn,
                             );
                             String? timeOutString = state.maybeWhen(
-                              orElse: () => null,
+                              orElse: () => "00:00",
                               success: (data) => data.timeOut,
                             );
                     
@@ -304,7 +304,7 @@ Future<void> _refreshData() async {
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       children: [
-                        BlocBuilder<GetCompanyBloc, GetCompanyState>(
+                        BlocBuilder<GetSchoolBloc, GetSchoolState>(
                           builder: (context, state) {
                             final latitudePoint = state.maybeWhen(
                               orElse: () => 0.0,
@@ -312,12 +312,12 @@ Future<void> _refreshData() async {
                             );
                             final longitudePoint = state.maybeWhen(
                               orElse: () => 0.0,
-                              success: (data) => double.parse(data.longitude!),
+                              success: (data) => double.parse(data.longtitude!),
                             );
                     
                             final radiusPoint = state.maybeWhen(
                               orElse: () => 0.0,
-                              success: (data) => double.parse(data.radiusKm!),
+                              success: (data) => double.parse(data.radius!),
                             );
                             return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
                               listener: (context, state) {
@@ -385,7 +385,7 @@ Future<void> _refreshData() async {
                             );
                           },
                         ),
-                        BlocBuilder<GetCompanyBloc, GetCompanyState>(
+                        BlocBuilder<GetSchoolBloc, GetSchoolState>(
                           builder: (context, state) {
                             final latitudePoint = state.maybeWhen(
                               orElse: () => 0.0,
@@ -393,12 +393,12 @@ Future<void> _refreshData() async {
                             );
                             final longitudePoint = state.maybeWhen(
                               orElse: () => 0.0,
-                              success: (data) => double.parse(data.longitude!),
+                              success: (data) => double.parse(data.longtitude!),
                             );
                     
                             final radiusPoint = state.maybeWhen(
                               orElse: () => 0.0,
-                              success: (data) => double.parse(data.radiusKm!),
+                              success: (data) => double.parse(data.radius!),
                             );
                             return BlocBuilder<IsCheckedinBloc, IsCheckedinState>(
                               builder: (context, state) {
@@ -476,7 +476,7 @@ Future<void> _refreshData() async {
                             context.push(const HistoryPage());
                           },
                         ),
-                        // BlocBuilder<GetCompanyBloc, GetCompanyState>(
+                        // BlocBuilder<GetSchoolBloc, GetSchoolState>(
                         //   builder: (context, state) {
                         //     final latitudePoint = state.maybeWhen(
                         //       orElse: () => 0.0,
@@ -484,12 +484,12 @@ Future<void> _refreshData() async {
                         //     );
                         //     final longitudePoint = state.maybeWhen(
                         //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.longitude!),
+                        //       success: (data) => double.parse(data.longtitude!),
                         //     );
                     
                         //     final radiusPoint = state.maybeWhen(
                         //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.radiusKm!),
+                        //       success: (data) => double.parse(data.radius!),
                         //     );
                         //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
                         //       listener: (context, state) {
@@ -557,7 +557,7 @@ Future<void> _refreshData() async {
                         //     );
                         //   },
                         // ),
-                        // BlocBuilder<GetCompanyBloc, GetCompanyState>(
+                        // BlocBuilder<GetSchoolBloc, GetSchoolState>(
                         //   builder: (context, state) {
                         //     final latitudePoint = state.maybeWhen(
                         //       orElse: () => 0.0,
@@ -565,12 +565,12 @@ Future<void> _refreshData() async {
                         //     );
                         //     final longitudePoint = state.maybeWhen(
                         //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.longitude!),
+                        //       success: (data) => double.parse(data.longtitude!),
                         //     );
                     
                         //     final radiusPoint = state.maybeWhen(
                         //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.radiusKm!),
+                        //       success: (data) => double.parse(data.radius!),
                         //     );
                         //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
                         //       listener: (context, state) {
@@ -709,7 +709,7 @@ Future<void> _refreshData() async {
                               orElse: () => false,
                               success: (data) => data.isCheckedin,
                             );
-                            return BlocBuilder<GetCompanyBloc, GetCompanyState>(
+                            return BlocBuilder<GetSchoolBloc, GetSchoolState>(
                               builder: (context, state) {
                                 final latitudePoint = state.maybeWhen(
                                   orElse: () => 0.0,
@@ -717,12 +717,12 @@ Future<void> _refreshData() async {
                                 );
                                 final longitudePoint = state.maybeWhen(
                                   orElse: () => 0.0,
-                                  success: (data) => double.parse(data.longitude!),
+                                  success: (data) => double.parse(data.longtitude!),
                                 );
                     
                                 final radiusPoint = state.maybeWhen(
                                   orElse: () => 0.0,
-                                  success: (data) => double.parse(data.radiusKm!),
+                                  success: (data) => double.parse(data.radius!),
                                 );
                                 return Button.filled(
                                   onPressed: () async {

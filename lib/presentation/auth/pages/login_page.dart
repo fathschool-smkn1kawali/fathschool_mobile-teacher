@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_absensi_app/data/datasources/auth_local_datasource.dart';
-import 'package:flutter_absensi_app/presentation/auth/bloc/login/login_bloc.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/forgot_page.dart';
+import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/presentation/auth/bloc/login/login_bloc.dart';
+import 'package:fath_school/presentation/auth/pages/forgot_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -46,7 +46,7 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               const SpaceHeight(150),
               Image.asset(
-                Assets.images.logoWhite.path,
+                Assets.images.logoSMKN1Kawali.path,
                 width: MediaQuery.of(context).size.width,
                 height: 150,
               ),
@@ -147,7 +147,7 @@ class _LoginPageState extends State<LoginPage> {
               const SpaceHeight(54),
               Align(
                 alignment: Alignment.bottomCenter,
-                child: Assets.images.logoCodeWithBahri.image(
+                child: Assets.images.component.image(
                   height: 70
                   )
                   ),

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/activity_logs_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/history_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/home_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/notification_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/setting_page.dart';
+import 'package:fath_school/presentation/home/pages/activity_logs_page.dart';
+import 'package:fath_school/presentation/home/pages/history_page.dart';
+import 'package:fath_school/presentation/home/pages/home_page.dart';
+import 'package:fath_school/presentation/home/pages/notification_page.dart';
+import 'package:fath_school/presentation/home/pages/setting_page.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/core.dart';

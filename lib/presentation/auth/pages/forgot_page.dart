@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/login_page.dart';
+import 'package:fath_school/presentation/auth/pages/login_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
@@ -14,17 +14,17 @@ class ForgotPage extends StatefulWidget {
 }
 
 class _ForgotPageState extends State<ForgotPage> {
-  late final TextEditingController emailController;
+  late final TextEditingController numberController;
 
   @override
   void initState() {
-    emailController = TextEditingController();
+    numberController = TextEditingController();
     super.initState();
   }
 
   @override
   void dispose() {
-    emailController.dispose();
+    numberController.dispose();
     super.dispose();
   }
 
@@ -39,19 +39,19 @@ class _ForgotPageState extends State<ForgotPage> {
             children: [
               const SpaceHeight(150),
               Image.asset(
-                Assets.images.logoWhite.path,
+                Assets.images.logoSMKN1Kawali.path,
                 width: MediaQuery.of(context).size.width,
                 height: 150,
               ),
               const SpaceHeight(77),
               CustomTextField(
-                controller: emailController,
+                controller: numberController,
                 label: 'Email Address',
                 showLabel: false,
                 prefixIcon: Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: SvgPicture.asset(
-                    Assets.icons.email.path,
+                    Assets.icons.menu.call.path,
                     height: 20,
                     width: 20,
                   ),
@@ -95,7 +95,7 @@ class _ForgotPageState extends State<ForgotPage> {
               //             // context.pushReplacement(const MainPage());
               //             context.read<LoginBloc>().add(
               //                   LoginEvent.login(
-              //                     emailController.text,
+              //                     numberController.text,
               //                     passwordController.text,
               //                   ),
               //                 );
@@ -116,7 +116,7 @@ class _ForgotPageState extends State<ForgotPage> {
                           // context.pushReplacement(const MainPage());
                           // context.read<LoginBloc>().add(
                           //       LoginEvent.login(
-                          //         emailController.text,
+                          //         numberController.text,
                           //         passwordController.text,
                           //       ),
                           //     );
@@ -126,7 +126,7 @@ class _ForgotPageState extends State<ForgotPage> {
               const SpaceHeight(136),
               Align(
                 alignment: Alignment.bottomCenter,
-                child: Assets.images.logoCodeWithBahri.image(
+                child: Assets.images.component.image(
                   height: 70
                   )
                   ),

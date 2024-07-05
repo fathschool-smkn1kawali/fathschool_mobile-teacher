@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/core/core.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/journal_detail_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/journal_page.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/student_info_page.dart';
+import 'package:fath_school/core/core.dart';
+import 'package:fath_school/presentation/home/pages/journal_detail_page.dart';
+import 'package:fath_school/presentation/home/pages/journal_page.dart';
+import 'package:fath_school/presentation/home/pages/student_info_page.dart';
 
 class ClassDetailPage extends StatefulWidget {
   const ClassDetailPage({super.key});

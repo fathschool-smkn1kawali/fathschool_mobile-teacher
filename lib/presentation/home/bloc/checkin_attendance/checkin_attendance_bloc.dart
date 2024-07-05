@@ -1,9 +1,9 @@
 import 'package:bloc/bloc.dart';
-import 'package:flutter_absensi_app/data/models/request/checkinout_request_model.dart';
+import 'package:fath_school/data/models/request/checkinout_request_model.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:flutter_absensi_app/data/datasources/attendance_remote_datasource.dart';
-import 'package:flutter_absensi_app/data/models/response/checkinout_response_model.dart';
+import 'package:fath_school/data/datasources/attendance_remote_datasource.dart';
+import 'package:fath_school/data/models/response/checkinout_response_model.dart';
 
 part 'checkin_attendance_bloc.freezed.dart';
 part 'checkin_attendance_event.dart';

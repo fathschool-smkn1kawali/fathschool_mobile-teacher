@@ -3,7 +3,7 @@
 // ignore_for_file: type=lint
 // ignore_for_file: unused_element, deprecated_member_use, deprecated_member_use_from_same_package, use_function_type_syntax_for_parameters, unnecessary_const, avoid_init_to_null, invalid_override_different_default_values_named, prefer_expression_function_bodies, annotate_overrides, invalid_annotation_target, unnecessary_question_mark
 
-part of 'get_company_bloc.dart';
+part of 'qrin_attendance_bloc.dart';
 
 // **************************************************************************
 // FreezedGenerator
@@ -15,58 +15,58 @@ final _privateConstructorUsedError = UnsupportedError(
     'It seems like you constructed your class using `MyClass._()`. This constructor is only meant to be used by freezed and you are not supposed to need it nor use it.\nPlease check the documentation here for more information: https://github.com/rrousselGit/freezed#adding-getters-and-methods-to-our-models');
 
 /// @nodoc
-mixin _$GetCompanyEvent {
+mixin _$QrinAttendanceEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function() getCompany,
+    required TResult Function(int classListsId) qrin,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function()? getCompany,
+    TResult? Function(int classListsId)? qrin,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function()? getCompany,
+    TResult Function(int classListsId)? qrin,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Started value) started,
-    required TResult Function(_GetCompany value) getCompany,
+    required TResult Function(_Qrin value) qrin,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Started value)? started,
-    TResult? Function(_GetCompany value)? getCompany,
+    TResult? Function(_Qrin value)? qrin,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Started value)? started,
-    TResult Function(_GetCompany value)? getCompany,
+    TResult Function(_Qrin value)? qrin,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-abstract class $GetCompanyEventCopyWith<$Res> {
-  factory $GetCompanyEventCopyWith(
-          GetCompanyEvent value, $Res Function(GetCompanyEvent) then) =
-      _$GetCompanyEventCopyWithImpl<$Res, GetCompanyEvent>;
+abstract class $QrinAttendanceEventCopyWith<$Res> {
+  factory $QrinAttendanceEventCopyWith(
+          QrinAttendanceEvent value, $Res Function(QrinAttendanceEvent) then) =
+      _$QrinAttendanceEventCopyWithImpl<$Res, QrinAttendanceEvent>;
 }
 
 /// @nodoc
-class _$GetCompanyEventCopyWithImpl<$Res, $Val extends GetCompanyEvent>
-    implements $GetCompanyEventCopyWith<$Res> {
-  _$GetCompanyEventCopyWithImpl(this._value, this._then);
+class _$QrinAttendanceEventCopyWithImpl<$Res, $Val extends QrinAttendanceEvent>
+    implements $QrinAttendanceEventCopyWith<$Res> {
+  _$QrinAttendanceEventCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -83,7 +83,7 @@ abstract class _$$StartedImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$StartedImplCopyWithImpl<$Res>
-    extends _$GetCompanyEventCopyWithImpl<$Res, _$StartedImpl>
+    extends _$QrinAttendanceEventCopyWithImpl<$Res, _$StartedImpl>
     implements _$$StartedImplCopyWith<$Res> {
   __$$StartedImplCopyWithImpl(
       _$StartedImpl _value, $Res Function(_$StartedImpl) _then)
@@ -97,7 +97,7 @@ class _$StartedImpl implements _Started {
 
   @override
   String toString() {
-    return 'GetCompanyEvent.started()';
+    return 'QrinAttendanceEvent.started()';
   }
 
   @override
@@ -113,7 +113,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function() getCompany,
+    required TResult Function(int classListsId) qrin,
   }) {
     return started();
   }
@@ -122,7 +122,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function()? getCompany,
+    TResult? Function(int classListsId)? qrin,
   }) {
     return started?.call();
   }
@@ -131,7 +131,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function()? getCompany,
+    TResult Function(int classListsId)? qrin,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -144,7 +144,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Started value) started,
-    required TResult Function(_GetCompany value) getCompany,
+    required TResult Function(_Qrin value) qrin,
   }) {
     return started(this);
   }
@@ -153,7 +153,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Started value)? started,
-    TResult? Function(_GetCompany value)? getCompany,
+    TResult? Function(_Qrin value)? qrin,
   }) {
     return started?.call(this);
   }
@@ -162,7 +162,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Started value)? started,
-    TResult Function(_GetCompany value)? getCompany,
+    TResult Function(_Qrin value)? qrin,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -172,72 +172,98 @@ class _$StartedImpl implements _Started {
   }
 }
 
-abstract class _Started implements GetCompanyEvent {
+abstract class _Started implements QrinAttendanceEvent {
   const factory _Started() = _$StartedImpl;
 }
 
 /// @nodoc
-abstract class _$$GetCompanyImplCopyWith<$Res> {
-  factory _$$GetCompanyImplCopyWith(
-          _$GetCompanyImpl value, $Res Function(_$GetCompanyImpl) then) =
-      __$$GetCompanyImplCopyWithImpl<$Res>;
+abstract class _$$QrinImplCopyWith<$Res> {
+  factory _$$QrinImplCopyWith(
+          _$QrinImpl value, $Res Function(_$QrinImpl) then) =
+      __$$QrinImplCopyWithImpl<$Res>;
+  @useResult
+  $Res call({int classListsId});
 }
 
 /// @nodoc
-class __$$GetCompanyImplCopyWithImpl<$Res>
-    extends _$GetCompanyEventCopyWithImpl<$Res, _$GetCompanyImpl>
-    implements _$$GetCompanyImplCopyWith<$Res> {
-  __$$GetCompanyImplCopyWithImpl(
-      _$GetCompanyImpl _value, $Res Function(_$GetCompanyImpl) _then)
+class __$$QrinImplCopyWithImpl<$Res>
+    extends _$QrinAttendanceEventCopyWithImpl<$Res, _$QrinImpl>
+    implements _$$QrinImplCopyWith<$Res> {
+  __$$QrinImplCopyWithImpl(_$QrinImpl _value, $Res Function(_$QrinImpl) _then)
       : super(_value, _then);
+
+  @pragma('vm:prefer-inline')
+  @override
+  $Res call({
+    Object? classListsId = null,
+  }) {
+    return _then(_$QrinImpl(
+      null == classListsId
+          ? _value.classListsId
+          : classListsId // ignore: cast_nullable_to_non_nullable
+              as int,
+    ));
+  }
 }
 
 /// @nodoc
 
-class _$GetCompanyImpl implements _GetCompany {
-  const _$GetCompanyImpl();
+class _$QrinImpl implements _Qrin {
+  const _$QrinImpl(this.classListsId);
+
+  @override
+  final int classListsId;
 
   @override
   String toString() {
-    return 'GetCompanyEvent.getCompany()';
+    return 'QrinAttendanceEvent.qrin(classListsId: $classListsId)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
-        (other.runtimeType == runtimeType && other is _$GetCompanyImpl);
+        (other.runtimeType == runtimeType &&
+            other is _$QrinImpl &&
+            (identical(other.classListsId, classListsId) ||
+                other.classListsId == classListsId));
   }
 
   @override
-  int get hashCode => runtimeType.hashCode;
+  int get hashCode => Object.hash(runtimeType, classListsId);
+
+  @JsonKey(ignore: true)
+  @override
+  @pragma('vm:prefer-inline')
+  _$$QrinImplCopyWith<_$QrinImpl> get copyWith =>
+      __$$QrinImplCopyWithImpl<_$QrinImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function() getCompany,
+    required TResult Function(int classListsId) qrin,
   }) {
-    return getCompany();
+    return qrin(classListsId);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function()? getCompany,
+    TResult? Function(int classListsId)? qrin,
   }) {
-    return getCompany?.call();
+    return qrin?.call(classListsId);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function()? getCompany,
+    TResult Function(int classListsId)? qrin,
     required TResult orElse(),
   }) {
-    if (getCompany != null) {
-      return getCompany();
+    if (qrin != null) {
+      return qrin(classListsId);
     }
     return orElse();
   }
@@ -246,45 +272,50 @@ class _$GetCompanyImpl implements _GetCompany {
   @optionalTypeArgs
   TResult map<TResult extends Object?>({
     required TResult Function(_Started value) started,
-    required TResult Function(_GetCompany value) getCompany,
+    required TResult Function(_Qrin value) qrin,
   }) {
-    return getCompany(this);
+    return qrin(this);
   }
 
   @override
   @optionalTypeArgs
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Started value)? started,
-    TResult? Function(_GetCompany value)? getCompany,
+    TResult? Function(_Qrin value)? qrin,
   }) {
-    return getCompany?.call(this);
+    return qrin?.call(this);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Started value)? started,
-    TResult Function(_GetCompany value)? getCompany,
+    TResult Function(_Qrin value)? qrin,
     required TResult orElse(),
   }) {
-    if (getCompany != null) {
-      return getCompany(this);
+    if (qrin != null) {
+      return qrin(this);
     }
     return orElse();
   }
 }
 
-abstract class _GetCompany implements GetCompanyEvent {
-  const factory _GetCompany() = _$GetCompanyImpl;
+abstract class _Qrin implements QrinAttendanceEvent {
+  const factory _Qrin(final int classListsId) = _$QrinImpl;
+
+  int get classListsId;
+  @JsonKey(ignore: true)
+  _$$QrinImplCopyWith<_$QrinImpl> get copyWith =>
+      throw _privateConstructorUsedError;
 }
 
 /// @nodoc
-mixin _$GetCompanyState {
+mixin _$QrinAttendanceState {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(Company data) success,
+    required TResult Function(QrInOutResponseModel responseModel) loaded,
     required TResult Function(String message) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -292,7 +323,7 @@ mixin _$GetCompanyState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(Company data)? success,
+    TResult? Function(QrInOutResponseModel responseModel)? loaded,
     TResult? Function(String message)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -300,7 +331,7 @@ mixin _$GetCompanyState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(Company data)? success,
+    TResult Function(QrInOutResponseModel responseModel)? loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) =>
@@ -309,7 +340,7 @@ mixin _$GetCompanyState {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(_Loaded value) loaded,
     required TResult Function(_Error value) error,
   }) =>
       throw _privateConstructorUsedError;
@@ -317,7 +348,7 @@ mixin _$GetCompanyState {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(_Loaded value)? loaded,
     TResult? Function(_Error value)? error,
   }) =>
       throw _privateConstructorUsedError;
@@ -325,7 +356,7 @@ mixin _$GetCompanyState {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(_Loaded value)? loaded,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) =>
@@ -333,16 +364,16 @@ mixin _$GetCompanyState {
 }
 
 /// @nodoc
-abstract class $GetCompanyStateCopyWith<$Res> {
-  factory $GetCompanyStateCopyWith(
-          GetCompanyState value, $Res Function(GetCompanyState) then) =
-      _$GetCompanyStateCopyWithImpl<$Res, GetCompanyState>;
+abstract class $QrinAttendanceStateCopyWith<$Res> {
+  factory $QrinAttendanceStateCopyWith(
+          QrinAttendanceState value, $Res Function(QrinAttendanceState) then) =
+      _$QrinAttendanceStateCopyWithImpl<$Res, QrinAttendanceState>;
 }
 
 /// @nodoc
-class _$GetCompanyStateCopyWithImpl<$Res, $Val extends GetCompanyState>
-    implements $GetCompanyStateCopyWith<$Res> {
-  _$GetCompanyStateCopyWithImpl(this._value, this._then);
+class _$QrinAttendanceStateCopyWithImpl<$Res, $Val extends QrinAttendanceState>
+    implements $QrinAttendanceStateCopyWith<$Res> {
+  _$QrinAttendanceStateCopyWithImpl(this._value, this._then);
 
   // ignore: unused_field
   final $Val _value;
@@ -359,7 +390,7 @@ abstract class _$$InitialImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$InitialImplCopyWithImpl<$Res>
-    extends _$GetCompanyStateCopyWithImpl<$Res, _$InitialImpl>
+    extends _$QrinAttendanceStateCopyWithImpl<$Res, _$InitialImpl>
     implements _$$InitialImplCopyWith<$Res> {
   __$$InitialImplCopyWithImpl(
       _$InitialImpl _value, $Res Function(_$InitialImpl) _then)
@@ -373,7 +404,7 @@ class _$InitialImpl implements _Initial {
 
   @override
   String toString() {
-    return 'GetCompanyState.initial()';
+    return 'QrinAttendanceState.initial()';
   }
 
   @override
@@ -390,7 +421,7 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(Company data) success,
+    required TResult Function(QrInOutResponseModel responseModel) loaded,
     required TResult Function(String message) error,
   }) {
     return initial();
@@ -401,7 +432,7 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(Company data)? success,
+    TResult? Function(QrInOutResponseModel responseModel)? loaded,
     TResult? Function(String message)? error,
   }) {
     return initial?.call();
@@ -412,7 +443,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(Company data)? success,
+    TResult Function(QrInOutResponseModel responseModel)? loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -427,7 +458,7 @@ class _$InitialImpl implements _Initial {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(_Loaded value) loaded,
     required TResult Function(_Error value) error,
   }) {
     return initial(this);
@@ -438,7 +469,7 @@ class _$InitialImpl implements _Initial {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(_Loaded value)? loaded,
     TResult? Function(_Error value)? error,
   }) {
     return initial?.call(this);
@@ -449,7 +480,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(_Loaded value)? loaded,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -460,7 +491,7 @@ class _$InitialImpl implements _Initial {
   }
 }
 
-abstract class _Initial implements GetCompanyState {
+abstract class _Initial implements QrinAttendanceState {
   const factory _Initial() = _$InitialImpl;
 }
 
@@ -473,7 +504,7 @@ abstract class _$$LoadingImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$LoadingImplCopyWithImpl<$Res>
-    extends _$GetCompanyStateCopyWithImpl<$Res, _$LoadingImpl>
+    extends _$QrinAttendanceStateCopyWithImpl<$Res, _$LoadingImpl>
     implements _$$LoadingImplCopyWith<$Res> {
   __$$LoadingImplCopyWithImpl(
       _$LoadingImpl _value, $Res Function(_$LoadingImpl) _then)
@@ -487,7 +518,7 @@ class _$LoadingImpl implements _Loading {
 
   @override
   String toString() {
-    return 'GetCompanyState.loading()';
+    return 'QrinAttendanceState.loading()';
   }
 
   @override
@@ -504,7 +535,7 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(Company data) success,
+    required TResult Function(QrInOutResponseModel responseModel) loaded,
     required TResult Function(String message) error,
   }) {
     return loading();
@@ -515,7 +546,7 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(Company data)? success,
+    TResult? Function(QrInOutResponseModel responseModel)? loaded,
     TResult? Function(String message)? error,
   }) {
     return loading?.call();
@@ -526,7 +557,7 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(Company data)? success,
+    TResult Function(QrInOutResponseModel responseModel)? loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -541,7 +572,7 @@ class _$LoadingImpl implements _Loading {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(_Loaded value) loaded,
     required TResult Function(_Error value) error,
   }) {
     return loading(this);
@@ -552,7 +583,7 @@ class _$LoadingImpl implements _Loading {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(_Loaded value)? loaded,
     TResult? Function(_Error value)? error,
   }) {
     return loading?.call(this);
@@ -563,7 +594,7 @@ class _$LoadingImpl implements _Loading {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(_Loaded value)? loaded,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -574,80 +605,81 @@ class _$LoadingImpl implements _Loading {
   }
 }
 
-abstract class _Loading implements GetCompanyState {
+abstract class _Loading implements QrinAttendanceState {
   const factory _Loading() = _$LoadingImpl;
 }
 
 /// @nodoc
-abstract class _$$SuccessImplCopyWith<$Res> {
-  factory _$$SuccessImplCopyWith(
-          _$SuccessImpl value, $Res Function(_$SuccessImpl) then) =
-      __$$SuccessImplCopyWithImpl<$Res>;
+abstract class _$$LoadedImplCopyWith<$Res> {
+  factory _$$LoadedImplCopyWith(
+          _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
+      __$$LoadedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({Company data});
+  $Res call({QrInOutResponseModel responseModel});
 }
 
 /// @nodoc
-class __$$SuccessImplCopyWithImpl<$Res>
-    extends _$GetCompanyStateCopyWithImpl<$Res, _$SuccessImpl>
-    implements _$$SuccessImplCopyWith<$Res> {
-  __$$SuccessImplCopyWithImpl(
-      _$SuccessImpl _value, $Res Function(_$SuccessImpl) _then)
+class __$$LoadedImplCopyWithImpl<$Res>
+    extends _$QrinAttendanceStateCopyWithImpl<$Res, _$LoadedImpl>
+    implements _$$LoadedImplCopyWith<$Res> {
+  __$$LoadedImplCopyWithImpl(
+      _$LoadedImpl _value, $Res Function(_$LoadedImpl) _then)
       : super(_value, _then);
 
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? data = null,
+    Object? responseModel = null,
   }) {
-    return _then(_$SuccessImpl(
-      null == data
-          ? _value.data
-          : data // ignore: cast_nullable_to_non_nullable
-              as Company,
+    return _then(_$LoadedImpl(
+      null == responseModel
+          ? _value.responseModel
+          : responseModel // ignore: cast_nullable_to_non_nullable
+              as QrInOutResponseModel,
     ));
   }
 }
 
 /// @nodoc
 
-class _$SuccessImpl implements _Success {
-  const _$SuccessImpl(this.data);
+class _$LoadedImpl implements _Loaded {
+  const _$LoadedImpl(this.responseModel);
 
   @override
-  final Company data;
+  final QrInOutResponseModel responseModel;
 
   @override
   String toString() {
-    return 'GetCompanyState.success(data: $data)';
+    return 'QrinAttendanceState.loaded(responseModel: $responseModel)';
   }
 
   @override
   bool operator ==(Object other) {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
-            other is _$SuccessImpl &&
-            (identical(other.data, data) || other.data == data));
+            other is _$LoadedImpl &&
+            (identical(other.responseModel, responseModel) ||
+                other.responseModel == responseModel));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, data);
+  int get hashCode => Object.hash(runtimeType, responseModel);
 
   @JsonKey(ignore: true)
   @override
   @pragma('vm:prefer-inline')
-  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
-      __$$SuccessImplCopyWithImpl<_$SuccessImpl>(this, _$identity);
+  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
+      __$$LoadedImplCopyWithImpl<_$LoadedImpl>(this, _$identity);
 
   @override
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(Company data) success,
+    required TResult Function(QrInOutResponseModel responseModel) loaded,
     required TResult Function(String message) error,
   }) {
-    return success(data);
+    return loaded(responseModel);
   }
 
   @override
@@ -655,10 +687,10 @@ class _$SuccessImpl implements _Success {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(Company data)? success,
+    TResult? Function(QrInOutResponseModel responseModel)? loaded,
     TResult? Function(String message)? error,
   }) {
-    return success?.call(data);
+    return loaded?.call(responseModel);
   }
 
   @override
@@ -666,12 +698,12 @@ class _$SuccessImpl implements _Success {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(Company data)? success,
+    TResult Function(QrInOutResponseModel responseModel)? loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
-    if (success != null) {
-      return success(data);
+    if (loaded != null) {
+      return loaded(responseModel);
     }
     return orElse();
   }
@@ -681,10 +713,10 @@ class _$SuccessImpl implements _Success {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(_Loaded value) loaded,
     required TResult Function(_Error value) error,
   }) {
-    return success(this);
+    return loaded(this);
   }
 
   @override
@@ -692,10 +724,10 @@ class _$SuccessImpl implements _Success {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(_Loaded value)? loaded,
     TResult? Function(_Error value)? error,
   }) {
-    return success?.call(this);
+    return loaded?.call(this);
   }
 
   @override
@@ -703,23 +735,24 @@ class _$SuccessImpl implements _Success {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(_Loaded value)? loaded,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
-    if (success != null) {
-      return success(this);
+    if (loaded != null) {
+      return loaded(this);
     }
     return orElse();
   }
 }
 
-abstract class _Success implements GetCompanyState {
-  const factory _Success(final Company data) = _$SuccessImpl;
+abstract class _Loaded implements QrinAttendanceState {
+  const factory _Loaded(final QrInOutResponseModel responseModel) =
+      _$LoadedImpl;
 
-  Company get data;
+  QrInOutResponseModel get responseModel;
   @JsonKey(ignore: true)
-  _$$SuccessImplCopyWith<_$SuccessImpl> get copyWith =>
+  _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
       throw _privateConstructorUsedError;
 }
 
@@ -734,7 +767,7 @@ abstract class _$$ErrorImplCopyWith<$Res> {
 
 /// @nodoc
 class __$$ErrorImplCopyWithImpl<$Res>
-    extends _$GetCompanyStateCopyWithImpl<$Res, _$ErrorImpl>
+    extends _$QrinAttendanceStateCopyWithImpl<$Res, _$ErrorImpl>
     implements _$$ErrorImplCopyWith<$Res> {
   __$$ErrorImplCopyWithImpl(
       _$ErrorImpl _value, $Res Function(_$ErrorImpl) _then)
@@ -764,7 +797,7 @@ class _$ErrorImpl implements _Error {
 
   @override
   String toString() {
-    return 'GetCompanyState.error(message: $message)';
+    return 'QrinAttendanceState.error(message: $message)';
   }
 
   @override
@@ -789,7 +822,7 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(Company data) success,
+    required TResult Function(QrInOutResponseModel responseModel) loaded,
     required TResult Function(String message) error,
   }) {
     return error(message);
@@ -800,7 +833,7 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(Company data)? success,
+    TResult? Function(QrInOutResponseModel responseModel)? loaded,
     TResult? Function(String message)? error,
   }) {
     return error?.call(message);
@@ -811,7 +844,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(Company data)? success,
+    TResult Function(QrInOutResponseModel responseModel)? loaded,
     TResult Function(String message)? error,
     required TResult orElse(),
   }) {
@@ -826,7 +859,7 @@ class _$ErrorImpl implements _Error {
   TResult map<TResult extends Object?>({
     required TResult Function(_Initial value) initial,
     required TResult Function(_Loading value) loading,
-    required TResult Function(_Success value) success,
+    required TResult Function(_Loaded value) loaded,
     required TResult Function(_Error value) error,
   }) {
     return error(this);
@@ -837,7 +870,7 @@ class _$ErrorImpl implements _Error {
   TResult? mapOrNull<TResult extends Object?>({
     TResult? Function(_Initial value)? initial,
     TResult? Function(_Loading value)? loading,
-    TResult? Function(_Success value)? success,
+    TResult? Function(_Loaded value)? loaded,
     TResult? Function(_Error value)? error,
   }) {
     return error?.call(this);
@@ -848,7 +881,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeMap<TResult extends Object?>({
     TResult Function(_Initial value)? initial,
     TResult Function(_Loading value)? loading,
-    TResult Function(_Success value)? success,
+    TResult Function(_Loaded value)? loaded,
     TResult Function(_Error value)? error,
     required TResult orElse(),
   }) {
@@ -859,7 +892,7 @@ class _$ErrorImpl implements _Error {
   }
 }
 
-abstract class _Error implements GetCompanyState {
+abstract class _Error implements QrinAttendanceState {
   const factory _Error(final String message) = _$ErrorImpl;
 
   String get message;

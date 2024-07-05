@@ -1,18 +1,21 @@
 import 'dart:convert';
 
 import 'package:dartz/dartz.dart';
-import 'package:flutter_absensi_app/core/constants/variables.dart';
-import 'package:flutter_absensi_app/data/datasources/auth_local_datasource.dart';
-import 'package:flutter_absensi_app/data/models/request/checkinout_request_model.dart';
-import 'package:flutter_absensi_app/data/models/response/attendance_response_model.dart';
-import 'package:flutter_absensi_app/data/models/response/checkinout_response_model.dart';
-import 'package:flutter_absensi_app/data/models/response/company_response_model.dart';
+import 'package:fath_school/core/constants/variables.dart';
+import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/data/models/request/checkinout_request_model.dart';
+import 'package:fath_school/data/models/request/qrinout_request_model.dart';
+import 'package:fath_school/data/models/response/attendance_response_model.dart';
+import 'package:fath_school/data/models/response/checkinout_response_model.dart';
+import 'package:fath_school/data/models/response/lesson_response_model.dart';
+import 'package:fath_school/data/models/response/qrinout_response_model.dart';
+import 'package:fath_school/data/models/response/school_response_model.dart';
 import 'package:http/http.dart' as http;
 
 class AttendanceRemoteDatasource {
-  Future<Either<String, CompanyResponseModel>> getCompanyProfile() async {
+  Future<Either<String, SchoolResponseModel>> getSchoolProfile() async {
     final authData = await AuthLocalDatasource().getAuthData();
-    final url = Uri.parse('${Variables.baseUrl}/api/company');
+    final url = Uri.parse('${Variables.baseUrl}/api/school');
     final response = await http.get(
       url,
       headers: {
@@ -23,11 +26,12 @@ class AttendanceRemoteDatasource {
     );
 
     if (response.statusCode == 200) {
-      return Right(CompanyResponseModel.fromJson(response.body));
+      return Right(SchoolResponseModel.fromJson(response.body));
     } else {
-      return const Left('Failed to get company profile');
+      return const Left('Failed to get school profile');
     }
   }
+
 
   Future<Either<String, (bool, bool)>> isCheckedin() async {
     final authData = await AuthLocalDatasource().getAuthData();
@@ -90,7 +94,7 @@ class AttendanceRemoteDatasource {
     if (response.statusCode == 200) {
       return Right(CheckInOutResponseModel.fromJson(response.body));
     } else {
-      return const Left('Failed to checkin');
+      return const Left('Failed to checkout');
     }
   }
 
@@ -112,6 +116,67 @@ class AttendanceRemoteDatasource {
       return Right(AttendanceResponseModel.fromJson(response.body));
     } else {
       return const Left('Failed to get attendance');
+    }
+  }
+
+    Future<Either<String, QrInOutResponseModel>> qrin(
+      QrInOutRequestModel data) async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final url = Uri.parse('${Variables.baseUrl}/api/qrin');
+    final response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authData?.token}',
+      },
+      body: data.toJson(),
+    );
+
+    if (response.statusCode == 200) {
+      return Right(QrInOutResponseModel.fromJson(response.body));
+    } else {
+      return const Left('Failed to QR in');
+    }
+  }
+
+  Future<Either<String, QrInOutResponseModel>> qrout(
+      QrInOutRequestModel data) async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final url = Uri.parse('${Variables.baseUrl}/api/qrout');
+    final response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authData?.token}',
+      },
+      body: data.toJson(),
+    );
+
+    if (response.statusCode == 200) {
+      return Right(QrInOutResponseModel.fromJson(response.body));
+    } else {
+      return const Left('Failed to QR Out');
+    }
+  }
+
+Future<Either<String, LessonResponseModel>> getLesson() async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final url = Uri.parse('${Variables.baseUrl}/api/learning-lessons');
+    final response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authData?.token}',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      return Right(LessonResponseModel.fromJson(response.body));
+    } else {
+      return const Left('Failed to get lesson schedule');
     }
   }
 }

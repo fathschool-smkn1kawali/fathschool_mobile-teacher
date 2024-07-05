@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/core/core.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/notification_detail_page.dart';
+import 'package:fath_school/core/core.dart';
+import 'package:fath_school/presentation/home/pages/notification_detail_page.dart';
 
 class NotificationPage extends StatefulWidget {
   const NotificationPage({super.key});

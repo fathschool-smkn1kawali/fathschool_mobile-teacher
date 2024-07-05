@@ -2,7 +2,7 @@ import 'package:bloc/bloc.dart';
 import 'package:camera/camera.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:flutter_absensi_app/data/datasources/auth_remote_datasource.dart';
+import 'package:fath_school/data/datasources/auth_remote_datasource.dart';
 
 import '../../../../data/models/response/user_response_model.dart';
 

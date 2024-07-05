@@ -1,8 +1,8 @@
 import 'package:bloc/bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/models/absent_status.dart';
+import 'package:fath_school/presentation/home/models/absent_status.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 
-import 'package:flutter_absensi_app/data/datasources/attendance_remote_datasource.dart';
+import 'package:fath_school/data/datasources/attendance_remote_datasource.dart';
 
 part 'is_checkedin_bloc.freezed.dart';
 part 'is_checkedin_event.dart';

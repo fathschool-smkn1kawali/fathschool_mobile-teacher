@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/get_attendance_by_date/get_attendance_by_date_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/pages/student_info_page.dart';
+import 'package:fath_school/presentation/home/bloc/get_attendance_by_date/get_attendance_by_date_bloc.dart';
+import 'package:fath_school/presentation/home/pages/student_info_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 import 'package:timezone/timezone.dart' as tz;

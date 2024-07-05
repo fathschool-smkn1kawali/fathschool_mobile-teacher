@@ -1,4 +1,4 @@
-package com.example.flutter_absensi_app
+package com.example.fath_school
 
 import io.flutter.embedding.android.FlutterActivity
 

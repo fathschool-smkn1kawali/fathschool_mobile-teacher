@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/onboarding_2_page.dart';
-import 'package:flutter_absensi_app/presentation/auth/pages/onboarding_4_page.dart';
+import 'package:fath_school/presentation/auth/pages/onboarding_2_page.dart';
+import 'package:fath_school/presentation/auth/pages/onboarding_4_page.dart';
 
 
 import '../../../core/core.dart';
@@ -37,7 +37,7 @@ class _OnBoarding3PageState extends State<OnBoarding3Page> {
             Padding(
               padding: const EdgeInsets.all(8.0),
               child: Image(
-                image: AssetImage('assets/images/3on.png') 
+                image: AssetImage('assets/images/on3.png') 
               ),
             ),
             Padding(

@@ -1,0 +1,109 @@
+import 'dart:convert';
+
+class QrInOutResponseModel {
+    final String? message;
+    final Attendance? attendance;
+    final int? attendanceId;
+
+    QrInOutResponseModel({
+        this.message,
+        this.attendance,
+        this.attendanceId,
+    });
+
+    QrInOutResponseModel copyWith({
+        String? message,
+        Attendance? attendance,
+        int? attendanceId,
+    }) => 
+        QrInOutResponseModel(
+            message: message ?? this.message,
+            attendance: attendance ?? this.attendance,
+            attendanceId: attendanceId ?? this.attendanceId,
+        );
+
+    factory QrInOutResponseModel.fromJson(String str) => QrInOutResponseModel.fromMap(json.decode(str));
+
+    String toJson() => json.encode(toMap());
+
+    factory QrInOutResponseModel.fromMap(Map<String, dynamic> json) => QrInOutResponseModel(
+        message: json["message"],
+        attendance: json["attendance"] == null ? null : Attendance.fromMap(json["attendance"]),
+        attendanceId: json["attendance_id"],
+    );
+
+    Map<String, dynamic> toMap() => {
+        "message": message,
+        "attendance": attendance?.toMap(),
+        "attendance_id": attendanceId,
+    };
+}
+
+class Attendance {
+    final int? userId;
+    final int? classListsId;
+    final DateTime? date;
+    final String? timeIn;
+    final String? uuid;
+    final DateTime? updatedAt;
+    final DateTime? createdAt;
+    final int? id;
+
+    Attendance({
+        this.userId,
+        this.classListsId,
+        this.date,
+        this.timeIn,
+        this.uuid,
+        this.updatedAt,
+        this.createdAt,
+        this.id,
+    });
+
+    Attendance copyWith({
+        int? userId,
+        int? classListsId,
+        DateTime? date,
+        String? timeIn,
+        String? uuid,
+        DateTime? updatedAt,
+        DateTime? createdAt,
+        int? id,
+    }) => 
+        Attendance(
+            userId: userId ?? this.userId,
+            classListsId: classListsId ?? this.classListsId,
+            date: date ?? this.date,
+            timeIn: timeIn ?? this.timeIn,
+            uuid: uuid ?? this.uuid,
+            updatedAt: updatedAt ?? this.updatedAt,
+            createdAt: createdAt ?? this.createdAt,
+            id: id ?? this.id,
+        );
+
+    factory Attendance.fromJson(String str) => Attendance.fromMap(json.decode(str));
+
+    String toJson() => json.encode(toMap());
+
+    factory Attendance.fromMap(Map<String, dynamic> json) => Attendance(
+        userId: json["user_id"],
+        classListsId: json["class_lists_id"],
+        date: json["date"] == null ? null : DateTime.parse(json["date"]),
+        timeIn: json["time_in"],
+        uuid: json["uuid"],
+        updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
+        createdAt: json["created_at"] == null ? null : DateTime.parse(json["created_at"]),
+        id: json["id"],
+    );
+
+    Map<String, dynamic> toMap() => {
+        "user_id": userId,
+        "class_lists_id": classListsId,
+        "date": "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
+        "time_in": timeIn,
+        "uuid": uuid,
+        "updated_at": updatedAt?.toIso8601String(),
+        "created_at": createdAt?.toIso8601String(),
+        "id": id,
+    };
+}

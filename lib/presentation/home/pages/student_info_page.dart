@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/core/core.dart';
+import 'package:fath_school/core/core.dart';
 
 class StudentInfoPage extends StatefulWidget {
   const StudentInfoPage({super.key});

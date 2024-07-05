@@ -1,15 +1,18 @@
+import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendance_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/qrout_attendance/qrout_attendance_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_absensi_app/data/datasources/attendance_remote_datasource.dart';
-import 'package:flutter_absensi_app/data/datasources/auth_remote_datasource.dart';
-import 'package:flutter_absensi_app/data/datasources/permisson_remote_datasource.dart';
-import 'package:flutter_absensi_app/presentation/auth/bloc/logout/logout_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/add_permission/add_permission_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/checkin_attendance/checkin_attendance_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/checkout_attendance/checkout_attendance_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/get_attendance_by_date/get_attendance_by_date_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/get_company/get_company_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
-import 'package:flutter_absensi_app/presentation/home/bloc/update_user_register_face/update_user_register_face_bloc.dart';
+import 'package:fath_school/data/datasources/attendance_remote_datasource.dart';
+import 'package:fath_school/data/datasources/auth_remote_datasource.dart';
+import 'package:fath_school/data/datasources/permisson_remote_datasource.dart';
+import 'package:fath_school/presentation/auth/bloc/logout/logout_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/add_permission/add_permission_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/checkin_attendance/checkin_attendance_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/checkout_attendance/checkout_attendance_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/get_attendance_by_date/get_attendance_by_date_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/get_school/get_school_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/update_user_register_face/update_user_register_face_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import 'core/core.dart';
@@ -39,7 +42,7 @@ class MyApp extends StatelessWidget {
               UpdateUserRegisterFaceBloc(AuthRemoteDatasource()),
         ),
         BlocProvider(
-          create: (context) => GetCompanyBloc(AttendanceRemoteDatasource()),
+          create: (context) => GetSchoolBloc(AttendanceRemoteDatasource()),
         ),
         BlocProvider(
           create: (context) => IsCheckedinBloc(AttendanceRemoteDatasource()),
@@ -59,9 +62,21 @@ class MyApp extends StatelessWidget {
           create: (context) =>
               GetAttendanceByDateBloc(AttendanceRemoteDatasource()),
         ),
+        BlocProvider(
+          create: (context) =>
+              GetLessonBloc(AttendanceRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              QrinAttendanceBloc(AttendanceRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              QroutAttendanceBloc(AttendanceRemoteDatasource()),
+        ),
       ],
       child: MaterialApp(
-        title: 'Flutter Demo',
+        title: 'Fathschool',
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
           dividerTheme:
