@@ -45,12 +45,12 @@ class _HistoryPageState extends State<HistoryPage> {
     await _getAttendanceForCurrentDate();
   }
 
-  String _convertToGmt7(String time) {
-    final utcTime = DateFormat('HH:mm:ss').parseUtc(time);
-    final gmt7 = tz.getLocation('Asia/Jakarta');
-    final gmt7Time = tz.TZDateTime.from(utcTime, gmt7);
-    return DateFormat('HH:mm:ss').format(gmt7Time);
-  }
+  // String _convertToGmt7(String time) {
+  //   final utcTime = DateFormat('HH:mm:ss').parseUtc(time);
+  //   final gmt7 = tz.getLocation('Asia/Jakarta');
+  //   final gmt7Time = tz.TZDateTime.from(utcTime, gmt7);
+  //   return DateFormat('HH:mm:ss').format(gmt7Time);
+  // }
 
   @override
   Widget build(BuildContext context) {
@@ -174,7 +174,8 @@ class _HistoryPageState extends State<HistoryPage> {
                           children: [
                             HistoryAttendance(
                               statusAbsen: 'Datang',
-                              time: attendance.timeIn != null ? _convertToGmt7(attendance.timeIn!) : 'N/A',
+                              // time: attendance.timeIn != null ? _convertToGmt7(attendance.timeIn!) : 'N/A',
+                              time: attendance.timeIn != null ? attendance.timeIn! : 'N/A',
                               date: attendance.date.toString(),
                             ),
                             const SpaceHeight(10.0),
@@ -188,7 +189,8 @@ class _HistoryPageState extends State<HistoryPage> {
                             HistoryAttendance(
                               statusAbsen: 'Pulang',
                               isAttendanceIn: false,
-                              time: attendance.timeOut != null ? _convertToGmt7(attendance.timeOut!) : 'N/A',
+                              // time: attendance.timeOut != null ? _convertToGmt7(attendance.timeOut!) : 'N/A',
+                              time: attendance.timeOut != null ? attendance.timeOut! : 'N/A',
                               date: attendance.date.toString(),
                             ),
                             const SpaceHeight(10.0),
