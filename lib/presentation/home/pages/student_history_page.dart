@@ -1,3 +1,5 @@
+import 'package:fath_school/data/models/response/student_attendance_response_model.dart';
+import 'package:fath_school/presentation/home/bloc/student_attendance/student_attendance_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/presentation/home/bloc/get_attendance_by_date/get_attendance_by_date_bloc.dart';
 import 'package:fath_school/presentation/home/pages/student_info_page.dart';
@@ -35,7 +37,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
 
   Future<void> _getAttendanceForCurrentDate() async {
     final currentDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    context.read<GetAttendanceByDateBloc>().add(GetAttendanceByDateEvent.getAttendanceByDate(currentDate));
+    context.read<StudentAttendanceBloc>().add(StudentAttendanceEvent.getStudentAttendance(currentDate));
   }
 
   Future<void> _refreshData() async {
@@ -58,7 +60,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
             image: DecorationImage(
               image: AssetImage("assets/images/bg_color.png"),
               fit: BoxFit.fill,
-            )
+            ),
           ),
         ),
         Scaffold(
@@ -74,7 +76,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
               child: Container(
                 decoration: BoxDecoration(
                   color: Colors.white,
-                  borderRadius: BorderRadius.circular(20.0)
+                  borderRadius: BorderRadius.circular(20.0),
                 ),
                 child: ListView(
                   padding: const EdgeInsets.all(18.0),
@@ -92,8 +94,8 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                           _focusedDay = focusedDay;
                         });
                         final selectedDate = DateFormat('yyyy-MM-dd').format(selectedDay);
-                        context.read<GetAttendanceByDateBloc>().add(
-                          GetAttendanceByDateEvent.getAttendanceByDate(selectedDate),
+                        context.read<StudentAttendanceBloc>().add(
+                          StudentAttendanceEvent.getStudentAttendance(selectedDate),
                         );
                       },
                       availableCalendarFormats: const {
@@ -109,11 +111,11 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                       calendarStyle: const CalendarStyle(
                         selectedDecoration: BoxDecoration(
                           color: Color(0xff060165),
-                          shape: BoxShape.circle
+                          shape: BoxShape.circle,
                         ),
                         todayDecoration: BoxDecoration(
                           color: Colors.blueAccent,
-                          shape: BoxShape.circle
+                          shape: BoxShape.circle,
                         ),
                         weekendTextStyle: TextStyle(
                           color: Colors.redAccent,
@@ -121,14 +123,25 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                       ),
                     ),
                     const SizedBox(height: 45.0),
-                    // List of classes with expandable details
-                    _buildClassTile("XI PPLG 2", "25", "2", "1", "5"),
-                    const SizedBox(height: 8.0), // Add space between tiles
-                    _buildClassTile("X PPLG 1", "36", "0", "0", "0"),
-                    const SizedBox(height: 8.0), // Add space between tiles
-                    _buildClassTile("X TJKJ 2", "23", "2", "4", "6"),
-                    const SizedBox(height: 8.0), // Add space between tiles
-                    _buildClassTile("XI TJKJ 3", "33", "2", "3", "2"),
+                  BlocBuilder<StudentAttendanceBloc, StudentAttendanceState>(
+                    builder: (context, state) {
+                      return state.when(
+                        initial: () => Center(child: Text('Initial state')),
+                        loading: () => Center(child: CircularProgressIndicator()),
+                        loaded: (data) => Column(
+                          children: data.data!.map((datum) {
+                            final className = datum.datumClass?.first.name?? 'Unknown Class';
+                            final hadir = datum.attendance?.status == 'present'? '1' : '0';
+                            final izin = datum.attendance?.status == 'izin'? '1' : '0';
+                            final tanpaKet = datum.attendance?.status == 'absent'? '1' : '0';
+                            return _buildClassTile(className, hadir, izin, tanpaKet, data);
+                          }).toList(),
+                        ),
+                        empty: () => Center(child: Text('No data available')),
+                        error: (message) => Center(child: Text('Error: $message')),
+                      );
+                    },
+                  ),
                   ],
                 ),
               ),
@@ -139,7 +152,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
     );
   }
 
-  Widget _buildClassTile(String className, String hadir, String sakit, String izin, String tanpaKet) {
+  Widget _buildClassTile(String className, String hadir, String izin, String tanpaKet, loadedData) {
     return Container(
       decoration: BoxDecoration(
         color: Color(0xffF6F6F6),
@@ -170,23 +183,22 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                 children: [
                   Text(className, style: TextStyle(fontSize: 18, color: Colors.black, fontFamily: 'roboto', fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
-                  Text("Hadir: $hadir Sakit: $sakit Izin: $izin Tanpa Ket: $tanpaKet", style: TextStyle(fontSize: 14, color: Colors.black)),
+                  Text("Hadir: $hadir Izin: $izin Tanpa Ket: $tanpaKet", style: TextStyle(fontSize: 14, color: Colors.black)),
                 ],
               ),
             ),
           ],
         ),
-        children: <Widget>[
-          _buildCategoryDetails("Hadir", ["HANA", "HANI"]),
-          _buildCategoryDetails("Sakit", ["HANO"]),
-          _buildCategoryDetails("Izin", ["HUNA"]),
-          _buildCategoryDetails("Tanpa Ket", ["HINU"]),
-        ],
+       children: <Widget>[
+      _buildCategoryDetails("Hadir", loadedData.data!.where((datum) => datum.attendance?.status == 'present').map((Datum datum) => datum.attendance?.student?.name ?? '').toList()),
+      _buildCategoryDetails("Izin", loadedData.data!.where((datum) => datum.attendance?.status == 'izin').map((Datum datum) => datum.attendance?.student?.name ?? '').toList()),
+      _buildCategoryDetails("Tanpa Ket", loadedData.data!.where((datum) => datum.attendance?.status == 'absent').map((Datum datum) => datum.attendance?.student?.name ?? '').toList()),
+    ],
       ),
     );
   }
 
-  Widget _buildCategoryDetails(String category, List<String> students) {
+  Widget _buildCategoryDetails(String category, List<dynamic> students) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [

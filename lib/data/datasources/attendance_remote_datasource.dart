@@ -10,6 +10,7 @@ import 'package:fath_school/data/models/response/checkinout_response_model.dart'
 import 'package:fath_school/data/models/response/lesson_response_model.dart';
 import 'package:fath_school/data/models/response/qrinout_response_model.dart';
 import 'package:fath_school/data/models/response/school_response_model.dart';
+import 'package:fath_school/data/models/response/student_attendance_response_model.dart';
 import 'package:http/http.dart' as http;
 
 class AttendanceRemoteDatasource {
@@ -200,6 +201,27 @@ Future<Either<String, LessonResponseModel>> getLesson() async {
       ));
     } else {
       return const Left('Failed to get checkedin status');
+    }
+  }
+
+  Future<Either<String, StudentAttendanceResponseModel>> getStudentAttendance(
+      String date) async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final url =
+        Uri.parse('${Variables.baseUrl}/api/student-attendances?date=$date');
+    final response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authData?.token}',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      return Right(StudentAttendanceResponseModel.fromJson(response.body));
+    } else {
+      return const Left('Failed to get student attendance');
     }
   }
 }

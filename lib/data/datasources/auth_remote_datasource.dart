@@ -85,4 +85,20 @@ class AuthRemoteDatasource {
       }),
     );
   }
+
+  // Future<void> getId(int userId) async {
+  //   final authData = await AuthLocalDatasource().getAuthData();
+  //   final url = Uri.parse('${Variables.baseUrl}/api/userid');
+  //   await http.post(
+  //     url,
+  //     headers: {
+  //       'Accept': 'application/json',
+  //       'Content-Type': 'application/json',
+  //       'Authorization': 'Bearer ${authData?.token}',
+  //     },
+  //     body: jsonEncode({
+  //       'user_id': userId,
+  //     }),
+  //   );
+  // }
 }

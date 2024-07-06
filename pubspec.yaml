@@ -31,8 +31,10 @@ dependencies:
   calendar_timeline_sbk: ^1.1.7
   camera: ^0.10.5+9
   cupertino_icons: ^1.0.6
+  dart_markdown: ^3.1.7
   dartz: ^0.10.1
   dotted_border: ^2.1.0
+  equatable: ^2.0.5
   firebase_core: ^3.1.1
   firebase_messaging: ^15.0.2
   flutter:
@@ -74,11 +76,9 @@ dev_dependencies:
     sdk: flutter
   freezed: ^2.5.2
 
-
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
 # The following section is specific to Flutter packages.
-
 flutter:
 
   # The following line ensures that the Material Icons font is
@@ -122,7 +122,6 @@ flutter_gen:
   output: lib/core/assets/
   integrations:
     flutter_svg: true
-
 
 flutter_launcher_icons:
   android: true

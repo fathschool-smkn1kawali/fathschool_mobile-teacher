@@ -1,7 +1,11 @@
+import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/data/datasources/journal_remote_datasource.dart';
+import 'package:fath_school/presentation/home/bloc/add_journal/add_journal_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrout_attendance/qrout_attendance_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/student_attendance/student_attendance_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/data/datasources/attendance_remote_datasource.dart';
 import 'package:fath_school/data/datasources/auth_remote_datasource.dart';
@@ -15,6 +19,7 @@ import 'package:fath_school/presentation/home/bloc/get_school/get_school_bloc.da
 import 'package:fath_school/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/update_user_register_face/update_user_register_face_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:http/http.dart' as http;
 
 import 'core/core.dart';
 import 'presentation/auth/bloc/login/login_bloc.dart';
@@ -77,6 +82,13 @@ class MyApp extends StatelessWidget {
         ),
         BlocProvider(
           create: (context) => IsQredinBloc(AttendanceRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) =>
+              StudentAttendanceBloc(AttendanceRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) => AddJournalBloc(JournalRemoteDatasource()),
         ),
       ],
       child: MaterialApp(

@@ -30,8 +30,8 @@ class LessonResponseModel {
 class Lesson {
     final int? teacherId;
     final String? teacherName;
-    final int? lessonId;
-    final String? lessonName;
+    final int? subjectId;
+    final String? subjectName;
     final int? classId;
     final String? className;
     final String? timeIn;
@@ -40,8 +40,8 @@ class Lesson {
     Lesson({
         this.teacherId,
         this.teacherName,
-        this.lessonId,
-        this.lessonName,
+        this.subjectId,
+        this.subjectName,
         this.classId,
         this.className,
         this.timeIn,
@@ -51,8 +51,8 @@ class Lesson {
     Lesson copyWith({
         int? teacherId,
         String? teacherName,
-        int? lessonId,
-        String? lessonName,
+        int? subjectId,
+        String? subjectName,
         int? classId,
         String? className,
         String? timeIn,
@@ -61,8 +61,8 @@ class Lesson {
         Lesson(
             teacherId: teacherId ?? this.teacherId,
             teacherName: teacherName ?? this.teacherName,
-            lessonId: lessonId ?? this.lessonId,
-            lessonName: lessonName ?? this.lessonName,
+            subjectId: subjectId ?? this.subjectId,
+            subjectName: subjectName ?? this.subjectName,
             classId: classId ?? this.classId,
             className: className ?? this.className,
             timeIn: timeIn ?? this.timeIn,
@@ -76,8 +76,8 @@ class Lesson {
     factory Lesson.fromMap(Map<String, dynamic> json) => Lesson(
         teacherId: json["teacher_id"],
         teacherName: json["teacher_name"],
-        lessonId: json["lesson_id"],
-        lessonName: json["lesson_name"],
+        subjectId: json["subject_id"],
+        subjectName: json["subject_name"],
         classId: json["class_id"],
         className: json["class_name"],
         timeIn: json["time_in"],
@@ -87,8 +87,8 @@ class Lesson {
     Map<String, dynamic> toMap() => {
         "teacher_id": teacherId,
         "teacher_name": teacherName,
-        "lesson_id": lessonId,
-        "lesson_name": lessonName,
+        "subject_id": subjectId,
+        "subject_name": subjectName,
         "class_id": classId,
         "class_name": className,
         "time_in": timeIn,

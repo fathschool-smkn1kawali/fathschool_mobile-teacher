@@ -39,21 +39,24 @@ class User {
     final String? username;
     final String? email;
     final String? role;
-    final dynamic emailVerifiedAt;
+    final DateTime? emailVerifiedAt;
     final dynamic twoFactorConfirmedAt;
+    final dynamic rememberToken;
+    final dynamic fcmToken;
     final dynamic currentTeamId;
-    final String? profilePhotoPath;
+    final dynamic profilePhotoPath;
     final int? status;
-    final dynamic phone;
-    final dynamic address;
+    final String? phone;
+    final String? address;
     final dynamic departmentId;
     final DateTime? dateOfBirth;
-    final dynamic gender;
+    final String? gender;
     final int? accountHold;
     final DateTime? createdAt;
     final DateTime? updatedAt;
     final int? tourCompleted;
-    final String? faceEmbedding;
+    final dynamic faceEmbedding;
+    final dynamic idReference;
     final dynamic department;
     final String? profilePhotoUrl;
     final String? joinDate;
@@ -66,6 +69,8 @@ class User {
         this.role,
         this.emailVerifiedAt,
         this.twoFactorConfirmedAt,
+        this.rememberToken,
+        this.fcmToken,
         this.currentTeamId,
         this.profilePhotoPath,
         this.status,
@@ -79,6 +84,7 @@ class User {
         this.updatedAt,
         this.tourCompleted,
         this.faceEmbedding,
+        this.idReference,
         this.department,
         this.profilePhotoUrl,
         this.joinDate,
@@ -90,21 +96,24 @@ class User {
         String? username,
         String? email,
         String? role,
-        dynamic emailVerifiedAt,
+        DateTime? emailVerifiedAt,
         dynamic twoFactorConfirmedAt,
+        dynamic rememberToken,
+        dynamic fcmToken,
         dynamic currentTeamId,
-        String? profilePhotoPath,
+        dynamic profilePhotoPath,
         int? status,
-        dynamic phone,
-        dynamic address,
+        String? phone,
+        String? address,
         dynamic departmentId,
         DateTime? dateOfBirth,
-        dynamic gender,
+        String? gender,
         int? accountHold,
         DateTime? createdAt,
         DateTime? updatedAt,
         int? tourCompleted,
-        String? faceEmbedding,
+        dynamic faceEmbedding,
+        dynamic idReference,
         dynamic department,
         String? profilePhotoUrl,
         String? joinDate,
@@ -117,6 +126,8 @@ class User {
             role: role ?? this.role,
             emailVerifiedAt: emailVerifiedAt ?? this.emailVerifiedAt,
             twoFactorConfirmedAt: twoFactorConfirmedAt ?? this.twoFactorConfirmedAt,
+            rememberToken: rememberToken ?? this.rememberToken,
+            fcmToken: fcmToken ?? this.fcmToken,
             currentTeamId: currentTeamId ?? this.currentTeamId,
             profilePhotoPath: profilePhotoPath ?? this.profilePhotoPath,
             status: status ?? this.status,
@@ -130,6 +141,7 @@ class User {
             updatedAt: updatedAt ?? this.updatedAt,
             tourCompleted: tourCompleted ?? this.tourCompleted,
             faceEmbedding: faceEmbedding ?? this.faceEmbedding,
+            idReference: idReference ?? this.idReference,
             department: department ?? this.department,
             profilePhotoUrl: profilePhotoUrl ?? this.profilePhotoUrl,
             joinDate: joinDate ?? this.joinDate,
@@ -145,8 +157,10 @@ class User {
         username: json["username"],
         email: json["email"],
         role: json["role"],
-        emailVerifiedAt: json["email_verified_at"],
+        emailVerifiedAt: json["email_verified_at"] == null ? null : DateTime.parse(json["email_verified_at"]),
         twoFactorConfirmedAt: json["two_factor_confirmed_at"],
+        rememberToken: json["remember_token"],
+        fcmToken: json["fcm_token"],
         currentTeamId: json["current_team_id"],
         profilePhotoPath: json["profile_photo_path"],
         status: json["status"],
@@ -160,6 +174,7 @@ class User {
         updatedAt: json["updated_at"] == null ? null : DateTime.parse(json["updated_at"]),
         tourCompleted: json["tour_completed"],
         faceEmbedding: json["face_embedding"],
+        idReference: json["id_reference"],
         department: json["department"],
         profilePhotoUrl: json["profile_photo_url"],
         joinDate: json["join_date"],
@@ -171,8 +186,10 @@ class User {
         "username": username,
         "email": email,
         "role": role,
-        "email_verified_at": emailVerifiedAt,
+        "email_verified_at": emailVerifiedAt?.toIso8601String(),
         "two_factor_confirmed_at": twoFactorConfirmedAt,
+        "remember_token": rememberToken,
+        "fcm_token": fcmToken,
         "current_team_id": currentTeamId,
         "profile_photo_path": profilePhotoPath,
         "status": status,
@@ -186,6 +203,7 @@ class User {
         "updated_at": updatedAt?.toIso8601String(),
         "tour_completed": tourCompleted,
         "face_embedding": faceEmbedding,
+        "id_reference": idReference,
         "department": department,
         "profile_photo_url": profilePhotoUrl,
         "join_date": joinDate,

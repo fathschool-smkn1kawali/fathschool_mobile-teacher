@@ -1,22 +1,23 @@
-import 'dart:async';
 import 'dart:io';
-
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/material.dart';
-import 'package:fath_school/presentation/home/pages/main_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
-
-import '../../../core/components/custom_date_picker.dart';
-import '../../../core/components/custom_time_picker.dart';
-import '../../../core/core.dart';
-
+import 'package:fath_school/core/components/custom_date_picker.dart';
+import 'package:fath_school/core/components/custom_time_picker.dart';
+import 'package:fath_school/core/components/custom_text_field.dart';
+import 'package:fath_school/core/constants/variables.dart';
+import 'package:fath_school/presentation/home/bloc/add_journal/add_journal_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
+import 'package:fath_school/presentation/home/pages/main_page.dart';
+import 'package:fath_school/core/core.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 class JournalPage extends StatefulWidget {
-  const JournalPage({super.key});
+  const JournalPage({Key? key}) : super(key: key);
 
   @override
-  State<JournalPage> createState() => _JournalPageState();
+  _JournalPageState createState() => _JournalPageState();
 }
 
 class _JournalPageState extends State<JournalPage> {
@@ -24,12 +25,14 @@ class _JournalPageState extends State<JournalPage> {
   late final TextEditingController dateController;
   late final TextEditingController timeController;
   late final TextEditingController descriptionController;
+  String? _selectedClassName;
 
   @override
   void initState() {
     dateController = TextEditingController();
     timeController = TextEditingController();
     descriptionController = TextEditingController();
+    context.read<GetLessonBloc>().add(const GetLessonEvent.getLesson());
     super.initState();
   }
 
@@ -41,26 +44,31 @@ class _JournalPageState extends State<JournalPage> {
     setState(() {
       if (pickedFile != null) {
         imagePath = pickedFile.path;
+        _saveImagePath(imagePath!);
       } else {
         debugPrint('No file selected.');
       }
     });
   }
 
+  Future<void> _saveImagePath(String imagePath) async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.setString('image_path', imagePath);
+  }
+
+  Future<void> _clearImagePath() async {
+    final SharedPreferences prefs = await SharedPreferences.getInstance();
+    await prefs.remove('image_path');
+  }
 
   String formatDate(DateTime date) {
-    // Gunakan DateFormat untuk mengatur format tanggal
     final dateFormatter = DateFormat('yyyy-MM-dd');
-    // Kembalikan tanggal dalam format yang dinginkan
     return dateFormatter.format(date);
   }
-  
 
-  String formatTime(DateTime time) {
-    // Gunakan DateFormat untuk mengatur format tanggal
-    final timeFormatter = DateFormat('HH:mm:ss');
-    // Kembalikan tanggal dalam format yang dinginkan
-    return timeFormatter.format(time);
+  String formatTime(TimeOfDay time) {
+    final formattedTime = '${time.hour}:${time.minute.toString().padLeft(2, '0')}:00';
+    return formattedTime;
   }
 
   @override
@@ -72,14 +80,13 @@ class _JournalPageState extends State<JournalPage> {
             image: DecorationImage(
               image: AssetImage("assets/images/bg_color.png"),
               fit: BoxFit.fill,
-              )
+            ),
           ),
         ),
         Scaffold(
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             title: const Text("Jurnal"),
-            
           ),
           backgroundColor: Colors.transparent,
           body: ListView(
@@ -90,21 +97,50 @@ class _JournalPageState extends State<JournalPage> {
                 onDateSelected: (selectedDate) =>
                     dateController.text = formatDate(selectedDate).toString(),
               ),
-              const SpaceHeight(16.0),
+              const SizedBox(height: 16.0),
               CustomTimePicker(
                 label: 'Jam',
                 onTimeSelected: (selectedTime) {
-                     String formattedTime = '${selectedTime.hour}:${selectedTime.minute.toString().padLeft(2, '0')}';
-                     timeController.text = formattedTime;
+                  timeController.text = formatTime(selectedTime);
                 },
               ),
-              const SpaceHeight(16.0),
+              const SizedBox(height: 16.0),
+              const Padding(
+                padding: EdgeInsets.only(bottom: 12.0),
+                child: Text(
+                  'Kelas',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+              DropdownButtonFormField(
+                decoration: const InputDecoration(
+                  labelText: 'Kelas',
+                  border: OutlineInputBorder(),
+                ),
+                value: _selectedClassName,
+                onChanged: (value) {
+                  setState(() {
+                    _selectedClassName = value as String?;
+                  });
+                },
+                items: context.watch<GetLessonBloc>().state.maybeWhen(
+                      orElse: () => [],
+                      success: (lessons) => lessons.map((lesson) {
+                        return DropdownMenuItem(
+                          value: lesson.className,
+                          child: Text(
+                              '${lesson.className} | ${lesson.timeIn} - ${lesson.timeOut}'),
+                        );
+                      }).toList(),
+                    ),
+              ),
+              const SizedBox(height: 16.0),
               CustomTextField(
                 controller: descriptionController,
                 label: 'Deskripsi',
                 maxLines: 5,
               ),
-              const SpaceHeight(26.0),
+              const SizedBox(height: 26.0),
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
                 child: GestureDetector(
@@ -120,10 +156,10 @@ class _JournalPageState extends State<JournalPage> {
                               height: 200.0,
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
-                                children: [
-                                  Assets.icons.image.svg(),
-                                  const SpaceHeight(18.0),
-                                  const Text('Lampiran'),
+                                children: const [
+                                  Icon(Icons.image, size: 40),
+                                  SizedBox(height: 18.0),
+                                  Text('Lampiran'),
                                 ],
                               ),
                             ),
@@ -135,69 +171,74 @@ class _JournalPageState extends State<JournalPage> {
                           ),
                           child: Image.file(
                             File(imagePath!),
-                            // height: 120.0,
                             fit: BoxFit.cover,
+                            height: 200.0,
                           ),
                         ),
                 ),
               ),
-              const SpaceHeight(65.0),
-              Button.filled(
+              const SizedBox(height: 65.0),
+              BlocConsumer<AddJournalBloc, AddJournalState>(
+                listener: (context, state) {
+                  state.maybeWhen(
+                    orElse: () {},
+                    error: (message) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          content: Text(message),
+                          backgroundColor: AppColors.red,
+                        ),
+                      );
+                    },
+                    success: () {
+                      dateController.clear();
+                      descriptionController.clear();
+                      timeController.clear();
+                      _selectedClassName = null;
+                      setState(() {
+                        imagePath = null;
+                      });
+                      _clearImagePath();
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Jurnal berhasil ditambahkan'),
+                          backgroundColor: AppColors.primary,
+                        ),
+                      );
+                      Navigator.pushReplacement(
+                        context,
+                        MaterialPageRoute(
+                          builder: (context) => const MainPage(),
+                        ),
+                      );
+                    },
+                  );
+                },
+                builder: (context, state) {
+                  return state.maybeWhen(
+                    orElse: () {
+                      return Button.filled(
                         onPressed: () {
+                          final image = imagePath;
+                          context.read<AddJournalBloc>().add(
+                                AddJournalEvent.addJournal(
+                                  date: dateController.text,
+                                  time: timeController.text,
+                                  description: descriptionController.text,
+                                  classLists: _selectedClassName!,
+                                  image: image!,
+                                ),
+                              );
                         },
-                        label: 'Kirm Jurnal',
-                      ),
-              // BlocConsumer<AddJournalBloc, AddJournalState>(
-              //   listener: (context, state) {
-              //     state.maybeWhen(
-              //       orElse: () {},
-              //       error: (message) {
-              //         ScaffoldMessenger.of(context).showSnackBar(
-              //           SnackBar(
-              //             content: Text(message),
-              //             backgroundColor: AppColors.red,
-              //           ),
-              //         );
-              //       },
-              //       success: () {
-              //         dateController.clear();
-              //         reasonController.clear();
-              //         setState(() {
-              //           imagePath = null;
-              //         });
-              //         ScaffoldMessenger.of(context).showSnackBar(
-              //           const SnackBar(
-              //             content: Text('Submit Izin success'),
-              //             backgroundColor: AppColors.primary,
-              //           ),
-              //         );
-              //         context.pushReplacement(const MainPage());
-              //       },
-              //     );
-              //   },
-              //   builder: (context, state) {
-              //     return state.maybeWhen(
-              //       orElse: () {
-              //         return Button.filled(
-              //           onPressed: () {
-              //             final image =
-              //                 imagePath != null ? XFile(imagePath!) : null;
-              //             context.read<AddJournalBloc>().add(
-              //                   AddJournalEvent.addJournal(
-              //                       date: dateController.text,
-              //                       reason: reasonController.text,
-              //                       image: image!),
-              //                 );
-              //           },
-              //           label: 'Kirm Permintaan',
-              //         );
-              //       },
-              //       loading: () => const Center(
-              //         child: CircularProgressIndicator(),
-              //       ),
-              //     );
-              //   },
-              // ),
+                        label: 'Kirim Jurnal',
+                      );
+                    },
+                    loading: () => const Center(
+                      child: CircularProgressIndicator(),
+                    ),
+                  );
+                },
+              ),
             ],
           ),
         ),
