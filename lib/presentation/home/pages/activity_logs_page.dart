@@ -1,4 +1,8 @@
+import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/presentation/home/bloc/get_activity_log/get_activity_log_bloc.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 
 class ActivityLogsPage extends StatefulWidget {
   const ActivityLogsPage({super.key});
@@ -8,8 +12,35 @@ class ActivityLogsPage extends StatefulWidget {
 }
 
 class _ActivityLogsPageState extends State<ActivityLogsPage> {
+  late GetActivityLogBloc _activityLogBloc;
+
+  @override
+  void initState() {
+    super.initState();
+    _activityLogBloc = context.read<GetActivityLogBloc>();
+    _initialize();
+  }
+
+  Future<void> _initialize() async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final userId = authData?.user?.id ?? 0; // Ensure userId is an int
+
+    // Fetch the activity logs with the userId
+    _activityLogBloc.add(FetchActivityLog(userId));
+  }
+
+  Future<void> _refresh() async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final userId = authData?.user?.id ?? 0;
+    _activityLogBloc.add(FetchActivityLog(userId));
+  }
+
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
+    final double paddingHorizontal = screenSize.width * 0.03; // 5% of screen width
+    final double paddingVertical = screenSize.height * 0.01; // 1% of screen height
+
     return Stack(
       children: [
         Container(
@@ -17,7 +48,7 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
             image: DecorationImage(
               image: AssetImage("assets/images/bg_color.png"),
               fit: BoxFit.fill,
-              )
+            ),
           ),
         ),
         Scaffold(
@@ -26,447 +57,107 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
             backgroundColor: Colors.transparent,
           ),
           backgroundColor: Colors.transparent,
-          body: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(20.0),
-              child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:0.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6.0),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.25),
-                              spreadRadius: 2,
-                              blurRadius: 4,
-                              offset: Offset(0, 4)
-                            )
-                          ]
-                        ),
-                        width: double.infinity,
-                        height: 100.0,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "10:00 WIB",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 25.0,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.black
+          body: RefreshIndicator(
+            onRefresh: _refresh,
+            child: BlocBuilder<GetActivityLogBloc, GetActivityLogState>(
+              builder: (context, state) {
+                if (state is ActivityLogLoading) {
+                  return const Center(child: CircularProgressIndicator());
+                } else if (state is ActivityLogLoaded) {
+                  return SingleChildScrollView(
+                    physics: const AlwaysScrollableScrollPhysics(),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: paddingHorizontal,
+                        vertical: paddingVertical,
+                      ),
+                      child: Column(
+                        children: state.activityLogs.map((log) {
+                          return Padding(
+                            padding: EdgeInsets.symmetric(vertical: paddingVertical),
+                            child: LayoutBuilder(
+                              builder: (context, constraints) {
+                                return Container(
+                                  decoration: BoxDecoration(
+                                    color: Colors.white,
+                                    borderRadius: BorderRadius.circular(6.0),
+                                    boxShadow: [
+                                      BoxShadow(
+                                        color: Colors.grey.withOpacity(0.25),
+                                        spreadRadius: 2,
+                                        blurRadius: 4,
+                                        offset: const Offset(0, 4),
+                                      ),
+                                    ],
                                   ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Mengisi Jurnal",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xff6A7D94)
+                                  width: double.infinity,
+                                  child: Padding(
+                                    padding: EdgeInsets.all(paddingHorizontal),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          '${log.time} WIB',
+                                          style: const TextStyle(
+                                            fontFamily: 'roboto',
+                                            fontSize: 25.0,
+                                            fontWeight: FontWeight.w900,
+                                            color: Colors.black,
+                                          ),
+                                        ),
+                                        SizedBox(height: paddingVertical),
+                                        Text(
+                                          DateFormat('dd-MM-yyyy').format(log.createdAt),
+                                          style: const TextStyle(
+                                            fontFamily: 'roboto',
+                                            fontSize: 14.0,
+                                            fontWeight: FontWeight.normal,
+                                            color: Color(0xff6A7D94),
+                                          ),
+                                        ),
+                                        SizedBox(height: paddingVertical * 1),
+                                        Text(
+                                          log.description,
+                                          style: const TextStyle(
+                                            fontFamily: 'roboto',
+                                            fontSize: 18.0,
+                                            fontWeight: FontWeight.normal,
+                                            color: Color(0xff6A7D94),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ),
-                              ),
+                                );
+                              },
                             ),
-                          ],
-                        )
+                          );
+                        }).toList(),
                       ),
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:0.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6.0),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.25),
-                              spreadRadius: 2,
-                              blurRadius: 4,
-                              offset: Offset(0, 4)
-                            )
-                          ]
+                  );
+                } else if (state is ActivityLogError) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(state.message),
+                        const SizedBox(height: 10),
+                        ElevatedButton(
+                          onPressed: _refresh,
+                          child: const Text('Refresh'),
                         ),
-                        width: double.infinity,
-                        height: 100.0,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "10:00 WIB",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 25.0,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.black
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Mengisi Jurnal",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xff6A7D94)
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ),
+                      ],
                     ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:0.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6.0),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.25),
-                              spreadRadius: 2,
-                              blurRadius: 4,
-                              offset: Offset(0, 4)
-                            )
-                          ]
-                        ),
-                        width: double.infinity,
-                        height: 100.0,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "10:00 WIB",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 25.0,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.black
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Mengisi Jurnal",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xff6A7D94)
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:0.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6.0),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.25),
-                              spreadRadius: 2,
-                              blurRadius: 4,
-                              offset: Offset(0, 4)
-                            )
-                          ]
-                        ),
-                        width: double.infinity,
-                        height: 100.0,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "10:00 WIB",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 25.0,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.black
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Mengisi Jurnal",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xff6A7D94)
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:0.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6.0),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.25),
-                              spreadRadius: 2,
-                              blurRadius: 4,
-                              offset: Offset(0, 4)
-                            )
-                          ]
-                        ),
-                        width: double.infinity,
-                        height: 100.0,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "10:00 WIB",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 25.0,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.black
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Mengisi Jurnal",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xff6A7D94)
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:0.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6.0),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.25),
-                              spreadRadius: 2,
-                              blurRadius: 4,
-                              offset: Offset(0, 4)
-                            )
-                          ]
-                        ),
-                        width: double.infinity,
-                        height: 100.0,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "10:00 WIB",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 25.0,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.black
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Mengisi Jurnal",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xff6A7D94)
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:0.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6.0),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.25),
-                              spreadRadius: 2,
-                              blurRadius: 4,
-                              offset: Offset(0, 4)
-                            )
-                          ]
-                        ),
-                        width: double.infinity,
-                        height: 100.0,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "10:00 WIB",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 25.0,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.black
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Mengisi Jurnal",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xff6A7D94)
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ),
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:0.0),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(6.0),
-                          boxShadow: [
-                            BoxShadow(
-                              color: Colors.grey.withOpacity(0.25),
-                              spreadRadius: 2,
-                              blurRadius: 4,
-                              offset: Offset(0, 4)
-                            )
-                          ]
-                        ),
-                        width: double.infinity,
-                        height: 100.0,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "10:00 WIB",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 25.0,
-                                    fontWeight: FontWeight.w900,
-                                    color: Colors.black
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Padding(
-                              padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
-                              child: Align(
-                                alignment: Alignment.centerLeft,
-                                child: Text(
-                                  "Mengisi Jurnal",
-                                  style: TextStyle(
-                                    fontFamily: 'roboto',
-                                    fontSize: 16.0,
-                                    fontWeight: FontWeight.normal,
-                                    color: Color(0xff6A7D94)
-                                  ),
-                                ),
-                              ),
-                            ),
-                          ],
-                        )
-                      ),
-                    ),
-                  ],
-                ),
+                  );
+                }else if (state is ActivityLogEmpty) {
+                  return const Center(child: Text('No activity logs found'));
+                } else {
+                  return const Center(child: Text('No activity logs found'));
+                }
+              },
             ),
-            ),
+          ),
         ),
       ],
     );

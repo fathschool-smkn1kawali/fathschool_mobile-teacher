@@ -86,7 +86,7 @@ class _PermissionPageState extends State<PermissionPage> {
               ),
               const SpaceHeight(26.0),
               Padding(
-                padding: EdgeInsets.only(right: context.deviceWidth / 2),
+                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
                 child: GestureDetector(
                   onTap: _pickImage,
                   child: imagePath == null

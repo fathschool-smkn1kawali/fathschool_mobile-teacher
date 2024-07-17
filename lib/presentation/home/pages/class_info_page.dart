@@ -1,6 +1,9 @@
+import 'package:fath_school/data/datasources/class_info_remote_datasource.dart';
+import 'package:fath_school/presentation/home/bloc/class_info/class_info_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:fath_school/core/core.dart';
-import 'package:fath_school/presentation/home/pages/class_detail_page.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:fath_school/core/core.dart'; // Sesuaikan dengan import yang sesuai di aplikasi Anda
+import 'package:fath_school/presentation/home/pages/class_detail_page.dart'; // Jika diperlukan
 
 class ClassInfoPage extends StatefulWidget {
   const ClassInfoPage({super.key});
@@ -10,92 +13,76 @@ class ClassInfoPage extends StatefulWidget {
 }
 
 class _ClassInfoPageState extends State<ClassInfoPage> {
+  final classInfoBloc = ClassInfoBloc(ClassInfoRemoteDatasource());
+
+  @override
+  void initState() {
+    super.initState();
+    classInfoBloc.add(const FetchClassInfo());
+  }
+
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        Container(
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage("assets/images/bg_color.png"),
-              fit: BoxFit.fill,
-              )
-          ),
-        ),
-        Scaffold(
-          appBar: AppBar(
-            backgroundColor: Colors.transparent,
-            title: const Text("Info Siswa"),
-            
-          ),
-          backgroundColor: Colors.transparent,
-          body: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:10.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(6.0),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.25),
-                            spreadRadius: 2,
-                            blurRadius: 4,
-                            offset: Offset(0, 4)
-                          )
-                        ]
-                      ),
-                      width: double.infinity,
-                      height: 100.0,
-                      child: InkWell(
-                        onTap: () {
-                          context.push(const ClassDetailPage());
-                        },
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Padding(
-                                padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
-                                child: Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    "XI PPLG 3",
-                                    style: TextStyle(
-                                      fontFamily: 'roboto',
-                                      fontSize: 25.0,
-                                      fontWeight: FontWeight.w900,
-                                      color: Colors.black
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
-                                child: Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    "Total 36 Siswa",
-                                    style: TextStyle(
-                                      fontFamily: 'roboto',
-                                      fontSize: 16.0,
-                                      fontWeight: FontWeight.normal,
-                                      color: Color(0xff6A7D94)
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                      ),
-                      )
+    return Scaffold(
+      appBar: AppBar(
+        title: const Text("Info Siswa"),
+      ),
+      body: BlocBuilder<ClassInfoBloc, ClassInfoState>(
+        bloc: classInfoBloc,
+        builder: (context, state) {
+          if (state is ClassInfoLoading) {
+            return const Center(child: CircularProgressIndicator());
+          } else if (state is ClassInfoLoaded) {
+            return ListView.builder(
+              itemCount: state.classinfo.length,
+              itemBuilder: (context, index) {
+                final classInfo = state.classinfo[index];
+                return Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(6.0),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.25),
+                          spreadRadius: 2,
+                          blurRadius: 4,
+                          offset: const Offset(0, 4),
+                        ),
+                      ],
                     ),
-                ],
-              ),
-            ),
-        ),
-      ],
+                    child: ListTile(
+                      title: Text(
+                        classInfo.name,
+                        style: const TextStyle(
+                          fontFamily: 'roboto',
+                          fontSize: 21.0,
+                          fontWeight: FontWeight.w900,
+                          color: Colors.black,
+                        ),
+                      ),
+                      subtitle: Text("Total ${classInfo.totalUser} Siswa"),
+                      onTap: () {
+                        Navigator.push(context, MaterialPageRoute(builder: (context) => ClassDetailPage(classId: classInfo.id)));
+                      },
+                    ),
+                  ),
+                );
+              },
+            );
+          } else if (state is ClassInfoError) {
+            return Center(child: Text("Error: ${state.message}"));
+          }
+          return Container(); // Default kosong
+        },
+      ),
     );
+  }
+
+  @override
+  void dispose() {
+    classInfoBloc.close();
+    super.dispose();
   }
 }

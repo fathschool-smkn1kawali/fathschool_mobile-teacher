@@ -19,10 +19,10 @@ class QrInOutRequestModel {
     String toJson() => json.encode(toMap());
 
     factory QrInOutRequestModel.fromMap(Map<String, dynamic> json) => QrInOutRequestModel(
-        classListsId: json["class_lists_id"],
+        classListsId: json["qr_code_id"],
     );
 
     Map<String, dynamic> toMap() => {
-        "class_lists_id": classListsId,
+        "qr_code_id": classListsId,
     };
 }

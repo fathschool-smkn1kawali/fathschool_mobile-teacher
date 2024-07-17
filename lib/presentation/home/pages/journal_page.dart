@@ -13,6 +13,7 @@ import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.da
 import 'package:fath_school/presentation/home/pages/main_page.dart';
 import 'package:fath_school/core/core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+
 class JournalPage extends StatefulWidget {
   const JournalPage({Key? key}) : super(key: key);
 
@@ -25,15 +26,15 @@ class _JournalPageState extends State<JournalPage> {
   late final TextEditingController dateController;
   late final TextEditingController timeController;
   late final TextEditingController descriptionController;
-  String? _selectedClassName;
+  String? _selectedClassId;
 
   @override
   void initState() {
+    super.initState();
     dateController = TextEditingController();
     timeController = TextEditingController();
     descriptionController = TextEditingController();
     context.read<GetLessonBloc>().add(const GetLessonEvent.getLesson());
-    super.initState();
   }
 
   Future<void> _pickImage() async {
@@ -112,22 +113,22 @@ class _JournalPageState extends State<JournalPage> {
                   style: TextStyle(fontWeight: FontWeight.bold),
                 ),
               ),
-              DropdownButtonFormField(
+              DropdownButtonFormField<String>(
                 decoration: const InputDecoration(
                   labelText: 'Kelas',
                   border: OutlineInputBorder(),
                 ),
-                value: _selectedClassName,
+                value: _selectedClassId,
                 onChanged: (value) {
                   setState(() {
-                    _selectedClassName = value as String?;
+                    _selectedClassId = value;
                   });
                 },
                 items: context.watch<GetLessonBloc>().state.maybeWhen(
                       orElse: () => [],
                       success: (lessons) => lessons.map((lesson) {
-                        return DropdownMenuItem(
-                          value: lesson.className,
+                        return DropdownMenuItem<String>(
+                          value: lesson.classId.toString(),
                           child: Text(
                               '${lesson.className} | ${lesson.timeIn} - ${lesson.timeOut}'),
                         );
@@ -141,41 +142,37 @@ class _JournalPageState extends State<JournalPage> {
                 maxLines: 5,
               ),
               const SizedBox(height: 26.0),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
-                child: GestureDetector(
-                  onTap: _pickImage,
-                  child: imagePath == null
-                      ? DottedBorder(
-                          borderType: BorderType.RRect,
-                          color: Colors.grey,
-                          radius: const Radius.circular(18.0),
-                          dashPattern: const [8, 5],
-                          child: Center(
-                            child: SizedBox(
-                              height: 200.0,
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                children: const [
-                                  Icon(Icons.image, size: 40),
-                                  SizedBox(height: 18.0),
-                                  Text('Lampiran'),
-                                ],
-                              ),
+              GestureDetector(
+                onTap: _pickImage,
+                child: imagePath == null
+                    ? DottedBorder(
+                        borderType: BorderType.RRect,
+                        color: Colors.grey,
+                        radius: const Radius.circular(18.0),
+                        dashPattern: const [8, 5],
+                        child: Center(
+                          child: SizedBox(
+                            height: 200.0,
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: const [
+                                Icon(Icons.image, size: 40),
+                                SizedBox(height: 18.0),
+                                Text('Lampiran'),
+                              ],
                             ),
                           ),
-                        )
-                      : ClipRRect(
-                          borderRadius: const BorderRadius.all(
-                            Radius.circular(18.0),
-                          ),
-                          child: Image.file(
-                            File(imagePath!),
-                            fit: BoxFit.cover,
-                            height: 200.0,
-                          ),
                         ),
-                ),
+                      )
+                    : ClipRRect(
+                        borderRadius: const BorderRadius.all(
+                          Radius.circular(18.0),
+                        ),
+                        child: Image.file(
+                          File(imagePath!),
+                          fit: BoxFit.cover,
+                        ),
+                      ),
               ),
               const SizedBox(height: 65.0),
               BlocConsumer<AddJournalBloc, AddJournalState>(
@@ -194,8 +191,8 @@ class _JournalPageState extends State<JournalPage> {
                       dateController.clear();
                       descriptionController.clear();
                       timeController.clear();
-                      _selectedClassName = null;
                       setState(() {
+                        _selectedClassId = null;
                         imagePath = null;
                       });
                       _clearImagePath();
@@ -219,18 +216,26 @@ class _JournalPageState extends State<JournalPage> {
                     orElse: () {
                       return Button.filled(
                         onPressed: () {
-                          final image = imagePath;
-                          context.read<AddJournalBloc>().add(
-                                AddJournalEvent.addJournal(
-                                  date: dateController.text,
-                                  time: timeController.text,
-                                  description: descriptionController.text,
-                                  classLists: _selectedClassName!,
-                                  image: image!,
-                                ),
-                              );
+                          if (_selectedClassId != null && imagePath != null) {
+                            context.read<AddJournalBloc>().add(
+                                  AddJournalEvent.addJournal(
+                                    date: dateController.text,
+                                    time: timeController.text,
+                                    description: descriptionController.text,
+                                    classLists: _selectedClassId!,
+                                    image: imagePath!,
+                                  ),
+                                );
+                          } else {
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              const SnackBar(
+                                content: Text('Harap lengkapi semua bidang'),
+                                backgroundColor: AppColors.red,
+                              ),
+                            );
+                          }
                         },
-                        label: 'Kirim Jurnal',
+                       label: 'Kirim Jurnal',
                       );
                     },
                     loading: () => const Center(

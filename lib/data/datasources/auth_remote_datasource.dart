@@ -3,6 +3,8 @@ import 'package:dartz/dartz.dart';
 import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/data/models/response/auth_response_model.dart';
+import 'package:fath_school/data/models/response/forgot_password_response_model.dart';
+import 'package:fath_school/data/models/response/student_details_response_model.dart';
 import 'package:fath_school/data/models/response/user_response_model.dart';
 import 'package:http/http.dart' as http;
 
@@ -85,6 +87,70 @@ class AuthRemoteDatasource {
       }),
     );
   }
+
+   Future<Either<String, ForgotPasswordResponseModel>> forgotPassword(String phone) async {
+    final url = Uri.parse('${Variables.baseUrl}/api/forgot-password');
+    final response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+      },
+      body: jsonEncode({
+        'phone': phone,
+      }),
+    );
+
+    if (response.statusCode == 200) {
+      final forgotPasswordResponse = ForgotPasswordResponseModel.fromJson(response.body);
+      return Right(forgotPasswordResponse);
+    } else {
+      return const Left('Failed to Forgot Password');
+    }
+  }
+
+   Future<Either<String, ForgotPasswordResponseModel>> forgetPassword(String password , String passwordConfirmation) async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final url = Uri.parse('${Variables.baseUrl}/api/forget-password');
+    final response = await http.post(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authData?.token}',
+      },
+      body: jsonEncode({
+        'password': password,
+        'password_confirmation': passwordConfirmation,
+      }),
+    );
+
+    if (response.statusCode == 200) {
+      final forgotPasswordResponse = ForgotPasswordResponseModel.fromJson(response.body);
+      return Right(forgotPasswordResponse);
+    } else {
+      return const Left('Failed to Forgot Password');
+    }
+  }
+
+    Future<StudentDetailsResponseModel> getUserById(int userId) async {
+      final authData = await AuthLocalDatasource().getAuthData();
+      final url = Uri.parse('${Variables.baseUrl}/api/user/$userId');
+      final response = await http.get(
+        url,
+        headers: {
+          'Accept': 'application/json',
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer ${authData?.token}',
+        },
+      );
+
+      if (response.statusCode == 200) {   
+        return StudentDetailsResponseModel.fromJson(jsonDecode(response.body));
+      } else {
+        throw Exception(response.reasonPhrase);
+      }
+    }
 
   // Future<void> getId(int userId) async {
   //   final authData = await AuthLocalDatasource().getAuthData();

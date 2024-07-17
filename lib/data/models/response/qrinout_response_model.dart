@@ -87,7 +87,7 @@ class Attendance {
 
     factory Attendance.fromMap(Map<String, dynamic> json) => Attendance(
         userId: json["user_id"],
-        classListsId: json["class_lists_id"],
+        classListsId: json["qr_code_id"],
         date: json["date"] == null ? null : DateTime.parse(json["date"]),
         timeIn: json["time_in"],
         uuid: json["uuid"],
@@ -98,7 +98,7 @@ class Attendance {
 
     Map<String, dynamic> toMap() => {
         "user_id": userId,
-        "class_lists_id": classListsId,
+        "qr_code_id": classListsId,
         "date": "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
         "time_in": timeIn,
         "uuid": uuid,

@@ -45,6 +45,33 @@ class _SettingPageState extends State<SettingPage> {
     }
   }
 
+  void _showChangeAvatarDialog() {
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: Text('Ganti Foto Profile'),
+          content: Text('Apakah Anda yakin ingin mengubah gambar profil Anda?'),
+          actions: <Widget>[
+            TextButton(
+              child: Text('Batal'),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog
+              },
+            ),
+            TextButton(
+              child: Text('Iya'),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close dialog
+                _changeAvatar(); // Call function to pick image
+              },
+            ),
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -97,7 +124,7 @@ class _SettingPageState extends State<SettingPage> {
                             GestureDetector(
                               onTap: () {
                                 if (_avatarFile == null) {
-                                  _changeAvatar(); // Allow double-tap to select image
+                                  _showChangeAvatarDialog(); // Show confirmation dialog
                                 } else {
                                   setState(() {
                                     _showButtons = true; // Show buttons on double-tap
@@ -164,8 +191,9 @@ class _SettingPageState extends State<SettingPage> {
                                       Text(
                                         user?.name ?? 'Chopper Sensei',
                                         style: const TextStyle(
-                                          fontSize: 18.0,
+                                          fontSize: 25.0,
                                           color: AppColors.white,
+                                          fontWeight: FontWeight.w900,
                                         ),
                                         maxLines: 2,
                                       ),
@@ -178,10 +206,11 @@ class _SettingPageState extends State<SettingPage> {
                                         maxLines: 2,
                                       ),
                                       Text(
-                                        user?.role ?? 'Cashier',
+                                        'SMKN 1 KAWALI',  // user?.role ?? 'Cashier',
                                         style: const TextStyle(
-                                          fontSize: 18.0,
-                                          color: AppColors.white,
+                                          fontSize: 20.0,
+                                          color: Color.fromARGB(255, 238, 255, 0),
+                                          fontWeight: FontWeight.w900,
                                         ),
                                         maxLines: 2,
                                       ),

@@ -151,12 +151,11 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
       ],
     );
   }
-
   Widget _buildClassTile(String className, String hadir, String izin, String tanpaKet, loadedData) {
     return Container(
       decoration: BoxDecoration(
         color: Color(0xffF6F6F6),
-        borderRadius: BorderRadius.circular(10.0)
+        borderRadius: BorderRadius.circular(10.0),
       ),
       child: ExpansionTile(
         title: Row(
@@ -189,16 +188,16 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
             ),
           ],
         ),
-       children: <Widget>[
-      _buildCategoryDetails("Hadir", loadedData.data!.where((datum) => datum.attendance?.status == 'present').map((Datum datum) => datum.attendance?.student?.name ?? '').toList()),
-      _buildCategoryDetails("Izin", loadedData.data!.where((datum) => datum.attendance?.status == 'izin').map((Datum datum) => datum.attendance?.student?.name ?? '').toList()),
-      _buildCategoryDetails("Tanpa Ket", loadedData.data!.where((datum) => datum.attendance?.status == 'absent').map((Datum datum) => datum.attendance?.student?.name ?? '').toList()),
-    ],
+        children: <Widget>[
+          _buildCategoryDetails("Hadir", loadedData.data!.where((datum) => datum.attendance?.status == 'present').toList()),
+          _buildCategoryDetails("Izin", loadedData.data!.where((datum) => datum.attendance?.status == 'izin').toList()),
+          _buildCategoryDetails("Tanpa Ket", loadedData.data!.where((datum) => datum.attendance?.status == 'absent').toList()),
+        ],
       ),
     );
   }
 
-  Widget _buildCategoryDetails(String category, List<dynamic> students) {
+  Widget _buildCategoryDetails(String category, List<Datum> students) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -206,28 +205,27 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
           padding: const EdgeInsets.all(16.0),
           child: Text(category, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         ),
-        ...students.map((student) => _buildStudentDetails(student)).toList(),
+        ...students.map((datum) => _buildStudentDetails(datum.attendance?.student?.name ?? '', datum.attendance?.student?.id ?? -1)).toList(),
       ],
     );
   }
 
-  Widget _buildStudentDetails(String name) {
+  Widget _buildStudentDetails(String name, int id) {
     return InkWell(
       onTap: () {
-        Navigator.push(
-          context,
-          MaterialPageRoute(builder: (context) => StudentInfoPage()), // Assuming StudentInfoPage() takes no arguments
-        );
+        if (id != -1) {
+          Navigator.push(context, MaterialPageRoute(builder: (context) => StudentInfoPage(userId: id)));
+        }
       },
       child: Card(
-        color: Colors.white, // Change card background color to white
+        color: Colors.white,
         child: Padding(
           padding: const EdgeInsets.all(16.0),
           child: Row(
             children: [
               Expanded(
-                child: Text(name, style: TextStyle(fontSize: 16))
-                ),
+                child: Text(name, style: TextStyle(fontSize: 16)),
+              ),
             ],
           ),
         ),

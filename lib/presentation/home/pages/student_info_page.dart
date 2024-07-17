@@ -1,14 +1,26 @@
+import 'package:fath_school/data/models/response/student_details_response_model.dart';
+import 'package:fath_school/presentation/home/bloc/get_details_student/get_details_student_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/core/core.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_svg/svg.dart';
 
 class StudentInfoPage extends StatefulWidget {
-  const StudentInfoPage({super.key});
+  final int userId;
+
+  const StudentInfoPage({super.key, required this.userId});
 
   @override
   State<StudentInfoPage> createState() => _StudentInfoPageState();
 }
 
 class _StudentInfoPageState extends State<StudentInfoPage> {
+   @override
+  void initState() {
+    super.initState();
+    // Menggunakan widget.classId untuk memanggil event dari Bloc
+    context.read<GetDetailsStudentBloc>().add(LoadUserDetailsById(widget.userId));
+  }
   @override
   Widget build(BuildContext context) {
     return Stack(
@@ -28,10 +40,34 @@ class _StudentInfoPageState extends State<StudentInfoPage> {
             backgroundColor: Colors.transparent
           ),
           backgroundColor: Colors.transparent,
-          body: Container(
+          body: SingleChildScrollView(
             padding: const EdgeInsets.all(20.0),
-            child: SingleChildScrollView(
-                child: Column(
+            child: Column(
+              children: [
+                 BlocBuilder<GetDetailsStudentBloc, GetDetailsStudentState>(
+                  builder: (context, state) {
+                    if (state is GetDetailsStudentLoading) {
+                      return Center(child: CircularProgressIndicator());
+                    } else if (state is GetDetailsStudentLoaded) {
+                      return _buildUserDetails(state.userdetails);
+                    } else if (state is GetDetailsStudentError) {
+                      return Center(child: Text(state.message));
+                    } else {
+                      return Center(child: Text("Unknown state"));
+                    }
+                  },
+                )
+              ]
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+Widget _buildUserDetails (StudentDetailsResponseModel userdetails){
+  return Column(
                   children: [
                     Padding(
                       padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:10.0),
@@ -54,11 +90,20 @@ class _StudentInfoPageState extends State<StudentInfoPage> {
                               children: [
                                 Padding(
                                   padding: const EdgeInsets.all(20.0),
-                                  child: Image(
-                                    image: AssetImage('assets/images/hana.png'),
-                                    width: 128.0,
-                                    fit: BoxFit.cover,
-                                  ),
+                              child: Image.network(
+                                      userdetails.profilePhotoUrl,
+                                      width: 128.0,
+                                      height: 128.0,
+                                      fit: BoxFit.cover,
+                                      errorBuilder: (context, error, stackTrace) {
+                                        return SvgPicture.network(
+                                          userdetails.profilePhotoUrl,
+                                          width: 128.0,
+                                          height: 128.0,
+                                          fit: BoxFit.cover,
+                                        );
+                                      },
+                                    ),
                                 ),
                                 Padding(
                                   padding: EdgeInsetsDirectional.symmetric(vertical: 20.0, horizontal: 25.0),
@@ -66,11 +111,11 @@ class _StudentInfoPageState extends State<StudentInfoPage> {
                                     alignment: Alignment.centerLeft,
                                     child: Text(
                                       '''
-Nama: Hana
+Nama: ${userdetails.name}
 Nomor Absen: 1
 NIS : 2122889923021
-Alamat: CIbiru Beueut
-Telepon: 087768721334
+Alamat: ${userdetails.address}
+Telepon: ${userdetails.phone}
 Nama Ortu/Wali: Ibu Hana
 Telp. Ortu/Wali: 0877623213342
                                         ''',
@@ -88,11 +133,5 @@ Telp. Ortu/Wali: 0877623213342
                         ),
                         ),
                   ],
-                ),
-              ),
-          ),
-        ),
-      ],
-    );
-  }
+                );
 }

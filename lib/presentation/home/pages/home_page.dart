@@ -101,7 +101,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _startListeningToPositionStream() async {
     _positionStreamSubscription = Geolocator.getPositionStream().listen(
       (Position position) {
-        setState(() {
+         setState(() {
           _latitude = position.latitude;
           _longitude = position.longitude;
         });

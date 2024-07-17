@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
 import 'package:fath_school/presentation/auth/pages/login_page.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
-import '../../../core/core.dart';
-import '../../home/pages/main_page.dart';
+import 'package:fath_school/presentation/auth/bloc/forgot_password/forgot_password_bloc.dart';
+import 'package:fath_school/core/core.dart';
 
 class ForgotPage extends StatefulWidget {
   const ForgotPage({super.key});
@@ -30,106 +29,107 @@ class _ForgotPageState extends State<ForgotPage> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
+    final double paddingHorizontal = screenSize.width * 0.05; // 10% of screen width
+    final double logoHeight = screenSize.height * 0.2; // 20% of screen height
+    final double spaceHeight = screenSize.height * 0.05; // 5% of screen height
+    final double fieldHeight = screenSize.height * 0.06; // 6% of screen height
+    final double buttonHeight = screenSize.height * 0.07; // 7% of screen height
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: EdgeInsets.symmetric(horizontal: paddingHorizontal),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SpaceHeight(150),
+              SizedBox(height: spaceHeight * 5.5),
               Image.asset(
                 Assets.images.logoSMKN1Kawali.path,
-                width: MediaQuery.of(context).size.width,
-                height: 150,
+                width: screenSize.width * 0.5, // 50% of screen width
+                height: logoHeight,
               ),
-              const SpaceHeight(77),
+              SizedBox(height: spaceHeight),
               CustomTextField(
                 controller: numberController,
-                label: 'Email Address',
+                label: 'Phone Number',
                 showLabel: false,
                 prefixIcon: Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: EdgeInsets.all(fieldHeight * 0.2), // 20% of field height
                   child: SvgPicture.asset(
                     Assets.icons.menu.call.path,
-                    height: 20,
-                    width: 20,
+                    height: fieldHeight * 0.6, // 60% of field height
+                    width: fieldHeight * 0.6,
                   ),
                 ),
               ),
-              const SpaceHeight(20),
+              SizedBox(height: spaceHeight * 0.2), // 20% of space height
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
                   child: Text('Sudah Punya Akun?'),
                   onPressed: () {
-                    context.push(const LoginPage());
+                     context.push(const LoginPage());
                   },
                 ),
               ),
-              const SpaceHeight(54),
-              // BlocListener<LoginBloc, LoginState>(
-              //   listener: (context, state) {
-              //     state.maybeWhen(
-              //       orElse: () {},
-              //       success: (data) {
-              //         AuthLocalDatasource().saveAuthData(data);
-              //         context.pushReplacement(const MainPage());
-              //       },
-              //       error: (message) {
-              //         ScaffoldMessenger.of(context).showSnackBar(
-              //           SnackBar(
-              //             content: Text(message),
-              //             backgroundColor: AppColors.red,
-              //           ),
-              //         );
-              //       },
-              //     );
-              //   },
-              //   child: BlocBuilder<LoginBloc, LoginState>(
-              //       builder: (context, state) {
-              //     return state.maybeWhen(
-              //       orElse: () {
-              //         return Button.filled(
-              //           onPressed: () {
-              //             // context.pushReplacement(const MainPage());
-              //             context.read<LoginBloc>().add(
-              //                   LoginEvent.login(
-              //                     numberController.text,
-              //                     passwordController.text,
-              //                   ),
-              //                 );
-              //           },
-              //           label: 'Sign In',
-              //         );
-              //       },
-              //       loading: () {
-              //         return const Center(
-              //           child: CircularProgressIndicator(),
-              //         );
-              //       },
-              //     );
-              //   }),
-              // ),
-              Button.filled(
-                        onPressed: () {
-                          // context.pushReplacement(const MainPage());
-                          // context.read<LoginBloc>().add(
-                          //       LoginEvent.login(
-                          //         numberController.text,
-                          //         passwordController.text,
-                          //       ),
-                          //     );
-                        },
-                        label: 'Send Verification',
+              SizedBox(height: spaceHeight * 0.3), // 60% of space height
+              BlocListener<ForgotPasswordBloc, ForgotPasswordState>(
+                listener: (context, state) {
+                  if (state is ForgotPasswordSuccess) {
+                    // Tampilkan pesan sukses
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Verification code sent successfully.'),
+                        backgroundColor: AppColors.green,
+                        duration: Duration(seconds: 1),
                       ),
-              const SpaceHeight(136),
+                    );
+                    // Tunggu beberapa detik sebelum kembali ke halaman sebelumnya
+                    Future.delayed(const Duration(seconds: 2), () {
+                      Navigator.pop(context); // Kembali ke halaman sebelumnya
+                    });
+                  } else if (state is ForgotPasswordFailure) {
+                    // Tampilkan pesan error
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Failed to send verification code.'),
+                        backgroundColor: AppColors.red,
+                        duration: Duration(seconds: 2),
+                      ),
+                    );
+                  }
+                },
+                child: BlocBuilder<ForgotPasswordBloc, ForgotPasswordState>(
+                  builder: (context, state) {
+                    if (state is ForgotPasswordLoading) {
+                      return const Center(
+                        child: CircularProgressIndicator(),
+                      );
+                    } else {
+                      return SizedBox(
+                        width: screenSize.width * 0.9, // 80% of screen width
+                        height: buttonHeight,
+                        child: Button.filled(
+                          onPressed: () {
+                            BlocProvider.of<ForgotPasswordBloc>(context).add(
+                              ForgotPasswordRequested(numberController.text),
+                            );
+                          },
+                          label: 'Send Verification',
+                        ),
+                      );
+                    }
+                  },
+                ),
+              ),
+              SizedBox(height: spaceHeight * 1.2), // 60% of space height
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Assets.images.component.image(
-                  height: 70
-                  )
-                  ),
+                  height: fieldHeight,
+                ),
+              ),
             ],
           ),
         ),

@@ -1,13 +1,12 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/presentation/auth/bloc/login/login_bloc.dart';
-import 'package:fath_school/presentation/auth/pages/forgot_page.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
 import '../../../core/core.dart';
 import '../../home/pages/main_page.dart';
+import 'forgot_page.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -37,45 +36,52 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   Widget build(BuildContext context) {
+    final Size screenSize = MediaQuery.of(context).size;
+    final double paddingHorizontal = screenSize.width * 0.05; // 10% of screen width
+    final double logoHeight = screenSize.height * 0.2; // 20% of screen height
+    final double spaceHeight = screenSize.height * 0.05; // 5% of screen height
+    final double fieldHeight = screenSize.height * 0.06; // 6% of screen height
+    final double buttonHeight = screenSize.height * 0.07; // 7% of screen height
+
     return Scaffold(
       body: SingleChildScrollView(
         child: Padding(
-          padding: const EdgeInsets.all(20.0),
+          padding: EdgeInsets.symmetric(horizontal: paddingHorizontal),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const SpaceHeight(150),
+              SizedBox(height: spaceHeight * 4),
               Image.asset(
                 Assets.images.logoSMKN1Kawali.path,
-                width: MediaQuery.of(context).size.width,
-                height: 150,
+                width: screenSize.width * 0.5, // 50% of screen width
+                height: logoHeight,
               ),
-              const SpaceHeight(77),
+              SizedBox(height: spaceHeight),
               CustomTextField(
                 controller: emailController,
                 label: 'Email Address',
                 showLabel: false,
                 prefixIcon: Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: EdgeInsets.all(fieldHeight * 0.2), // 20% of field height
                   child: SvgPicture.asset(
                     Assets.icons.email.path,
-                    height: 20,
-                    width: 20,
+                    height: fieldHeight * 0.6, // 60% of field height
+                    width: fieldHeight * 0.6,
                   ),
                 ),
               ),
-              const SpaceHeight(20),
+              SizedBox(height: spaceHeight * 0.4), // 20% of space height
               CustomTextField(
                 controller: passwordController,
                 label: 'Password',
                 showLabel: false,
                 obscureText: !isShowPassword,
                 prefixIcon: Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: EdgeInsets.all(fieldHeight * 0.2), // 20% of field height
                   child: SvgPicture.asset(
                     Assets.icons.password.path,
-                    height: 20,
-                    width: 20,
+                    height: fieldHeight * 0.6, // 60% of field height
+                    width: fieldHeight * 0.6,
                   ),
                 ),
                 suffixIcon: IconButton(
@@ -90,7 +96,7 @@ class _LoginPageState extends State<LoginPage> {
                   },
                 ),
               ),
-              const SpaceHeight(20),
+              SizedBox(height: spaceHeight * 0.1), // 20% of space height
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
@@ -100,7 +106,7 @@ class _LoginPageState extends State<LoginPage> {
                   },
                 ),
               ),
-              const SpaceHeight(54),
+              SizedBox(height: spaceHeight * 0.2), // 60% of space height
               BlocListener<LoginBloc, LoginState>(
                 listener: (context, state) {
                   state.maybeWhen(
@@ -123,17 +129,20 @@ class _LoginPageState extends State<LoginPage> {
                     builder: (context, state) {
                   return state.maybeWhen(
                     orElse: () {
-                      return Button.filled(
-                        onPressed: () {
-                          // context.pushReplacement(const MainPage());
-                          context.read<LoginBloc>().add(
-                                LoginEvent.login(
-                                  emailController.text,
-                                  passwordController.text,
-                                ),
-                              );
-                        },
-                        label: 'Sign In',
+                      return SizedBox(
+                        width: screenSize.width * 0.9, // 80% of screen width
+                        height: buttonHeight,
+                        child: Button.filled(
+                          onPressed: () {
+                            context.read<LoginBloc>().add(
+                                  LoginEvent.login(
+                                    emailController.text,
+                                    passwordController.text,
+                                  ),
+                                );
+                          },
+                          label: 'Sign In',
+                        ),
                       );
                     },
                     loading: () {
@@ -144,13 +153,13 @@ class _LoginPageState extends State<LoginPage> {
                   );
                 }),
               ),
-              const SpaceHeight(54),
+              SizedBox(height: spaceHeight * 1.2), // 60% of space height
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Assets.images.component.image(
-                  height: 70
-                  )
-                  ),
+                  height: fieldHeight,
+                ),
+              ),
             ],
           ),
         ),
