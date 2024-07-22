@@ -38,8 +38,10 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final double paddingHorizontal = screenSize.width * 0.03; // 5% of screen width
-    final double paddingVertical = screenSize.height * 0.01; // 1% of screen height
+    final double paddingHorizontal =
+        screenSize.width * 0.03; // 5% of screen width
+    final double paddingVertical =
+        screenSize.height * 0.01; // 1% of screen height
 
     return Stack(
       children: [
@@ -74,7 +76,8 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
                       child: Column(
                         children: state.activityLogs.map((log) {
                           return Padding(
-                            padding: EdgeInsets.symmetric(vertical: paddingVertical),
+                            padding:
+                                EdgeInsets.symmetric(vertical: paddingVertical),
                             child: LayoutBuilder(
                               builder: (context, constraints) {
                                 return Container(
@@ -94,7 +97,8 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
                                   child: Padding(
                                     padding: EdgeInsets.all(paddingHorizontal),
                                     child: Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           '${log.time} WIB',
@@ -107,7 +111,9 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
                                         ),
                                         SizedBox(height: paddingVertical),
                                         Text(
-                                          DateFormat('dd-MM-yyyy').format(log.createdAt),
+                                          DateFormat(
+                                                  "EEEE, d MMMM yyyy", "id_ID")
+                                              .format(log.createdAt),
                                           style: const TextStyle(
                                             fontFamily: 'roboto',
                                             fontSize: 14.0,
@@ -141,7 +147,7 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text(state.message),
+                        Text('Koneksi Terputus'),
                         const SizedBox(height: 10),
                         ElevatedButton(
                           onPressed: _refresh,
@@ -150,10 +156,22 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
                       ],
                     ),
                   );
-                }else if (state is ActivityLogEmpty) {
-                  return const Center(child: Text('No activity logs found'));
+                } else if (state is ActivityLogEmpty) {
+                  return Center(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text('Tidak ada aktifitas'),
+                        const SizedBox(height: 10),
+                        ElevatedButton(
+                          onPressed: _refresh,
+                          child: const Text('Refresh'),
+                        ),
+                      ],
+                    ),
+                  );
                 } else {
-                  return const Center(child: Text('No activity logs found'));
+                  return const Center(child: Text('Tidak ada aktifitas'));
                 }
               },
             ),

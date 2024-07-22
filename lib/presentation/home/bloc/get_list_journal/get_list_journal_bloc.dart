@@ -16,7 +16,11 @@ class GetListJournalBloc extends Bloc<GetListJournalEvent, GetListJournalState> 
       emit(GetListJournalLoading());
       try {
         final listJournal = await remoteDatasource.getListJournal();
-        emit(GetListJournalLoaded(listJournal));
+          if (listJournal.isEmpty) {
+          emit(GetListJournalEmpty());
+        } else {
+          emit(GetListJournalLoaded(listJournal));
+        }
       } catch (e) {
         emit(GetListJournalError(e.toString()));
       }

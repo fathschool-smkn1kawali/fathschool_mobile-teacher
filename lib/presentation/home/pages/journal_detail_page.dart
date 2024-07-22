@@ -88,7 +88,8 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
             child: Column(
               children: [
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(vertical: 20.0, horizontal: 15.0),
+                  padding: EdgeInsetsDirectional.symmetric(
+                      vertical: 20.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
@@ -103,11 +104,13 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
+                  padding: EdgeInsetsDirectional.symmetric(
+                      vertical: 0.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
-                     DateFormat('dd-MM-yyyy').format(journal.date),
+                      DateFormat("EEEE, d MMMM yyyy", "id_ID")
+                          .format(journal.date),
                       style: TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 16.0,
@@ -119,14 +122,15 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                 ),
                 const SizedBox(height: 15),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
+                  padding: EdgeInsetsDirectional.symmetric(
+                      vertical: 0.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       journal.time,
                       style: TextStyle(
                         fontFamily: 'roboto',
-                        fontSize: 12.0,
+                        fontSize: 15.0,
                         fontWeight: FontWeight.normal,
                         color: Color(0xff6A7D94),
                       ),
@@ -135,14 +139,15 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                 ),
                 const SizedBox(height: 15),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
+                  padding: EdgeInsetsDirectional.symmetric(
+                      vertical: 0.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       journal.description,
                       style: TextStyle(
                         fontFamily: 'roboto',
-                        fontSize: 18.0,
+                        fontSize: 19.0,
                         fontWeight: FontWeight.normal,
                         color: Colors.black,
                       ),
@@ -152,12 +157,21 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                 const SizedBox(height: 50),
                 Image.network(
                   "${Variables.baseUrl}/storage/${journal.img}",
-                  width: 480.0,
+                  width: 450.0,
                   fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    // Jika terjadi error saat memuat gambar, tampilkan gambar default
+                    return Image.asset(
+                      'assets/images/Logo-SMKN-1-Kawali.png',
+                      width: 450.0,
+                      fit: BoxFit.cover,
+                    );
+                  },
                 ),
                 const SizedBox(height: 130),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(vertical: 20.0, horizontal: 15.0),
+                  padding: EdgeInsetsDirectional.symmetric(
+                      vertical: 20.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(

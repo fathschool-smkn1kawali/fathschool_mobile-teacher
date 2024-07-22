@@ -30,7 +30,8 @@ class _ForgotPageState extends State<ForgotPage> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final double paddingHorizontal = screenSize.width * 0.05; // 10% of screen width
+    final double paddingHorizontal =
+        screenSize.width * 0.05; // 10% of screen width
     final double logoHeight = screenSize.height * 0.2; // 20% of screen height
     final double spaceHeight = screenSize.height * 0.05; // 5% of screen height
     final double fieldHeight = screenSize.height * 0.06; // 6% of screen height
@@ -55,7 +56,8 @@ class _ForgotPageState extends State<ForgotPage> {
                 label: 'Phone Number',
                 showLabel: false,
                 prefixIcon: Padding(
-                  padding: EdgeInsets.all(fieldHeight * 0.2), // 20% of field height
+                  padding:
+                      EdgeInsets.all(fieldHeight * 0.2), // 20% of field height
                   child: SvgPicture.asset(
                     Assets.icons.menu.call.path,
                     height: fieldHeight * 0.6, // 60% of field height
@@ -69,7 +71,7 @@ class _ForgotPageState extends State<ForgotPage> {
                 child: TextButton(
                   child: Text('Sudah Punya Akun?'),
                   onPressed: () {
-                     context.push(const LoginPage());
+                    context.push(const LoginPage());
                   },
                 ),
               ),
@@ -80,7 +82,7 @@ class _ForgotPageState extends State<ForgotPage> {
                     // Tampilkan pesan sukses
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Verification code sent successfully.'),
+                        content: Text('Kode kata sandi berhasil dikirim.'),
                         backgroundColor: AppColors.green,
                         duration: Duration(seconds: 1),
                       ),
@@ -93,7 +95,7 @@ class _ForgotPageState extends State<ForgotPage> {
                     // Tampilkan pesan error
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
-                        content: Text('Failed to send verification code.'),
+                        content: Text('Gagal mengirim kode kata sandi.'),
                         backgroundColor: AppColors.red,
                         duration: Duration(seconds: 2),
                       ),
@@ -116,7 +118,7 @@ class _ForgotPageState extends State<ForgotPage> {
                               ForgotPasswordRequested(numberController.text),
                             );
                           },
-                          label: 'Send Verification',
+                          label: 'Kirim Verifikasi',
                         ),
                       );
                     }

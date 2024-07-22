@@ -33,7 +33,6 @@ class AttendanceRemoteDatasource {
     }
   }
 
-
   Future<Either<String, (bool, bool)>> isCheckedin() async {
     final authData = await AuthLocalDatasource().getAuthData();
     final url = Uri.parse('${Variables.baseUrl}/api/is-checkin');
@@ -120,7 +119,7 @@ class AttendanceRemoteDatasource {
     }
   }
 
-    Future<Either<String, QrInOutResponseModel>> qrin(
+  Future<Either<String, QrInOutResponseModel>> qrin(
       QrInOutRequestModel data) async {
     final authData = await AuthLocalDatasource().getAuthData();
     final url = Uri.parse('${Variables.baseUrl}/api/qrin');
@@ -162,7 +161,7 @@ class AttendanceRemoteDatasource {
     }
   }
 
-Future<Either<String, LessonResponseModel>> getLesson() async {
+  Future<Either<String, LessonResponseModel>> getLesson() async {
     final authData = await AuthLocalDatasource().getAuthData();
     final url = Uri.parse('${Variables.baseUrl}/api/learning-lessons');
     final response = await http.get(
@@ -181,7 +180,7 @@ Future<Either<String, LessonResponseModel>> getLesson() async {
     }
   }
 
-    Future<Either<String, (bool, bool)>> isQredin() async {
+  Future<Either<String, (bool, bool)>> isQredin() async {
     final authData = await AuthLocalDatasource().getAuthData();
     final url = Uri.parse('${Variables.baseUrl}/api/is-qrin');
     final response = await http.get(

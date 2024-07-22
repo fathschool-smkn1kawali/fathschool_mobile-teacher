@@ -24,6 +24,10 @@ class _JournalListPageState extends State<JournalListPage> {
     getListJournalBloc.add(const FetchListJournal());
   }
 
+  Future<void> _refresh() async {
+    getListJournalBloc.add(const FetchListJournal());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -41,7 +45,8 @@ class _JournalListPageState extends State<JournalListPage> {
               itemBuilder: (context, index) {
                 final journal = state.journal[index];
                 return Padding(
-                  padding: const EdgeInsets.symmetric(vertical: 7.0, horizontal: 10.0),
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 7.0, horizontal: 10.0),
                   child: Container(
                     decoration: BoxDecoration(
                       color: Colors.white,
@@ -59,13 +64,18 @@ class _JournalListPageState extends State<JournalListPage> {
                     height: 100.0,
                     child: InkWell(
                       onTap: () {
-                          Navigator.push(context, MaterialPageRoute(builder: (context) => JournalDetailPage(id: journal.id)));
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    JournalDetailPage(id: journal.id)));
                       },
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 15.0),
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
@@ -80,14 +90,15 @@ class _JournalListPageState extends State<JournalListPage> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 15.0),
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
                                 journal.time,
                                 style: const TextStyle(
                                   fontFamily: 'roboto',
-                                  fontSize: 12.0,
+                                  fontSize: 15.0,
                                   fontWeight: FontWeight.normal,
                                   color: Color(0xff6A7D94),
                                 ),
@@ -95,14 +106,16 @@ class _JournalListPageState extends State<JournalListPage> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 15.0),
+                            padding:
+                                const EdgeInsets.symmetric(horizontal: 15.0),
                             child: Align(
                               alignment: Alignment.centerLeft,
                               child: Text(
-                                DateFormat('dd-MM-yyyy').format(journal.date),
+                                DateFormat("EEEE, d MMMM yyyy", "id_ID")
+                                    .format(journal.date),
                                 style: const TextStyle(
                                   fontFamily: 'roboto',
-                                  fontSize: 16.0,
+                                  fontSize: 18.0,
                                   fontWeight: FontWeight.normal,
                                   color: Color(0xff6A7D94),
                                 ),
@@ -117,9 +130,35 @@ class _JournalListPageState extends State<JournalListPage> {
               },
             );
           } else if (state is GetListJournalError) {
-            return Center(child: Text("Error: ${state.message}"));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text("Koneksi Terputus"),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: _refresh,
+                    child: const Text('Refresh'),
+                  ),
+                ],
+              ),
+            );
+          } else if (state is GetListJournalEmpty) {
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text("Tidak ada jurnal yang tersedia"),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: _refresh,
+                    child: const Text('Refresh'),
+                  ),
+                ],
+              ),
+            );
           }
-          return const Center(child: Text("No journals available"));
+          return const Center(child: Text("Tidak ada jurnal yang tersedia"));
         },
       ),
     );

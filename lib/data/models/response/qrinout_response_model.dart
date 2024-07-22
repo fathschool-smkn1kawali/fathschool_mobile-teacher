@@ -42,6 +42,7 @@ class QrInOutResponseModel {
 class Attendance {
     final int? userId;
     final int? classListsId;
+    final String? qrCodeId;
     final DateTime? date;
     final String? timeIn;
     final String? uuid;
@@ -52,6 +53,7 @@ class Attendance {
     Attendance({
         this.userId,
         this.classListsId,
+        this.qrCodeId,
         this.date,
         this.timeIn,
         this.uuid,
@@ -63,6 +65,7 @@ class Attendance {
     Attendance copyWith({
         int? userId,
         int? classListsId,
+        String? qrCodeId,
         DateTime? date,
         String? timeIn,
         String? uuid,
@@ -87,7 +90,8 @@ class Attendance {
 
     factory Attendance.fromMap(Map<String, dynamic> json) => Attendance(
         userId: json["user_id"],
-        classListsId: json["qr_code_id"],
+        classListsId: json["course_id"],
+        qrCodeId: json["qr_code_id"],
         date: json["date"] == null ? null : DateTime.parse(json["date"]),
         timeIn: json["time_in"],
         uuid: json["uuid"],
@@ -98,7 +102,8 @@ class Attendance {
 
     Map<String, dynamic> toMap() => {
         "user_id": userId,
-        "qr_code_id": classListsId,
+        "course_id": classListsId,
+        "qr_code_id": qrCodeId,
         "date": "${date!.year.toString().padLeft(4, '0')}-${date!.month.toString().padLeft(2, '0')}-${date!.day.toString().padLeft(2, '0')}",
         "time_in": timeIn,
         "uuid": uuid,
