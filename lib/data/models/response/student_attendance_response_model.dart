@@ -26,11 +26,17 @@ class StudentAttendanceResponseModel {
 
     String toJson() => json.encode(toMap());
 
+    // factory StudentAttendanceResponseModel.fromMap(Map<String, dynamic> json) => StudentAttendanceResponseModel(
+    //     message: json["message"],
+    //     data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromMap(x))),
+    //     total: json["total"] == null ? null : Total.fromMap(json["total"]),
+    // );
     factory StudentAttendanceResponseModel.fromMap(Map<String, dynamic> json) => StudentAttendanceResponseModel(
-        message: json["message"],
-        data: json["data"] == null ? [] : List<Datum>.from(json["data"]!.map((x) => Datum.fromMap(x))),
-        total: json["total"] == null ? null : Total.fromMap(json["total"]),
+      message: json["message"],
+      data: json["data"] == null ? [] : List<Datum>.from(json["data"].map((x) => Datum.fromMap(x))),
+      total: json["total"] == null ? null : Total.fromMap(json["total"]),
     );
+
 
     Map<String, dynamic> toMap() => {
         "message": message,
