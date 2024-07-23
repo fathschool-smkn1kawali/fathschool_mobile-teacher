@@ -9,16 +9,15 @@ part 'qrout_attendance_event.dart';
 part 'qrout_attendance_state.dart';
 part 'qrout_attendance_bloc.freezed.dart';
 
-class QroutAttendanceBloc extends Bloc<QroutAttendanceEvent, QroutAttendanceState> {
+class QroutAttendanceBloc
+    extends Bloc<QroutAttendanceEvent, QroutAttendanceState> {
   final AttendanceRemoteDatasource datasource;
   QroutAttendanceBloc(
     this.datasource,
   ) : super(const _Initial()) {
     on<_Qrout>((event, emit) async {
       emit(const _Loading());
-      final requestModel = QrInOutRequestModel(
-        classListsId: event.classListsId
-      );
+      final requestModel = QrInOutRequestModel(qrCodeId: event.classListsId);
       final result = await datasource.qrout(requestModel);
       result.fold(
         (l) => emit(_Error(l)),

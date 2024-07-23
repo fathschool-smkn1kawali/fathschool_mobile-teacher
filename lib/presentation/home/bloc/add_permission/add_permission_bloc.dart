@@ -12,14 +12,14 @@ class AddPermissionBloc extends Bloc<AddPermissionEvent, AddPermissionState> {
   final PermissonRemoteDatasource datasource;
   AddPermissionBloc(
     this.datasource,
-  ) : super(const _Initial()) {
+  ) : super(const AddPermissionState.initial()) {
     on<_AddPermission>((event, emit) async {
-      emit(const _Loading());
-      final result =
-          await datasource.addPermission(event.date, event.reason, event.image);
+      emit(const AddPermissionState.loading());
+      final result = await datasource.addPermission(
+         event.leaveTypeId, event.start, event.end, event.title, event.description, event.image);
       result.fold(
-        (l) => emit(_Error(l)),
-        (r) => emit(const _Success()),
+        (l) => emit(AddPermissionState.error(l)),
+        (r) => emit(const AddPermissionState.success()),
       );
     });
   }

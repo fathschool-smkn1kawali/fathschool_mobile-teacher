@@ -6,7 +6,6 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fath_school/core/core.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
-
 class QROutPage extends StatefulWidget {
   @override
   _QroutPageState createState() => _QroutPageState();
@@ -28,15 +27,17 @@ class _QroutPageState extends State<QROutPage> {
     context.read<GetLessonBloc>().add(const GetLessonEvent.getLesson());
   }
 
-  void _onDetect(BarcodeCapture barcodeCapture, int classId) async {
+  void _onDetect(BarcodeCapture barcodeCapture, String qrCodeId) async {
     if (!isScanned) {
       final Barcode barcode = barcodeCapture.barcodes.first;
 
       setState(() {
         overlayLeft = barcode.corners.first.dx;
         overlayTop = barcode.corners.first.dy;
-        overlayWidth = (barcode.corners[2].dx - barcode.corners[0].dx) + 50; // Added padding
-        overlayHeight = (barcode.corners[2].dy - barcode.corners[0].dy) + 50; // Added padding
+        overlayWidth = (barcode.corners[2].dx - barcode.corners[0].dx) +
+            50; // Added padding
+        overlayHeight = (barcode.corners[2].dy - barcode.corners[0].dy) +
+            50; // Added padding
       });
 
       // Check if barcode corners are within overlay bounds
@@ -53,8 +54,10 @@ class _QroutPageState extends State<QROutPage> {
           scannedData = barcode.rawValue ?? 'Unknown data';
         });
 
-        if (int.tryParse(scannedData) == classId) {
-          context.read<QroutAttendanceBloc>().add(QroutAttendanceEvent.qrout(classId));
+        if ((scannedData) == qrCodeId) {
+          context
+              .read<QroutAttendanceBloc>()
+              .add(QroutAttendanceEvent.qrout(qrCodeId));
         } else {
           await _showInvalidQRCodeDialog();
         }
@@ -121,7 +124,8 @@ class _QroutPageState extends State<QROutPage> {
                         height: size.height,
                         child: MobileScanner(
                           controller: _scannerController,
-                          onDetect: (barcodeCapture) => _onDetect(barcodeCapture, lesson[0].classId ?? 0),
+                          onDetect: (barcodeCapture) => _onDetect(
+                              barcodeCapture, lesson[0].qrCodeId ?? ''),
                         ),
                       ),
                       // Overlay box
@@ -172,10 +176,12 @@ class _QroutPageState extends State<QROutPage> {
                                   borderRadius: BorderRadius.circular(10.0),
                                 ),
                                 child: Row(
-                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
                                       children: [
                                         Text(
                                           'Absensi Keluar',
@@ -185,7 +191,9 @@ class _QroutPageState extends State<QROutPage> {
                                           ),
                                         ),
                                         Text(
-                                           lesson.isNotEmpty ? lesson[0].className.toString() : 'Loading...',
+                                          lesson.isNotEmpty
+                                              ? lesson[0].className.toString()
+                                              : 'Loading...',
                                           style: TextStyle(
                                             color: Colors.white,
                                           ),
@@ -207,21 +215,24 @@ class _QroutPageState extends State<QROutPage> {
                               ),
                               const SizedBox(height: 15.0),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   IconButton(
                                     onPressed: () {
                                       // Reverse camera functionality
                                       _scannerController.switchCamera();
                                     },
-                                    icon: Icon(Icons.flip_camera_android, size: 48.0, color: Colors.white),
+                                    icon: Icon(Icons.flip_camera_android,
+                                        size: 48.0, color: Colors.white),
                                   ),
                                   IconButton(
                                     onPressed: () {
                                       // Torch functionality
                                       _scannerController.toggleTorch();
                                     },
-                                    icon: Icon(Icons.flash_on, size: 48.0, color: Colors.white),
+                                    icon: Icon(Icons.flash_on,
+                                        size: 48.0, color: Colors.white),
                                   ),
                                 ],
                               ),

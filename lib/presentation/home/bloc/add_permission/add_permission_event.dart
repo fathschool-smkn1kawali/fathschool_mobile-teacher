@@ -4,8 +4,11 @@ part of 'add_permission_bloc.dart';
 class AddPermissionEvent with _$AddPermissionEvent {
   const factory AddPermissionEvent.started() = _Started;
   const factory AddPermissionEvent.addPermission({
-    required String date,
-    required String reason,
+    required String leaveTypeId,
+    required String start,
+    required String end,
+    required String title,
+    required String description,
     required XFile? image,
   }) = _AddPermission;
 }

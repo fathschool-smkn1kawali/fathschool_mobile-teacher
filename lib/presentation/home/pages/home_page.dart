@@ -1,6 +1,8 @@
 import 'dart:async';
 
+import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
+import 'package:fath_school/presentation/home/pages/info_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -43,6 +45,7 @@ class _HomePageState extends State<HomePage> {
   double? _longitude;
   String _currentTime = '';
   String? _userName = '';
+  String? _profilePhotoPath = '';
 
   @override
   void initState() {
@@ -101,7 +104,7 @@ class _HomePageState extends State<HomePage> {
   Future<void> _startListeningToPositionStream() async {
     _positionStreamSubscription = Geolocator.getPositionStream().listen(
       (Position position) {
-         setState(() {
+        setState(() {
           _latitude = position.latitude;
           _longitude = position.longitude;
         });
@@ -121,6 +124,8 @@ class _HomePageState extends State<HomePage> {
     final authData = await AuthLocalDatasource().getAuthData();
     setState(() {
       _userName = authData?.user?.name ?? 'Hello, Chopper Sensei';
+      _profilePhotoPath =
+          authData?.user?.profilePhotoPath ?? 'smkn-kawali-1.png';
     });
   }
 
@@ -169,10 +174,19 @@ class _HomePageState extends State<HomePage> {
                       ClipRRect(
                         borderRadius: BorderRadius.circular(50.0),
                         child: Image.network(
-                          'https://i.pinimg.com/originals/1b/14/53/1b14536a5f7e70664550df4ccaa5b231.jpg',
+                          '${Variables.baseUrl}/storage/images/${_profilePhotoPath ?? 'smkn-kawali-1.png'}',
                           width: 48.0,
                           height: 48.0,
                           fit: BoxFit.cover,
+                          errorBuilder: (context, error, stackTrace) {
+                            // Jika terjadi error saat memuat gambar dari jaringan, tampilkan gambar dari asset lokal
+                            return Image.asset(
+                              'assets/images/Logo-SMKN-1-Kawali.png',
+                              width: 48.0,
+                              height: 48.0,
+                              fit: BoxFit.cover,
+                            );
+                          },
                         ),
                       ),
                       const SpaceWidth(12.0),
@@ -206,7 +220,8 @@ class _HomePageState extends State<HomePage> {
                           ),
                         ),
                         Text(
-                          DateTime.now().toFormattedDate(),
+                          DateFormat("EEEE, d MMMM yyyy", "id_ID")
+                              .format(DateTime.now()),
                           style: const TextStyle(
                             color: AppColors.grey,
                             fontSize: 12.0,
@@ -216,7 +231,8 @@ class _HomePageState extends State<HomePage> {
                         const Divider(),
                         const SpaceHeight(30.0),
                         Text(
-                          DateTime.now().toFormattedDate(),
+                          DateFormat("EEEE, d MMMM yyyy", "id_ID")
+                              .format(DateTime.now()),
                           style: const TextStyle(
                             fontWeight: FontWeight.w600,
                             color: AppColors.grey,
@@ -489,71 +505,72 @@ class _HomePageState extends State<HomePage> {
                             context.push(const HistoryPage());
                           },
                         ),
-BlocConsumer<IsQredinBloc, IsQredinState>(
-  listener: (context, state) {},
-  builder: (context, state) {
-    final isCheckin = state.maybeWhen(
-      orElse: () => false,
-      success: (data) => data.isCheckedin,
-    );
+                        BlocConsumer<IsQredinBloc, IsQredinState>(
+                          listener: (context, state) {},
+                          builder: (context, state) {
+                            final isCheckin = state.maybeWhen(
+                              orElse: () => false,
+                              success: (data) => data.isCheckedin,
+                            );
 
-    return MenuButton(
-      label: 'Masuk',
-      iconPath: Assets.icons.menu.masuk.path,
-      onPressed: () {
-        if (isCheckin) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Anda sudah melakukan QR In'),
-              backgroundColor: AppColors.red,
-            ),
-          );
-        } else {
-          context.push(QRInPage());
-        }
-      },
-    );
-  },
-),
+                            return MenuButton(
+                              label: 'Masuk',
+                              iconPath: Assets.icons.menu.masuk.path,
+                              onPressed: () {
+                                if (isCheckin) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content:
+                                          Text('Anda sudah melakukan QR In'),
+                                      backgroundColor: AppColors.red,
+                                    ),
+                                  );
+                                } else {
+                                  context.push(QRInPage());
+                                }
+                              },
+                            );
+                          },
+                        ),
+                        BlocConsumer<IsQredinBloc, IsQredinState>(
+                          listener: (context, state) {},
+                          builder: (context, state) {
+                            final isCheckin = state.maybeWhen(
+                              orElse: () => false,
+                              success: (data) => data.isCheckedin,
+                            );
+                            final isCheckout = state.maybeWhen(
+                              orElse: () => false,
+                              success: (data) => data.isCheckedout,
+                            );
 
-BlocConsumer<IsQredinBloc, IsQredinState>(
-  listener: (context, state) {},
-  builder: (context, state) {
-    final isCheckin = state.maybeWhen(
-      orElse: () => false,
-      success: (data) => data.isCheckedin,
-    );
-    final isCheckout = state.maybeWhen(
-      orElse: () => false,
-      success: (data) => data.isCheckedout,
-    );
-
-    return MenuButton(
-      label: 'Keluar',
-      iconPath: Assets.icons.menu.keluar.path,
-      onPressed: () {
-        if (!isCheckin) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Anda belum melakukan QR In'),
-              backgroundColor: AppColors.red,
-            ),
-          );
-        } else if (isCheckout) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(
-              content: Text('Anda sudah melakukan QR Out'),
-              backgroundColor: AppColors.red,
-            ),
-          );
-        } else {
-          context.push(QROutPage());
-        }
-      },
-    );
-  },
-),
-
+                            return MenuButton(
+                              label: 'Keluar',
+                              iconPath: Assets.icons.menu.keluar.path,
+                              onPressed: () {
+                                if (!isCheckin) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content:
+                                          Text('Anda belum melakukan QR In'),
+                                      backgroundColor: AppColors.red,
+                                    ),
+                                  );
+                                } else if (isCheckout) {
+                                  ScaffoldMessenger.of(context).showSnackBar(
+                                    const SnackBar(
+                                      content:
+                                          Text('Anda sudah melakukan QR Out'),
+                                      backgroundColor: AppColors.red,
+                                    ),
+                                  );
+                                } else {
+                                  context.push(QROutPage());
+                                }
+                              },
+                            );
+                          },
+                        ),
                         MenuButton(
                           label: 'Riwayat Siswa',
                           iconPath: Assets.icons.menu.riwayat.path,
@@ -594,6 +611,13 @@ BlocConsumer<IsQredinBloc, IsQredinState>(
                           iconPath: Assets.icons.menu.info.path,
                           onPressed: () {
                             context.push(const ClassInfoPage());
+                          },
+                        ),
+                        MenuButton(
+                          label: 'Info',
+                          iconPath: Assets.icons.menu.information.path,
+                          onPressed: () {
+                            context.push(const InfoPage());
                           },
                         ),
                       ],

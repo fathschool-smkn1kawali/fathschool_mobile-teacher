@@ -1,17 +1,17 @@
 import 'dart:convert';
 
 class QrInOutRequestModel {
-    final int? classListsId;
+    final String? qrCodeId;
 
     QrInOutRequestModel({
-        this.classListsId,
+        this.qrCodeId,
     });
 
     QrInOutRequestModel copyWith({
-        int? classListsId,
+        String? qrCodeId,
     }) => 
         QrInOutRequestModel(
-            classListsId: classListsId ?? this.classListsId,
+            qrCodeId: qrCodeId ?? this.qrCodeId,
         );
 
     factory QrInOutRequestModel.fromJson(String str) => QrInOutRequestModel.fromMap(json.decode(str));
@@ -19,10 +19,10 @@ class QrInOutRequestModel {
     String toJson() => json.encode(toMap());
 
     factory QrInOutRequestModel.fromMap(Map<String, dynamic> json) => QrInOutRequestModel(
-        classListsId: json["qr_code_id"],
+        qrCodeId: json["qr_code_id"],
     );
 
     Map<String, dynamic> toMap() => {
-        "qr_code_id": classListsId,
+        "qr_code_id": qrCodeId,
     };
 }

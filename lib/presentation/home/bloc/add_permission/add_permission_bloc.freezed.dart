@@ -19,20 +19,25 @@ mixin _$AddPermissionEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String date, String reason, XFile? image)
+    required TResult Function(String leaveTypeId, String start, String end,
+            String title, String description, XFile? image)
         addPermission,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String date, String reason, XFile? image)? addPermission,
+    TResult? Function(String leaveTypeId, String start, String end,
+            String title, String description, XFile? image)?
+        addPermission,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String date, String reason, XFile? image)? addPermission,
+    TResult Function(String leaveTypeId, String start, String end, String title,
+            String description, XFile? image)?
+        addPermission,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -114,7 +119,8 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String date, String reason, XFile? image)
+    required TResult Function(String leaveTypeId, String start, String end,
+            String title, String description, XFile? image)
         addPermission,
   }) {
     return started();
@@ -124,7 +130,9 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String date, String reason, XFile? image)? addPermission,
+    TResult? Function(String leaveTypeId, String start, String end,
+            String title, String description, XFile? image)?
+        addPermission,
   }) {
     return started?.call();
   }
@@ -133,7 +141,9 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String date, String reason, XFile? image)? addPermission,
+    TResult Function(String leaveTypeId, String start, String end, String title,
+            String description, XFile? image)?
+        addPermission,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -184,7 +194,13 @@ abstract class _$$AddPermissionImplCopyWith<$Res> {
           _$AddPermissionImpl value, $Res Function(_$AddPermissionImpl) then) =
       __$$AddPermissionImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({String date, String reason, XFile? image});
+  $Res call(
+      {String leaveTypeId,
+      String start,
+      String end,
+      String title,
+      String description,
+      XFile? image});
 }
 
 /// @nodoc
@@ -198,18 +214,33 @@ class __$$AddPermissionImplCopyWithImpl<$Res>
   @pragma('vm:prefer-inline')
   @override
   $Res call({
-    Object? date = null,
-    Object? reason = null,
+    Object? leaveTypeId = null,
+    Object? start = null,
+    Object? end = null,
+    Object? title = null,
+    Object? description = null,
     Object? image = freezed,
   }) {
     return _then(_$AddPermissionImpl(
-      date: null == date
-          ? _value.date
-          : date // ignore: cast_nullable_to_non_nullable
+      leaveTypeId: null == leaveTypeId
+          ? _value.leaveTypeId
+          : leaveTypeId // ignore: cast_nullable_to_non_nullable
               as String,
-      reason: null == reason
-          ? _value.reason
-          : reason // ignore: cast_nullable_to_non_nullable
+      start: null == start
+          ? _value.start
+          : start // ignore: cast_nullable_to_non_nullable
+              as String,
+      end: null == end
+          ? _value.end
+          : end // ignore: cast_nullable_to_non_nullable
+              as String,
+      title: null == title
+          ? _value.title
+          : title // ignore: cast_nullable_to_non_nullable
+              as String,
+      description: null == description
+          ? _value.description
+          : description // ignore: cast_nullable_to_non_nullable
               as String,
       image: freezed == image
           ? _value.image
@@ -223,18 +254,29 @@ class __$$AddPermissionImplCopyWithImpl<$Res>
 
 class _$AddPermissionImpl implements _AddPermission {
   const _$AddPermissionImpl(
-      {required this.date, required this.reason, required this.image});
+      {required this.leaveTypeId,
+      required this.start,
+      required this.end,
+      required this.title,
+      required this.description,
+      required this.image});
 
   @override
-  final String date;
+  final String leaveTypeId;
   @override
-  final String reason;
+  final String start;
+  @override
+  final String end;
+  @override
+  final String title;
+  @override
+  final String description;
   @override
   final XFile? image;
 
   @override
   String toString() {
-    return 'AddPermissionEvent.addPermission(date: $date, reason: $reason, image: $image)';
+    return 'AddPermissionEvent.addPermission(leaveTypeId: $leaveTypeId, start: $start, end: $end, title: $title, description: $description, image: $image)';
   }
 
   @override
@@ -242,13 +284,19 @@ class _$AddPermissionImpl implements _AddPermission {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$AddPermissionImpl &&
-            (identical(other.date, date) || other.date == date) &&
-            (identical(other.reason, reason) || other.reason == reason) &&
+            (identical(other.leaveTypeId, leaveTypeId) ||
+                other.leaveTypeId == leaveTypeId) &&
+            (identical(other.start, start) || other.start == start) &&
+            (identical(other.end, end) || other.end == end) &&
+            (identical(other.title, title) || other.title == title) &&
+            (identical(other.description, description) ||
+                other.description == description) &&
             (identical(other.image, image) || other.image == image));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, date, reason, image);
+  int get hashCode => Object.hash(
+      runtimeType, leaveTypeId, start, end, title, description, image);
 
   @JsonKey(ignore: true)
   @override
@@ -260,30 +308,36 @@ class _$AddPermissionImpl implements _AddPermission {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String date, String reason, XFile? image)
+    required TResult Function(String leaveTypeId, String start, String end,
+            String title, String description, XFile? image)
         addPermission,
   }) {
-    return addPermission(date, reason, image);
+    return addPermission(leaveTypeId, start, end, title, description, image);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String date, String reason, XFile? image)? addPermission,
+    TResult? Function(String leaveTypeId, String start, String end,
+            String title, String description, XFile? image)?
+        addPermission,
   }) {
-    return addPermission?.call(date, reason, image);
+    return addPermission?.call(
+        leaveTypeId, start, end, title, description, image);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String date, String reason, XFile? image)? addPermission,
+    TResult Function(String leaveTypeId, String start, String end, String title,
+            String description, XFile? image)?
+        addPermission,
     required TResult orElse(),
   }) {
     if (addPermission != null) {
-      return addPermission(date, reason, image);
+      return addPermission(leaveTypeId, start, end, title, description, image);
     }
     return orElse();
   }
@@ -322,12 +376,18 @@ class _$AddPermissionImpl implements _AddPermission {
 
 abstract class _AddPermission implements AddPermissionEvent {
   const factory _AddPermission(
-      {required final String date,
-      required final String reason,
+      {required final String leaveTypeId,
+      required final String start,
+      required final String end,
+      required final String title,
+      required final String description,
       required final XFile? image}) = _$AddPermissionImpl;
 
-  String get date;
-  String get reason;
+  String get leaveTypeId;
+  String get start;
+  String get end;
+  String get title;
+  String get description;
   XFile? get image;
   @JsonKey(ignore: true)
   _$$AddPermissionImplCopyWith<_$AddPermissionImpl> get copyWith =>

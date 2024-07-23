@@ -21,6 +21,10 @@ class _ClassInfoPageState extends State<ClassInfoPage> {
     classInfoBloc.add(const FetchClassInfo());
   }
 
+  Future<void> _refresh() async {
+    classInfoBloc.add(const FetchClassInfo());
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -64,7 +68,11 @@ class _ClassInfoPageState extends State<ClassInfoPage> {
                       ),
                       subtitle: Text("Total ${classInfo.totalUser} Siswa"),
                       onTap: () {
-                        Navigator.push(context, MaterialPageRoute(builder: (context) => ClassDetailPage(classId: classInfo.id)));
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) =>
+                                    ClassDetailPage(classId: classInfo.id)));
                       },
                     ),
                   ),
@@ -72,7 +80,19 @@ class _ClassInfoPageState extends State<ClassInfoPage> {
               },
             );
           } else if (state is ClassInfoError) {
-            return Center(child: Text("Error: ${state.message}"));
+            return Center(
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  const Text("Koneksi Terputus"),
+                  const SizedBox(height: 10),
+                  ElevatedButton(
+                    onPressed: _refresh,
+                    child: const Text('Refresh'),
+                  ),
+                ],
+              ),
+            );
           }
           return Container(); // Default kosong
         },

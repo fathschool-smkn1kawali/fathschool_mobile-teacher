@@ -17,30 +17,28 @@ class _AppInfoPageState extends State<AppInfoPage> {
       children: [
         Container(
           decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage("assets/images/bg_color.png"),
-              fit: BoxFit.fill,
-              )
-          ),
+              image: DecorationImage(
+            image: AssetImage("assets/images/bg_color.png"),
+            fit: BoxFit.fill,
+          )),
         ),
         Scaffold(
           appBar: AppBar(
-            // backgroundColor: Colors.transparent,
-            title: const Text("Info Aplikasi"),
-            backgroundColor: Colors.transparent
-          ),
+              // backgroundColor: Colors.transparent,
+              title: const Text("Info Aplikasi"),
+              backgroundColor: Colors.transparent),
           backgroundColor: Colors.transparent,
           body: SingleChildScrollView(
             child: Column(
               children: [
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(60.0,10.0,60.0,20.0),
+                  padding: const EdgeInsets.fromLTRB(60.0, 10.0, 60.0, 20.0),
                   child: Image(
                     image: AssetImage('assets/images/Frame.png'),
-                    ),
+                  ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.fromLTRB(60.0,10.0,60.0,20.0),
+                  padding: const EdgeInsets.fromLTRB(60.0, 10.0, 60.0, 20.0),
                   child: Text(
                     '''
 Deskripsi Aplikasi FathSchool
@@ -63,11 +61,10 @@ Kesimpulan
 FathSchool adalah solusi manajemen sekolah yang meningkatkan efisiensi operasional, komunikasi, dan pengalaman belajar siswa.
                   ''',
                     style: TextStyle(
-                    fontFamily: 'roboto',
-                    fontSize: 12.0,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.black
-                    ),
+                        fontFamily: 'roboto',
+                        fontSize: 13.0,
+                        fontWeight: FontWeight.w600,
+                        color: Colors.black),
                   ),
                 ),
                 Row(
@@ -75,46 +72,40 @@ FathSchool adalah solusi manajemen sekolah yang meningkatkan efisiensi operasion
                   children: [
                     Container(
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(30.0),
-                        border: Border.all()
-                      ),
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(30.0),
+                          border: Border.all()),
                       child: IconButton(
-                        onPressed: () async {
-                          await launchUrl(Uri.parse('https://wa.me/6285161721727'));
-                        }, 
-                        icon: Assets.icons.menu.call.svg()
-                        ),
+                          onPressed: () async {
+                            await launchUrl(
+                                Uri.parse('https://wa.me/6285161721727'));
+                          },
+                          icon: Assets.icons.menu.call.svg()),
                     ),
                     Container(
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(30.0),
-                        border: Border.all()
-                      ),
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(30.0),
+                          border: Border.all()),
                       child: IconButton(
-                        onPressed: () async {
-                          await launchUrl(Uri.parse('https://fathforce.com/'));
-                        }, 
-                        icon: Assets.icons.menu.web.svg()
-                        ),
+                          onPressed: () async {
+                            await launchUrl(
+                                Uri.parse('https://fathforce.com/'));
+                          },
+                          icon: Assets.icons.menu.web.svg()),
                     ),
                     Container(
                       decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(30.0),
-                        border: Border.all()
-                      ),
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(30.0),
+                          border: Border.all()),
                       child: IconButton(
-                        onPressed: () async {
-                          await launchUrl(Uri.parse('mailto:hi@fathforce.com'));
-                        }, 
-                        icon: Assets.icons.email.svg(
-                          color: Colors.black,
-                          width: 32.0,
-                          height: 32.0
-                        )
-                        ),
+                          onPressed: () async {
+                            await launchUrl(
+                                Uri.parse('mailto:hi@fathforce.com'));
+                          },
+                          icon: Assets.icons.email.svg(
+                              color: Colors.black, width: 32.0, height: 32.0)),
                     ),
                   ],
                 ),
@@ -123,15 +114,16 @@ FathSchool adalah solusi manajemen sekolah yang meningkatkan efisiensi operasion
                   mainAxisAlignment: MainAxisAlignment.spaceAround,
                   children: [
                     Image(
-                      image: AssetImage('assets/images/logo-round-plan-blue.png'),
+                      image:
+                          AssetImage('assets/images/logo-round-plan-blue.png'),
                       width: 120.0,
                       height: 120.0,
-                      ),
-                      Image(
+                    ),
+                    Image(
                       image: AssetImage('assets/images/Logo-SMKN-1-Kawali.png'),
                       width: 95.0,
                       height: 95.0,
-                      ),
+                    ),
                   ],
                 )
               ],

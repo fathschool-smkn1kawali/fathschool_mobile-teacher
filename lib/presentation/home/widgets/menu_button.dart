@@ -23,7 +23,7 @@ class MenuButton extends StatelessWidget {
     // Calculate the responsive size for padding and icon dimensions
     final double padding = screenSize.width * 0.025; // 2.5% of screen width
     final double iconSize = screenSize.width * 0.09; // 9% of screen width
-    final double fontSize = screenSize.width * 0.025; // 2.5% of screen width
+    final double fontSize = screenSize.width * 0.030; // 2.5% of screen width
 
     return GestureDetector(
       onTap: onPressed,
@@ -44,7 +44,9 @@ class MenuButton extends StatelessWidget {
               width: iconSize,
               height: iconSize,
             ),
-            const SizedBox(height: 4.0), // Responsive spacing can also be adjusted if needed
+            const SizedBox(
+                height:
+                    4.0), // Responsive spacing can also be adjusted if needed
             Text(
               label,
               style: TextStyle(fontSize: fontSize),

@@ -10,7 +10,7 @@ import 'package:http/http.dart' as http;
 class ClassInfoRemoteDatasource {
   Future<List<ClassInfoResponseModel>> getClassInfo() async {
     final authData = await AuthLocalDatasource().getAuthData();
-    final url = Uri.parse('${Variables.baseUrl}/api/class-lists');
+    final url = Uri.parse('${Variables.baseUrl}/api/course');
     final response = await http.get(
       url,
       headers: {
@@ -30,7 +30,7 @@ class ClassInfoRemoteDatasource {
 
   Future<ClassInfoDetailsResponseModel> getClassInfoById(int id) async {
     final authData = await AuthLocalDatasource().getAuthData();
-    final url = Uri.parse('${Variables.baseUrl}/api/class-lists/$id');
+    final url = Uri.parse('${Variables.baseUrl}/api/course/$id');
     final response = await http.get(
       url,
       headers: {

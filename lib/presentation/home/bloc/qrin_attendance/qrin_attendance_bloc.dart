@@ -18,9 +18,7 @@ class QrinAttendanceBloc
   ) : super(const _Initial()) {
     on<_Qrin>((event, emit) async {
       emit(const _Loading());
-      final requestModel = QrInOutRequestModel(
-        classListsId: event.classListsId
-      );
+      final requestModel = QrInOutRequestModel(qrCodeId: event.classListsId);
       final result = await datasource.qrin(requestModel);
       result.fold(
         (l) => emit(_Error(l)),

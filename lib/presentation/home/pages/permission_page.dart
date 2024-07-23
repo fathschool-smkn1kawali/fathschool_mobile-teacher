@@ -1,6 +1,7 @@
 import 'dart:io';
 
 import 'package:dotted_border/dotted_border.dart';
+import 'package:fath_school/presentation/home/bloc/get_leaves_type/get_leaves_type_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/presentation/home/bloc/add_permission/add_permission_bloc.dart';
 import 'package:fath_school/presentation/home/pages/main_page.dart';
@@ -20,13 +21,19 @@ class PermissionPage extends StatefulWidget {
 
 class _PermissionPageState extends State<PermissionPage> {
   String? imagePath;
-  late final TextEditingController dateController;
-  late final TextEditingController reasonController;
+  String? _selectedLeavesId;
+  late final TextEditingController startController;
+  late final TextEditingController endController;
+  late final TextEditingController titleController;
+  late final TextEditingController descriptionController;
 
   @override
   void initState() {
-    dateController = TextEditingController();
-    reasonController = TextEditingController();
+    startController = TextEditingController();
+    endController = TextEditingController();
+    titleController = TextEditingController();
+    descriptionController = TextEditingController();
+    context.read<LeavesBloc>().add(const LeavesEvent.getLeavesId());
     super.initState();
   }
 
@@ -57,36 +64,76 @@ class _PermissionPageState extends State<PermissionPage> {
       children: [
         Container(
           decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage("assets/images/bg_color.png"),
-              fit: BoxFit.fill,
-              )
-          ),
+              image: DecorationImage(
+            image: AssetImage("assets/images/bg_color.png"),
+            fit: BoxFit.fill,
+          )),
         ),
         Scaffold(
           appBar: AppBar(
             backgroundColor: Colors.transparent,
             title: const Text("Izin"),
-            
           ),
           backgroundColor: Colors.transparent,
           body: ListView(
             padding: const EdgeInsets.all(18.0),
             children: [
               CustomDatePicker(
-                label: 'Tanggal',
+                label: 'Dari Tanggal',
                 onDateSelected: (selectedDate) =>
-                    dateController.text = formatDate(selectedDate).toString(),
+                    startController.text = formatDate(selectedDate).toString(),
+              ),
+              const SpaceHeight(16.0),
+              CustomDatePicker(
+                label: 'Sampai Tanggal',
+                onDateSelected: (selectedDate) =>
+                    endController.text = formatDate(selectedDate).toString(),
+              ),
+              const SpaceHeight(16.0),
+              const Padding(
+                padding: EdgeInsets.only(bottom: 12.0),
+                child: Text(
+                  'Tipe',
+                  style: TextStyle(fontWeight: FontWeight.bold),
+                ),
+              ),
+              DropdownButtonFormField<String>(
+                decoration: const InputDecoration(
+                  labelText: 'Tipe',
+                  border: OutlineInputBorder(),
+                ),
+                value: _selectedLeavesId,
+                onChanged: (value) {
+                  setState(() {
+                    _selectedLeavesId = value;
+                  });
+                },
+                items: context.watch<LeavesBloc>().state.maybeWhen(
+                      orElse: () => [],
+                      loaded: (leaves) => leaves.map((leave) {
+                        return DropdownMenuItem<String>(
+                          value: leave.id.toString(),
+                          child: Text(leave.name),
+                        );
+                      }).toList(),
+                    ),
+              ),
+              const SizedBox(height: 16.0),
+              CustomTextField(
+                controller: titleController,
+                label: 'Judul',
+                maxLines: 1,
               ),
               const SpaceHeight(16.0),
               CustomTextField(
-                controller: reasonController,
+                controller: descriptionController,
                 label: 'Keperluan',
                 maxLines: 5,
               ),
               const SpaceHeight(26.0),
               Padding(
-                padding: const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
+                padding:
+                    const EdgeInsets.symmetric(vertical: 0.0, horizontal: 0.0),
                 child: GestureDetector(
                   onTap: _pickImage,
                   child: imagePath == null
@@ -115,7 +162,7 @@ class _PermissionPageState extends State<PermissionPage> {
                           ),
                           child: Image.file(
                             File(imagePath!),
-                            height: 120.0,
+                            // height: 120.0,
                             fit: BoxFit.cover,
                           ),
                         ),
@@ -135,8 +182,10 @@ class _PermissionPageState extends State<PermissionPage> {
                       );
                     },
                     success: () {
-                      dateController.clear();
-                      reasonController.clear();
+                      startController.clear();
+                      endController.clear();
+                      titleController.clear();
+                      descriptionController.clear();
                       setState(() {
                         imagePath = null;
                       });
@@ -159,8 +208,11 @@ class _PermissionPageState extends State<PermissionPage> {
                               imagePath != null ? XFile(imagePath!) : null;
                           context.read<AddPermissionBloc>().add(
                                 AddPermissionEvent.addPermission(
-                                    date: dateController.text,
-                                    reason: reasonController.text,
+                                    leaveTypeId: _selectedLeavesId!,
+                                    start: startController.text,
+                                    end: endController.text,
+                                    title: titleController.text,
+                                    description: descriptionController.text,
                                     image: image!),
                               );
                         },

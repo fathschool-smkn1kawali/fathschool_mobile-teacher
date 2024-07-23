@@ -19,19 +19,19 @@ mixin _$QrinAttendanceEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(int classListsId) qrin,
+    required TResult Function(String classListsId) qrin,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(int classListsId)? qrin,
+    TResult? Function(String classListsId)? qrin,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(int classListsId)? qrin,
+    TResult Function(String classListsId)? qrin,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -113,7 +113,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(int classListsId) qrin,
+    required TResult Function(String classListsId) qrin,
   }) {
     return started();
   }
@@ -122,7 +122,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(int classListsId)? qrin,
+    TResult? Function(String classListsId)? qrin,
   }) {
     return started?.call();
   }
@@ -131,7 +131,7 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(int classListsId)? qrin,
+    TResult Function(String classListsId)? qrin,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -182,7 +182,7 @@ abstract class _$$QrinImplCopyWith<$Res> {
           _$QrinImpl value, $Res Function(_$QrinImpl) then) =
       __$$QrinImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({int classListsId});
+  $Res call({String classListsId});
 }
 
 /// @nodoc
@@ -201,7 +201,7 @@ class __$$QrinImplCopyWithImpl<$Res>
       null == classListsId
           ? _value.classListsId
           : classListsId // ignore: cast_nullable_to_non_nullable
-              as int,
+              as String,
     ));
   }
 }
@@ -212,7 +212,7 @@ class _$QrinImpl implements _Qrin {
   const _$QrinImpl(this.classListsId);
 
   @override
-  final int classListsId;
+  final String classListsId;
 
   @override
   String toString() {
@@ -241,7 +241,7 @@ class _$QrinImpl implements _Qrin {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(int classListsId) qrin,
+    required TResult Function(String classListsId) qrin,
   }) {
     return qrin(classListsId);
   }
@@ -250,7 +250,7 @@ class _$QrinImpl implements _Qrin {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(int classListsId)? qrin,
+    TResult? Function(String classListsId)? qrin,
   }) {
     return qrin?.call(classListsId);
   }
@@ -259,7 +259,7 @@ class _$QrinImpl implements _Qrin {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(int classListsId)? qrin,
+    TResult Function(String classListsId)? qrin,
     required TResult orElse(),
   }) {
     if (qrin != null) {
@@ -301,9 +301,9 @@ class _$QrinImpl implements _Qrin {
 }
 
 abstract class _Qrin implements QrinAttendanceEvent {
-  const factory _Qrin(final int classListsId) = _$QrinImpl;
+  const factory _Qrin(final String classListsId) = _$QrinImpl;
 
-  int get classListsId;
+  String get classListsId;
   @JsonKey(ignore: true)
   _$$QrinImplCopyWith<_$QrinImpl> get copyWith =>
       throw _privateConstructorUsedError;
