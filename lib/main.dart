@@ -1,5 +1,6 @@
 import 'package:fath_school/data/datasources/activity_log_remote_datasource.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
+import 'package:fath_school/data/datasources/firebase_messanging_remote_datasource.dart';
 import 'package:fath_school/data/datasources/journal_remote_datasource.dart';
 import 'package:fath_school/data/datasources/class_info_remote_datasource.dart';
 import 'package:fath_school/presentation/auth/bloc/forgot_password/forgot_password_bloc.dart';
@@ -35,8 +36,15 @@ import 'core/core.dart';
 import 'presentation/auth/bloc/login/login_bloc.dart';
 import 'presentation/auth/pages/splash_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:firebase_core/firebase_core.dart';
+import 'firebase_options.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
+  await FirebaseMessangingRemoteDatasource().initialize();
   runApp(const MyApp());
 }
 

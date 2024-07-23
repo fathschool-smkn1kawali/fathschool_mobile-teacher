@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "233056755337",
-    "project_id": "fic16absensi",
-    "storage_bucket": "fic16absensi.appspot.com"
+    "project_number": "932196701812",
+    "project_id": "fathschool-991e8",
+    "storage_bucket": "fathschool-991e8.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:233056755337:android:bc04b4741f80f46e333058",
+        "mobilesdk_app_id": "1:932196701812:android:eecefde2d2f88efd0fa321",
         "android_client_info": {
           "package_name": "com.example.fath_school"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAA30CmBmyc5gSsejGtuhakvyhaop5xyYU"
+          "current_key": "AIzaSyD0xxRWDwRxQM5-YRPJWuijpcEwNnE_7oU"
         }
       ],
       "services": {

@@ -125,9 +125,18 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                     const SizedBox(height: 45.0),
                   BlocBuilder<StudentAttendanceBloc, StudentAttendanceState>(
                     builder: (context, state) {
-                      return state.when(
+                      return state.maybeWhen(
+                        orElse: () {
+                          return const SizedBox.shrink();
+                        },
                         initial: () => Center(child: Text('Initial state')),
-                        loading: () => Center(child: CircularProgressIndicator()),
+                        loading: () => const Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                        empty: () {
+                          return const Center(
+                              child: Text('Tidak ada absensi siswa yang dilakukan pada hari ini.'));
+                        },
                         loaded: (data) => Column(
                           children: data.data!.map((datum) {
                             final className = datum.datumClass?.first.name?? 'Unknown Class';
@@ -137,8 +146,11 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                             return _buildClassTile(className, hadir, izin, tanpaKet, data);
                           }).toList(),
                         ),
-                        empty: () => Center(child: Text('No data available')),
-                        error: (message) => Center(child: Text('Error: $message')),
+                        error: (message) {
+                        return Center(
+                          child: Text(message),
+                        );
+                      },
                       );
                     },
                   ),

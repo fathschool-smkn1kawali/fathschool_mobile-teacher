@@ -218,7 +218,7 @@ Future<Either<String, LessonResponseModel>> getLesson() async {
       },
     );
 
-    if (response.statusCode == 200) {
+    if (response.statusCode == 200 || response.statusCode == 404) {
       return Right(StudentAttendanceResponseModel.fromJson(response.body));
     } else {
       return const Left('Failed to get student attendance');

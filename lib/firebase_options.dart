@@ -53,10 +53,11 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyC7BclJuilpFwxhoRU6V6adVlWWJy_taJI',
-    appId: '1:233056755337:android:bc04b4741f80f46e333058',
-    messagingSenderId: '233056755337',
-    projectId: 'fic16absensi',
-    storageBucket: 'fic16absensi.appspot.com',
+    apiKey: 'AIzaSyD0xxRWDwRxQM5-YRPJWuijpcEwNnE_7oU',
+    appId: '1:932196701812:android:eecefde2d2f88efd0fa321',
+    messagingSenderId: '932196701812',
+    projectId: 'fathschool-991e8',
+    storageBucket: 'fathschool-991e8.appspot.com',
   );
+
 }
