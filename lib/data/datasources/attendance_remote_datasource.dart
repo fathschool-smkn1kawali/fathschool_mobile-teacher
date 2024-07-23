@@ -217,7 +217,7 @@ class AttendanceRemoteDatasource {
       },
     );
 
-    if (response.statusCode == 200 || response.statusCode == 404) {
+    if (response.statusCode == 200) {
       return Right(StudentAttendanceResponseModel.fromJson(response.body));
     } else {
       return const Left('Failed to get student attendance');

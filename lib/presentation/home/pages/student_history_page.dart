@@ -125,6 +125,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                     const SizedBox(height: 45.0),
                   BlocBuilder<StudentAttendanceBloc, StudentAttendanceState>(
                     builder: (context, state) {
+                      print('dataku : $state');
                       return state.maybeWhen(
                         orElse: () {
                           return const SizedBox.shrink();
@@ -138,6 +139,13 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                               child: Text('Tidak ada absensi siswa yang dilakukan pada hari ini.'));
                         },
                         loaded: (data) => Column(
+                          // children: data.data!.map((datum) {
+                          //   final className = datum.datumClass?.first.name?? 'Unknown Class';
+                          //   final hadir = datum.attendance?.status == 'present'? '1' : '0';
+                          //   final izin = datum.attendance?.status == 'izin'? '1' : '0';
+                          //   final tanpaKet = datum.attendance?.status == 'absent'? '1' : '0';
+                          //   return _buildClassTile(className, hadir, izin, tanpaKet, data);
+                          // }).toList(),
                           children: data.data!.map((datum) {
                             final className = datum.datumClass?.first.name?? 'Unknown Class';
                             final hadir = datum.attendance?.status == 'present'? '1' : '0';
@@ -147,10 +155,10 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                           }).toList(),
                         ),
                         error: (message) {
-                        return Center(
-                          child: Text(message),
-                        );
-                      },
+                          return Center(
+                            child: Text(message),
+                          );
+                        },
                       );
                     },
                   ),
@@ -217,7 +225,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
           padding: const EdgeInsets.all(16.0),
           child: Text(category, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         ),
-        ...students.map((datum) => _buildStudentDetails(datum.attendance?.student?.name ?? '', datum.attendance?.student?.id ?? -1)).toList(),
+        ...students.map((datum) => _buildStudentDetails(datum.attendance?.student?.name ?? '', datum.attendance?.student?.id ?? 0)).toList(),
       ],
     );
   }
