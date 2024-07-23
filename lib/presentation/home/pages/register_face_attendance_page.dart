@@ -273,7 +273,11 @@ class _RegisterFaceAttendencePageState
                         //     .reSaveAuthData(responseModel.user!);
                         // Navigator.pop(context);
                         AuthLocalDatasource().updateAuthData(data);
-                        context.pushReplacement(const MainPage());
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(
+                              builder: (context) => const MainPage()),
+                          (Route<dynamic> route) => false,
+                        );
                       },
                     );
                   },
