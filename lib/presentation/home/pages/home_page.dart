@@ -27,6 +27,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:location/location.dart';
 import 'package:intl/intl.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/core.dart';
 import '../widgets/menu_button.dart';
@@ -46,6 +47,7 @@ class _HomePageState extends State<HomePage> {
   String _currentTime = '';
   String? _userName = '';
   String? _profilePhotoPath = '';
+  bool _isAlertShown = false;
 
   @override
   void initState() {
@@ -285,6 +287,41 @@ class _HomePageState extends State<HomePage> {
                             }
                           },
                         ),
+                       BlocBuilder<GetSchoolBloc, GetSchoolState>(
+                          builder: (context, state) {
+                            return state.maybeWhen(
+                              success: (data) {
+                                final productionStatus = data.productionStatus;
+                                if (productionStatus == 'Maintenance' &&
+                                    !_isAlertShown) {
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    showMaintenanceAlert(context);
+                                    setState(() {
+                                      _isAlertShown = true;
+                                    });
+                                  });
+                                  return const SizedBox
+                                      .shrink(); // Return an empty widget
+                                } else if (productionStatus != 'Alpha' &&
+                                    !_isAlertShown) {
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    showClosableAlert(
+                                        context, data.linkGooglePlay!);
+                                    setState(() {
+                                      _isAlertShown = true;
+                                    });
+                                  });
+                                  return const SizedBox.shrink();
+                                } else {
+                                  return const SizedBox.shrink();
+                                }
+                              },
+                              orElse: () => const SizedBox.shrink(),
+                            );
+                          },
+                        ),
                         const SpaceHeight(6.0),
                         BlocBuilder<GetSchoolBloc, GetSchoolState>(
                           builder: (context, state) {
@@ -309,7 +346,7 @@ class _HomePageState extends State<HomePage> {
                       ],
                     ),
                   ),
-                  const SpaceHeight(80.0),
+                  const SpaceHeight(40.0),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: GridView(
@@ -787,166 +824,49 @@ class _HomePageState extends State<HomePage> {
   }
 }
 
+Future<void> _launchURL(String urlString) async {
+  final Uri url = Uri.parse(urlString);
+  if (!await launchUrl(url)) {
+    throw Exception('Could not launch $urlString');
+  }
+}
 
-            // BlocBuilder<GetSchoolBloc, GetSchoolState>(
-                        //   builder: (context, state) {
-                        //     final latitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.latitude!),
-                        //     );
-                        //     final longitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.longtitude!),
-                        //     );
+// Fungsi untuk menampilkan alert yang bisa ditutup
+void showClosableAlert(BuildContext context, String url) {
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (BuildContext context) {
+      return AlertDialog(
+        title: const Text('Pembaruan Diperlukan'),
+        content: const Text(
+            'Sekarang aplikasi sudah tersedia di Google Play Store, Silahkan unduh.'),
+        actions: <Widget>[
+          TextButton(
+            child: const Text('Download'),
+            onPressed: () {
+              _launchURL(url);
+            },
+          ),
+        ],
+      );
+    },
+  );
+}
 
-                        //     final radiusPoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.radius!),
-                        //     );
-                        //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
-                        //       listener: (context, state) {
-                        //         //
-                        //       },
-                        //       builder: (context, state) {
-                        //         final isCheckin = state.maybeWhen(
-                        //           orElse: () => false,
-                        //           success: (data) => data.isCheckedin,
-                        //         );
-
-                        //         return MenuButton(
-                        //           label: 'Masuk',
-                        //           iconPath: Assets.icons.menu.masuk.path,
-                        //           onPressed: () async {
-                        //             // Deteksi lokasi palsu
-
-                        //             // masuk page checkin
-
-                        //             final distanceKm =
-                        //                 RadiusCalculate.calculateDistance(
-                        //                     _latitude ?? 0.0,
-                        //                     _longitude ?? 0.0,
-                        //                     latitudePoint,
-                        //                     longitudePoint);
-
-                        //             final position =
-                        //                 await Geolocator.getCurrentPosition();
-
-                        //             if (position.isMocked) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda menggunakan lokasi palsu'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-
-                        //             if (distanceKm > radiusPoint) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda diluar jangkauan absen'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-
-                        //             // if (isCheckin) {
-                        //             //   ScaffoldMessenger.of(context).showSnackBar(
-                        //             //     const SnackBar(
-                        //             //       content: Text('Anda sudah checkin'),
-                        //             //       backgroundColor: AppColors.red,
-                        //             //     ),
-                        //             //   );
-                        //             // } else {
-                        //               context.push(QRInPage());
-                        //             // }
-                        //           },
-                        //         );
-                        //       },
-                        //     );
-                        //   },
-                        // ),
-                        // BlocBuilder<GetSchoolBloc, GetSchoolState>(
-                        //   builder: (context, state) {
-                        //     final latitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.latitude!),
-                        //     );
-                        //     final longitudePoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.longtitude!),
-                        //     );
-
-                        //     final radiusPoint = state.maybeWhen(
-                        //       orElse: () => 0.0,
-                        //       success: (data) => double.parse(data.radius!),
-                        //     );
-                        //     return BlocConsumer<IsCheckedinBloc, IsCheckedinState>(
-                        //       listener: (context, state) {
-                        //         //
-                        //       },
-                        //       builder: (context, state) {
-                        //         final isCheckin = state.maybeWhen(
-                        //           orElse: () => false,
-                        //           success: (data) => data.isCheckedin,
-                        //         );
-
-                        //         return MenuButton(
-                        //           label: 'Keluar',
-                        //           iconPath: Assets.icons.menu.keluar.path,
-                        //           onPressed: () async {
-                        //             // Deteksi lokasi palsu
-
-                        //             // masuk page checkin
-
-                        //             final distanceKm =
-                        //                 RadiusCalculate.calculateDistance(
-                        //                     _latitude ?? 0.0,
-                        //                     _longitude ?? 0.0,
-                        //                     latitudePoint,
-                        //                     longitudePoint);
-
-                        //             final position =
-                        //                 await Geolocator.getCurrentPosition();
-
-                        //             if (position.isMocked) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda menggunakan lokasi palsu'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-
-                        //             if (distanceKm > radiusPoint) {
-                        //               ScaffoldMessenger.of(context).showSnackBar(
-                        //                 const SnackBar(
-                        //                   content:
-                        //                       Text('Anda diluar jangkauan absen'),
-                        //                   backgroundColor: AppColors.red,
-                        //                 ),
-                        //               );
-                        //               return;
-                        //             }
-
-                        //             // if (isCheckin) {
-                        //             //   ScaffoldMessenger.of(context).showSnackBar(
-                        //             //     const SnackBar(
-                        //             //       content: Text('Anda sudah checkin'),
-                        //             //       backgroundColor: AppColors.red,
-                        //             //     ),
-                        //             //   );
-                        //             // } else {
-                        //               context.push(QROutPage());
-                        //             // }
-                        //           },
-                        //         );
-                        //       },
-                        //     );
-                        //   },
-                        // ),
+void showMaintenanceAlert(BuildContext context) {
+  showDialog(
+    context: context,
+    barrierDismissible: false,
+    builder: (BuildContext context) {
+      return const AlertDialog(
+        title: Text('Aplikasi Sedang Dalam Pemeliharaan'),
+        content: Text(
+          "Kami sedang melakukan pemeliharaan rutin untuk meningkatkan kualitas layanan kami. Aplikasi ini akan kembali dapat diakses segera setelah pemeliharaan selesai.\n\n"
+          "Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas kesabaran Anda.\n\n"
+          "Salam,\nTim Pengembang",
+        ),
+      );
+    },
+  );
+}

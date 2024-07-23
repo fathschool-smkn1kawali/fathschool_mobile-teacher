@@ -48,7 +48,10 @@ class QrSuccessPage extends StatelessWidget {
                 // context
                 //     .read<IsCheckedinBloc>()
                 //     .add(const IsCheckedinEvent.isCheckedIn());
-                context.push(const MainPage());
+                Navigator.of(context).pushAndRemoveUntil(
+                  MaterialPageRoute(builder: (context) => const MainPage()),
+                  (Route<dynamic> route) => false,
+                );
               },
               label: 'Oke, dimengerti',
             ),
