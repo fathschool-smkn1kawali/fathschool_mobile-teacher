@@ -53,7 +53,7 @@ class HistoryAttendance extends StatelessWidget {
               Assets.icons.location.svg(),
               const SpaceWidth(8.0),
               const Text(
-                'Kantor',
+                'Sekolah',
                 style: TextStyle(
                   color: AppColors.white,
                 ),

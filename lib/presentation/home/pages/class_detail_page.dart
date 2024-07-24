@@ -19,7 +19,9 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
   void initState() {
     super.initState();
     // Menggunakan widget.classId untuk memanggil event dari Bloc
-    context.read<ClassInfoDetailsBloc>().add(LoadClassInfoDetailsById(widget.classId));
+    context
+        .read<ClassInfoDetailsBloc>()
+        .add(LoadClassInfoDetailsById(widget.classId));
   }
 
   @override
@@ -90,7 +92,8 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Padding(
-                    padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
+                    padding: EdgeInsetsDirectional.symmetric(
+                        vertical: 0.0, horizontal: 15.0),
                     child: Text(
                       classInfo.className,
                       style: TextStyle(
@@ -102,7 +105,8 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
+                    padding: EdgeInsetsDirectional.symmetric(
+                        vertical: 0.0, horizontal: 15.0),
                     child: Text(
                       "Total ${classInfo.users.length} Siswa",
                       style: TextStyle(
@@ -118,60 +122,70 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
             ),
           ),
         ),
-        ...classInfo.users.map((user) => Padding(
-          padding: const EdgeInsets.symmetric(vertical: 7.0, horizontal: 10.0),
-          child: Container(
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(6.0),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.grey.withOpacity(0.25),
-                  spreadRadius: 2,
-                  blurRadius: 4,
-                  offset: Offset(0, 4),
-                ),
-              ],
-            ),
-            width: double.infinity,
-            height: 100.0,
-            child: InkWell(
-              onTap: () {
-                Navigator.push(context, MaterialPageRoute(builder: (context) => StudentInfoPage(userId: user.userId)));
-              },
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Padding(
-                    padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
-                    child: Text(
-                      user.userName,
-                      style: TextStyle(
-                        fontFamily: 'roboto',
-                        fontSize: 25.0,
-                        fontWeight: FontWeight.w900,
-                        color: Colors.black,
+        ...classInfo.users
+            .map((user) => Padding(
+                  padding: const EdgeInsets.symmetric(
+                      vertical: 7.0, horizontal: 10.0),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(6.0),
+                      boxShadow: [
+                        BoxShadow(
+                          color: Colors.grey.withOpacity(0.25),
+                          spreadRadius: 2,
+                          blurRadius: 4,
+                          offset: Offset(0, 4),
+                        ),
+                      ],
+                    ),
+                    width: double.infinity,
+                    height: 100.0,
+                    child: InkWell(
+                      onTap: () {
+                        Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                                builder: (context) => StudentInfoPage(
+                                    userId: user.userId,
+                                    absenNo: user.absenNumber)));
+                      },
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Padding(
+                            padding: EdgeInsetsDirectional.symmetric(
+                                vertical: 0.0, horizontal: 15.0),
+                            child: Text(
+                              user.userName,
+                              style: TextStyle(
+                                fontFamily: 'roboto',
+                                fontSize: 25.0,
+                                fontWeight: FontWeight.w900,
+                                color: Colors.black,
+                              ),
+                            ),
+                          ),
+                          Padding(
+                            padding: EdgeInsetsDirectional.symmetric(
+                                vertical: 0.0, horizontal: 15.0),
+                            child: Text(
+                              "Nomor Absen ${user.absenNumber}",
+                              style: TextStyle(
+                                fontFamily: 'roboto',
+                                fontSize: 16.0,
+                                fontWeight: FontWeight.normal,
+                                color: Color(0xff6A7D94),
+                              ),
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                   ),
-                  Padding(
-                    padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
-                    child: Text(
-                      "Nomor Absen ${user.absenNumber}",
-                      style: TextStyle(
-                        fontFamily: 'roboto',
-                        fontSize: 16.0,
-                        fontWeight: FontWeight.normal,
-                        color: Color(0xff6A7D94),
-                      ),
-                    ),
-                  ),
-                ],
-              ),
-            ),
-          ),
-        )).toList(),
+                ))
+            .toList(),
       ],
     );
   }

@@ -37,7 +37,9 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
 
   Future<void> _getAttendanceForCurrentDate() async {
     final currentDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    context.read<StudentAttendanceBloc>().add(StudentAttendanceEvent.getStudentAttendance(currentDate));
+    context
+        .read<StudentAttendanceBloc>()
+        .add(StudentAttendanceEvent.getStudentAttendance(currentDate));
   }
 
   Future<void> _refreshData() async {
@@ -87,16 +89,19 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                       focusedDay: _focusedDay,
                       firstDay: DateTime(2019, 1, 15),
                       lastDay: DateTime.now().add(const Duration(days: 7)),
-                      selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
+                      selectedDayPredicate: (day) =>
+                          isSameDay(_selectedDay, day),
                       onDaySelected: (selectedDay, focusedDay) {
                         setState(() {
                           _selectedDay = selectedDay;
                           _focusedDay = focusedDay;
                         });
-                        final selectedDate = DateFormat('yyyy-MM-dd').format(selectedDay);
+                        final selectedDate =
+                            DateFormat('yyyy-MM-dd').format(selectedDay);
                         context.read<StudentAttendanceBloc>().add(
-                          StudentAttendanceEvent.getStudentAttendance(selectedDate),
-                        );
+                              StudentAttendanceEvent.getStudentAttendance(
+                                  selectedDate),
+                            );
                       },
                       availableCalendarFormats: const {
                         CalendarFormat.month: 'Bulanan',
@@ -136,7 +141,8 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                           ),
                           empty: () {
                             return const Center(
-                                child: Text('Tidak ada absensi siswa yang dilakukan pada hari ini.'));
+                                child: Text(
+                                    'Tidak ada absensi siswa yang dilakukan pada hari ini.'));
                           },
                           // loaded: (data) => Column(
                           //   children: data.data!.map((datum) {
@@ -149,11 +155,21 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                           // ),
                           loaded: (data) => ListView(
                             children: data.data!.map((datum) {
-                              final className = datum.datumClass?.first.name ?? 'Unknown Class';
-                              final hadir = datum.attendance?.status == 'present' ? '1' : '0';
-                              final izin = datum.attendance?.status == 'izin' ? '1' : '0';
-                              final tanpaKet = datum.attendance?.status == 'absent' ? '1' : '0';
-                              return _buildClassTile(className, hadir, izin, tanpaKet, data);
+                              final className = datum.datumClass?.first.name ??
+                                  'Unknown Class';
+                              final hadir =
+                                  datum.attendance?.status == 'present'
+                                      ? '1'
+                                      : '0';
+                              final izin = datum.attendance?.status == 'izin'
+                                  ? '1'
+                                  : '0';
+                              final tanpaKet =
+                                  datum.attendance?.status == 'absent'
+                                      ? '1'
+                                      : '0';
+                              return _buildClassTile(
+                                  className, hadir, izin, tanpaKet, data);
                             }).toList(),
                           ),
                           error: (message) {
@@ -173,7 +189,9 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
       ],
     );
   }
-  Widget _buildClassTile(String className, String hadir, String izin, String tanpaKet, loadedData) {
+
+  Widget _buildClassTile(String className, String hadir, String izin,
+      String tanpaKet, loadedData) {
     return Container(
       decoration: BoxDecoration(
         color: Color(0xffF6F6F6),
@@ -192,8 +210,10 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(DateFormat('dd').format(DateTime.now()), style: TextStyle(fontSize: 24, color: Colors.white)),
-                  Text(DateFormat('EEE').format(DateTime.now()), style: TextStyle(fontSize: 16, color: Colors.white)),
+                  Text(DateFormat('dd').format(DateTime.now()),
+                      style: TextStyle(fontSize: 24, color: Colors.white)),
+                  Text(DateFormat('EEE').format(DateTime.now()),
+                      style: TextStyle(fontSize: 16, color: Colors.white)),
                 ],
               ),
             ),
@@ -202,18 +222,36 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(className, style: TextStyle(fontSize: 18, color: Colors.black, fontFamily: 'roboto', fontWeight: FontWeight.w600)),
+                  Text(className,
+                      style: TextStyle(
+                          fontSize: 18,
+                          color: Colors.black,
+                          fontFamily: 'roboto',
+                          fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
-                  Text("Hadir: $hadir Izin: $izin Tanpa Ket: $tanpaKet", style: TextStyle(fontSize: 14, color: Colors.black)),
+                  Text("Hadir: $hadir Izin: $izin Tanpa Ket: $tanpaKet",
+                      style: TextStyle(fontSize: 14, color: Colors.black)),
                 ],
               ),
             ),
           ],
         ),
         children: <Widget>[
-          _buildCategoryDetails("Hadir", loadedData.data!.where((datum) => datum.attendance?.status == 'present').toList()),
-          _buildCategoryDetails("Izin", loadedData.data!.where((datum) => datum.attendance?.status == 'izin').toList()),
-          _buildCategoryDetails("Tanpa Ket", loadedData.data!.where((datum) => datum.attendance?.status == 'absent').toList()),
+          _buildCategoryDetails(
+              "Hadir",
+              loadedData.data!
+                  .where((datum) => datum.attendance?.status == 'present')
+                  .toList()),
+          _buildCategoryDetails(
+              "Izin",
+              loadedData.data!
+                  .where((datum) => datum.attendance?.status == 'izin')
+                  .toList()),
+          _buildCategoryDetails(
+              "Tanpa Ket",
+              loadedData.data!
+                  .where((datum) => datum.attendance?.status == 'absent')
+                  .toList()),
         ],
       ),
     );
@@ -225,9 +263,14 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
       children: [
         Padding(
           padding: const EdgeInsets.all(16.0),
-          child: Text(category, style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          child: Text(category,
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         ),
-        ...students.map((datum) => _buildStudentDetails(datum.attendance?.student?.name ?? '', datum.attendance?.student?.id ?? 0)).toList(),
+        ...students
+            .map((datum) => _buildStudentDetails(
+                datum.attendance?.student?.name ?? '',
+                datum.attendance?.student?.id ?? 0))
+            .toList(),
       ],
     );
   }
@@ -236,7 +279,13 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
     return InkWell(
       onTap: () {
         if (id != -1) {
-          Navigator.push(context, MaterialPageRoute(builder: (context) => StudentInfoPage(userId: id)));
+          Navigator.push(
+              context,
+              MaterialPageRoute(
+                  builder: (context) => StudentInfoPage(
+                        userId: id,
+                        absenNo: 0,
+                      )));
         }
       },
       child: Card(

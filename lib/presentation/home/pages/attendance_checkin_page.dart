@@ -393,7 +393,7 @@ class _AttendanceCheckinPageState extends State<AttendanceCheckinPage> {
                                 ),
                               ),
                               Text(
-                                'Kantor',
+                                'Sekolah',
                                 style: TextStyle(
                                   color: AppColors.white,
                                 ),
