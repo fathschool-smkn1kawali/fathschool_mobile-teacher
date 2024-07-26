@@ -25,16 +25,17 @@ class JournalResponseModel {
 
   factory JournalResponseModel.fromJson(Map<String, dynamic> json) {
     return JournalResponseModel(
-      id: json['id'],
-      courseId: json['course_id'],
-      courseName: json['course_name'],
-      userId: json['user_id'],
-      description: json['description'],
-      date: DateTime.parse(json['date']),
-      time: json['time'],
-      img: json['img'],
-      securityCode: json['security_code'],
-      securityCodeExpiration: DateTime.parse(json['security_code_expiration']),
+      id: json['id'] ?? '0',
+      courseId: json['course_id'] ?? '0',
+      courseName: json['course_name'] ?? '',
+      userId: json['user_id'] ?? '0',
+      description: json['description'] ?? '',
+      date: DateTime.parse(json['date'] ?? ''),
+      time: json['time'] ?? '',
+      img: json['img'] ?? '',
+      securityCode: json['security_code'] ?? '',
+      securityCodeExpiration:
+          DateTime.parse(json['security_code_expiration'] ?? ''),
     );
   }
 }

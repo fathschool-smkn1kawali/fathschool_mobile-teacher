@@ -19,7 +19,8 @@ class HistoryLocation extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: isAttendance ? AppColors.primary : Color.fromARGB(255, 146, 18, 18),
+        color:
+            isAttendance ? AppColors.primary : Color.fromARGB(255, 146, 18, 18),
         borderRadius: BorderRadius.circular(16.0),
       ),
       child: Column(
@@ -29,7 +30,7 @@ class HistoryLocation extends StatelessWidget {
               Assets.icons.location.svg(),
               const SpaceWidth(8.0),
               const Text(
-                'Kantor',
+                'Sekolah',
                 style: TextStyle(
                   fontSize: 16.0,
                   color: AppColors.white,

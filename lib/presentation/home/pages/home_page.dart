@@ -46,6 +46,7 @@ class _HomePageState extends State<HomePage> {
   double? _longitude;
   String _currentTime = '';
   String? _userName = '';
+  String? _role = '';
   String? _profilePhotoPath = '';
   bool _isAlertShown = false;
 
@@ -128,6 +129,7 @@ class _HomePageState extends State<HomePage> {
       _userName = authData?.user?.name ?? 'Hello, Chopper Sensei';
       _profilePhotoPath =
           authData?.user?.profilePhotoPath ?? 'smkn-kawali-1.png';
+      _role = authData?.user?.role ?? '';
     });
   }
 
@@ -287,11 +289,23 @@ class _HomePageState extends State<HomePage> {
                             }
                           },
                         ),
-                       BlocBuilder<GetSchoolBloc, GetSchoolState>(
+                        BlocBuilder<GetSchoolBloc, GetSchoolState>(
                           builder: (context, state) {
                             return state.maybeWhen(
                               success: (data) {
                                 final productionStatus = data.productionStatus;
+
+                                if (_role == 'Student' && !_isAlertShown) {
+                                  WidgetsBinding.instance
+                                      .addPostFrameCallback((_) {
+                                    showRoleAlert(context);
+                                    setState(() {
+                                      _isAlertShown = true;
+                                    });
+                                  });
+                                  return const SizedBox.shrink();
+                                }
+
                                 if (productionStatus == 'Maintenance' &&
                                     !_isAlertShown) {
                                   WidgetsBinding.instance
@@ -837,18 +851,22 @@ void showClosableAlert(BuildContext context, String url) {
     context: context,
     barrierDismissible: false,
     builder: (BuildContext context) {
-      return AlertDialog(
-        title: const Text('Pembaruan Diperlukan'),
-        content: const Text(
-            'Sekarang aplikasi sudah tersedia di Google Play Store, Silahkan unduh.'),
-        actions: <Widget>[
-          TextButton(
-            child: const Text('Download'),
-            onPressed: () {
-              _launchURL(url);
-            },
-          ),
-        ],
+      return WillPopScope(
+        onWillPop: () async => false,
+        child: AlertDialog(
+          title: const Text('Pembaruan Diperlukan'),
+          content: const Text(
+              'Sekarang aplikasi sudah tersedia di Google Play Store, Silahkan unduh.'),
+          actions: <Widget>[
+            TextButton(
+              child: const Text('Download'),
+              onPressed: () {
+                Navigator.of(context).pop(); // Close the dialog first
+                _launchURL(url); // Then launch the URL
+              },
+            ),
+          ],
+        ),
       );
     },
   );
@@ -859,12 +877,34 @@ void showMaintenanceAlert(BuildContext context) {
     context: context,
     barrierDismissible: false,
     builder: (BuildContext context) {
-      return const AlertDialog(
-        title: Text('Aplikasi Sedang Dalam Pemeliharaan'),
-        content: Text(
-          "Kami sedang melakukan pemeliharaan rutin untuk meningkatkan kualitas layanan kami. Aplikasi ini akan kembali dapat diakses segera setelah pemeliharaan selesai.\n\n"
-          "Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas kesabaran Anda.\n\n"
-          "Salam,\nTim Pengembang",
+      return WillPopScope(
+        onWillPop: () async => false,
+        child: const AlertDialog(
+          title: Text('Aplikasi Sedang Dalam Pemeliharaan'),
+          content: Text(
+            "Kami sedang melakukan pemeliharaan rutin untuk meningkatkan kualitas layanan kami. Aplikasi ini akan kembali dapat diakses segera setelah pemeliharaan selesai.\n\n"
+            "Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas kesabaran Anda.\n\n"
+            "Salam,\nTim Pengembang",
+          ),
+        ),
+      );
+    },
+  );
+}
+
+void showRoleAlert(BuildContext context) {
+  showDialog(
+    context: context,
+    barrierDismissible:
+        false, // Prevent dismissing when tapping outside the dialog
+    builder: (BuildContext context) {
+      return WillPopScope(
+        onWillPop: () async =>
+            false, // Prevent dismissing when back button is pressed
+        child: const AlertDialog(
+          title: Text('Akses ditolak'),
+          content: Text("Anda tidak memiliki akses ke dalam aplikasi ini.\n\n"
+              "Silahkan download sesuai dengan akses yang anda miliki.\n\n"),
         ),
       );
     },

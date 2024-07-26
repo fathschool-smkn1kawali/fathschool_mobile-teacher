@@ -7,8 +7,10 @@ import 'package:flutter_svg/svg.dart';
 
 class StudentInfoPage extends StatefulWidget {
   final int userId;
+  final int absenNo;
 
-  const StudentInfoPage({super.key, required this.userId});
+  const StudentInfoPage(
+      {super.key, required this.userId, required this.absenNo});
 
   @override
   State<StudentInfoPage> createState() => _StudentInfoPageState();
@@ -18,7 +20,6 @@ class _StudentInfoPageState extends State<StudentInfoPage> {
   @override
   void initState() {
     super.initState();
-    // Menggunakan widget.classId untuk memanggil event dari Bloc
     context
         .read<GetDetailsStudentBloc>()
         .add(LoadUserDetailsById(widget.userId));
@@ -37,19 +38,18 @@ class _StudentInfoPageState extends State<StudentInfoPage> {
         ),
         Scaffold(
           appBar: AppBar(
-              // backgroundColor: Colors.transparent,
               title: const Text("Info Siswa"),
               backgroundColor: Colors.transparent),
           backgroundColor: Colors.transparent,
           body: SingleChildScrollView(
-            padding: const EdgeInsets.all(20.0),
+            padding: const EdgeInsets.all(5.0),
             child: Column(children: [
               BlocBuilder<GetDetailsStudentBloc, GetDetailsStudentState>(
                 builder: (context, state) {
                   if (state is GetDetailsStudentLoading) {
                     return Center(child: CircularProgressIndicator());
                   } else if (state is GetDetailsStudentLoaded) {
-                    return _buildUserDetails(state.userdetails);
+                    return _buildUserDetails(state.userdetails, widget.absenNo);
                   } else if (state is GetDetailsStudentError) {
                     return Center(child: Text(state.message));
                   } else {
@@ -65,7 +65,7 @@ class _StudentInfoPageState extends State<StudentInfoPage> {
   }
 }
 
-Widget _buildUserDetails(StudentDetailsResponseModel userdetails) {
+Widget _buildUserDetails(StudentDetailsResponseModel userdetails, int absenNo) {
   return Column(
     children: [
       Padding(
@@ -82,7 +82,6 @@ Widget _buildUserDetails(StudentDetailsResponseModel userdetails) {
                     offset: Offset(0, 4))
               ]),
           width: double.infinity,
-          // height: 625.0,
           child: Column(
             children: [
               Padding(
@@ -110,12 +109,12 @@ Widget _buildUserDetails(StudentDetailsResponseModel userdetails) {
                   child: Text(
                     '''
 Nama: ${userdetails.name}
-Nomor Absen: 1
-NIS : 2122889923021
+Nomor Absen: $absenNo
+NIS : ${userdetails.idReference ?? '-'}
 Alamat: ${userdetails.address}
 Telepon: ${userdetails.phone}
-Nama Ortu/Wali: Ibu Hana
-Telp. Ortu/Wali: 0877623213342
+Nama Ortu/Wali: -
+Telp. Ortu/Wali: -
                                         ''',
                     style: TextStyle(
                         fontFamily: 'roboto',
