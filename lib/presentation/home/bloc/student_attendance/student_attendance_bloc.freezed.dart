@@ -227,7 +227,7 @@ mixin _$StudentAttendanceState {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(StudentAttendanceResponseModel data) loaded,
+    required TResult Function(List<StudentAttendanceResponseModel> data) loaded,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) =>
@@ -236,7 +236,7 @@ mixin _$StudentAttendanceState {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(StudentAttendanceResponseModel data)? loaded,
+    TResult? Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) =>
@@ -245,7 +245,7 @@ mixin _$StudentAttendanceState {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(StudentAttendanceResponseModel data)? loaded,
+    TResult Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -340,7 +340,7 @@ class _$InitialImpl implements _Initial {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(StudentAttendanceResponseModel data) loaded,
+    required TResult Function(List<StudentAttendanceResponseModel> data) loaded,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -352,7 +352,7 @@ class _$InitialImpl implements _Initial {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(StudentAttendanceResponseModel data)? loaded,
+    TResult? Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -364,7 +364,7 @@ class _$InitialImpl implements _Initial {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(StudentAttendanceResponseModel data)? loaded,
+    TResult Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -460,7 +460,7 @@ class _$LoadingImpl implements _Loading {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(StudentAttendanceResponseModel data) loaded,
+    required TResult Function(List<StudentAttendanceResponseModel> data) loaded,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -472,7 +472,7 @@ class _$LoadingImpl implements _Loading {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(StudentAttendanceResponseModel data)? loaded,
+    TResult? Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -484,7 +484,7 @@ class _$LoadingImpl implements _Loading {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(StudentAttendanceResponseModel data)? loaded,
+    TResult Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -546,7 +546,7 @@ abstract class _$$LoadedImplCopyWith<$Res> {
           _$LoadedImpl value, $Res Function(_$LoadedImpl) then) =
       __$$LoadedImplCopyWithImpl<$Res>;
   @useResult
-  $Res call({StudentAttendanceResponseModel data});
+  $Res call({List<StudentAttendanceResponseModel> data});
 }
 
 /// @nodoc
@@ -564,9 +564,9 @@ class __$$LoadedImplCopyWithImpl<$Res>
   }) {
     return _then(_$LoadedImpl(
       null == data
-          ? _value.data
+          ? _value._data
           : data // ignore: cast_nullable_to_non_nullable
-              as StudentAttendanceResponseModel,
+              as List<StudentAttendanceResponseModel>,
     ));
   }
 }
@@ -574,10 +574,16 @@ class __$$LoadedImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$LoadedImpl implements _Loaded {
-  const _$LoadedImpl(this.data);
+  const _$LoadedImpl(final List<StudentAttendanceResponseModel> data)
+      : _data = data;
 
+  final List<StudentAttendanceResponseModel> _data;
   @override
-  final StudentAttendanceResponseModel data;
+  List<StudentAttendanceResponseModel> get data {
+    if (_data is EqualUnmodifiableListView) return _data;
+    // ignore: implicit_dynamic_type
+    return EqualUnmodifiableListView(_data);
+  }
 
   @override
   String toString() {
@@ -589,11 +595,12 @@ class _$LoadedImpl implements _Loaded {
     return identical(this, other) ||
         (other.runtimeType == runtimeType &&
             other is _$LoadedImpl &&
-            (identical(other.data, data) || other.data == data));
+            const DeepCollectionEquality().equals(other._data, _data));
   }
 
   @override
-  int get hashCode => Object.hash(runtimeType, data);
+  int get hashCode =>
+      Object.hash(runtimeType, const DeepCollectionEquality().hash(_data));
 
   @JsonKey(ignore: true)
   @override
@@ -606,7 +613,7 @@ class _$LoadedImpl implements _Loaded {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(StudentAttendanceResponseModel data) loaded,
+    required TResult Function(List<StudentAttendanceResponseModel> data) loaded,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -618,7 +625,7 @@ class _$LoadedImpl implements _Loaded {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(StudentAttendanceResponseModel data)? loaded,
+    TResult? Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -630,7 +637,7 @@ class _$LoadedImpl implements _Loaded {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(StudentAttendanceResponseModel data)? loaded,
+    TResult Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -683,10 +690,10 @@ class _$LoadedImpl implements _Loaded {
 }
 
 abstract class _Loaded implements StudentAttendanceState {
-  const factory _Loaded(final StudentAttendanceResponseModel data) =
+  const factory _Loaded(final List<StudentAttendanceResponseModel> data) =
       _$LoadedImpl;
 
-  StudentAttendanceResponseModel get data;
+  List<StudentAttendanceResponseModel> get data;
   @JsonKey(ignore: true)
   _$$LoadedImplCopyWith<_$LoadedImpl> get copyWith =>
       throw _privateConstructorUsedError;
@@ -732,7 +739,7 @@ class _$EmptyImpl implements _Empty {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(StudentAttendanceResponseModel data) loaded,
+    required TResult Function(List<StudentAttendanceResponseModel> data) loaded,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -744,7 +751,7 @@ class _$EmptyImpl implements _Empty {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(StudentAttendanceResponseModel data)? loaded,
+    TResult? Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -756,7 +763,7 @@ class _$EmptyImpl implements _Empty {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(StudentAttendanceResponseModel data)? loaded,
+    TResult Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),
@@ -878,7 +885,7 @@ class _$ErrorImpl implements _Error {
   TResult when<TResult extends Object?>({
     required TResult Function() initial,
     required TResult Function() loading,
-    required TResult Function(StudentAttendanceResponseModel data) loaded,
+    required TResult Function(List<StudentAttendanceResponseModel> data) loaded,
     required TResult Function() empty,
     required TResult Function(String message) error,
   }) {
@@ -890,7 +897,7 @@ class _$ErrorImpl implements _Error {
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? initial,
     TResult? Function()? loading,
-    TResult? Function(StudentAttendanceResponseModel data)? loaded,
+    TResult? Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult? Function()? empty,
     TResult? Function(String message)? error,
   }) {
@@ -902,7 +909,7 @@ class _$ErrorImpl implements _Error {
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? initial,
     TResult Function()? loading,
-    TResult Function(StudentAttendanceResponseModel data)? loaded,
+    TResult Function(List<StudentAttendanceResponseModel> data)? loaded,
     TResult Function()? empty,
     TResult Function(String message)? error,
     required TResult orElse(),

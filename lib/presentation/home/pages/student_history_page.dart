@@ -138,21 +138,12 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                             return const Center(
                                 child: Text('Tidak ada absensi siswa yang dilakukan pada hari ini.'));
                           },
-                          // loaded: (data) => Column(
-                          //   children: data.data!.map((datum) {
-                          //     final className = datum.datumClass?.first.name?? 'Unknown Class';
-                          //     final hadir = datum.attendance?.status == 'present'? '1' : '0';
-                          //     final izin = datum.attendance?.status == 'izin'? '1' : '0';
-                          //     final tanpaKet = datum.attendance?.status == 'absent'? '1' : '0';
-                          //     return _buildClassTile(className, hadir, izin, tanpaKet, data);
-                          //   }).toList(),
-                          // ),
-                          loaded: (data) => ListView(
+                          loaded: (data) => Column(
                             children: data.data!.map((datum) {
-                              final className = datum.datumClass?.first.name ?? 'Unknown Class';
-                              final hadir = datum.attendance?.status == 'present' ? '1' : '0';
-                              final izin = datum.attendance?.status == 'izin' ? '1' : '0';
-                              final tanpaKet = datum.attendance?.status == 'absent' ? '1' : '0';
+                              final className = datum.datumClass?.first.name?? 'Unknown Class';
+                              final hadir = datum.attendance?.status == 'present'? '1' : '0';
+                              final izin = datum.attendance?.status == 'izin'? '1' : '0';
+                              final tanpaKet = datum.attendance?.status == 'absent'? '1' : '0';
                               return _buildClassTile(className, hadir, izin, tanpaKet, data);
                             }).toList(),
                           ),

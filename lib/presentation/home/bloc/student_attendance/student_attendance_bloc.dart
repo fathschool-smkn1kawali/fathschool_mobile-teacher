@@ -20,7 +20,8 @@ class StudentAttendanceBloc extends Bloc<StudentAttendanceEvent, StudentAttendan
           if (student.data == null || student.data!.isEmpty) {
             emit(const _Empty());
           } else {
-            emit(_Loaded(student));
+            final studentAttendanceResponseModels = student.data!.map((datum) => StudentAttendanceResponseModel()).toList();
+            emit(_Loaded(studentAttendanceResponseModels));
           }
         },
       );
