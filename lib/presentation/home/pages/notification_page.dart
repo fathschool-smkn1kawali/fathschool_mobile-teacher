@@ -44,65 +44,6 @@ class _NotificationPageState extends State<NotificationPage> {
           body: SingleChildScrollView(
               child: Column(
                 children: [
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical:7.0, horizontal:10.0),
-                    child: Container(
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        borderRadius: BorderRadius.circular(6.0),
-                        boxShadow: [
-                          BoxShadow(
-                            color: Colors.grey.withOpacity(0.25),
-                            spreadRadius: 2,
-                            blurRadius: 4,
-                            offset: Offset(0, 4)
-                          )
-                        ]
-                      ),
-                      width: double.infinity,
-                      height: 100.0,
-                      child: InkWell(
-                        onTap: () {
-                          context.push(const NotificationDetailPage());
-                        },
-                        child: Column(
-                            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                            children: [
-                              Padding(
-                                padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
-                                child: Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    "10:00 WIB",
-                                    style: TextStyle(
-                                      fontFamily: 'roboto',
-                                      fontSize: 25.0,
-                                      fontWeight: FontWeight.w900,
-                                      color: Colors.black
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              Padding(
-                                padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
-                                child: Align(
-                                  alignment: Alignment.centerLeft,
-                                  child: Text(
-                                    "Masuk Kelas XI PPLG 3",
-                                    style: TextStyle(
-                                      fontFamily: 'roboto',
-                                      fontSize: 16.0,
-                                      fontWeight: FontWeight.normal,
-                                      color: Color(0xff6A7D94)
-                                    ),
-                                  ),
-                                ),
-                              ),
-                            ],
-                          ),
-                      ),
-                      )
-                    ),
                   BlocBuilder<GetMobileNotificationBloc, GetMobileNotificationState>(
                     builder: (context, state) {
                       return state.maybeWhen(
@@ -140,7 +81,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                   height: 100.0,
                                   child: InkWell(
                                     onTap: () {
-                                      context.push(const NotificationDetailPage());
+                                      context.push(NotificationDetailPage(notification_id: data[index].id.toString()));
                                     },
                                     child: Column(
                                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
@@ -150,7 +91,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                             child: Align(
                                               alignment: Alignment.centerLeft,
                                               child: Text(
-                                                data[index].time ?? "",
+                                                '${data[index].sendAt ?? ""} WIB',
                                                 style: TextStyle(
                                                   fontFamily: 'roboto',
                                                   fontSize: 25.0,
@@ -165,7 +106,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                             child: Align(
                                               alignment: Alignment.centerLeft,
                                               child: Text(
-                                                data[index].message ?? "",
+                                                data[index].title ?? "",
                                                 style: TextStyle(
                                                   fontFamily: 'roboto',
                                                   fontSize: 16.0,
