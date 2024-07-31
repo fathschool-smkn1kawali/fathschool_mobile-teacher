@@ -26,11 +26,18 @@ class AuthRemoteDatasource {
     );
 
     if (response.statusCode == 200) {
-      final authResponse = AuthResponseModel.fromJson(response.body);
-      await AuthLocalDatasource().saveAuthData(authResponse);
-      return Right(authResponse);
+      final data = jsonDecode(response.body);
+      final userRole = data['user']['role'];
+
+      if (userRole != 'Teacher') {
+        return const Left('Anda tidak memiliki akses');
+      }
+
+      final authData = AuthResponseModel.fromJson(response.body);
+      await AuthLocalDatasource().saveAuthData(authData);
+      return Right(authData);
     } else {
-      return const Left('Failed to login');
+      return const Left('Login gagal');
     }
   }
 

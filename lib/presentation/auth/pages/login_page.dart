@@ -37,11 +37,11 @@ class _LoginPageState extends State<LoginPage> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final double paddingHorizontal = screenSize.width * 0.05; // 10% of screen width
-    final double logoHeight = screenSize.height * 0.2; // 20% of screen height
-    final double spaceHeight = screenSize.height * 0.05; // 5% of screen height
-    final double fieldHeight = screenSize.height * 0.06; // 6% of screen height
-    final double buttonHeight = screenSize.height * 0.07; // 7% of screen height
+    final double paddingHorizontal = screenSize.width * 0.05;
+    final double logoHeight = screenSize.height * 0.2;
+    final double spaceHeight = screenSize.height * 0.05;
+    final double fieldHeight = screenSize.height * 0.06;
+    final double buttonHeight = screenSize.height * 0.07;
 
     return Scaffold(
       body: SingleChildScrollView(
@@ -53,7 +53,7 @@ class _LoginPageState extends State<LoginPage> {
               SizedBox(height: spaceHeight * 4),
               Image.asset(
                 Assets.images.logoSMKN1Kawali.path,
-                width: screenSize.width * 0.5, // 50% of screen width
+                width: screenSize.width * 0.5,
                 height: logoHeight,
               ),
               SizedBox(height: spaceHeight),
@@ -62,25 +62,25 @@ class _LoginPageState extends State<LoginPage> {
                 label: 'Email Address',
                 showLabel: false,
                 prefixIcon: Padding(
-                  padding: EdgeInsets.all(fieldHeight * 0.2), // 20% of field height
+                  padding: EdgeInsets.all(fieldHeight * 0.2),
                   child: SvgPicture.asset(
                     Assets.icons.email.path,
-                    height: fieldHeight * 0.6, // 60% of field height
+                    height: fieldHeight * 0.6,
                     width: fieldHeight * 0.6,
                   ),
                 ),
               ),
-              SizedBox(height: spaceHeight * 0.4), // 20% of space height
+              SizedBox(height: spaceHeight * 0.4),
               CustomTextField(
                 controller: passwordController,
                 label: 'Password',
                 showLabel: false,
                 obscureText: !isShowPassword,
                 prefixIcon: Padding(
-                  padding: EdgeInsets.all(fieldHeight * 0.2), // 20% of field height
+                  padding: EdgeInsets.all(fieldHeight * 0.2),
                   child: SvgPicture.asset(
                     Assets.icons.password.path,
-                    height: fieldHeight * 0.6, // 60% of field height
+                    height: fieldHeight * 0.6,
                     width: fieldHeight * 0.6,
                   ),
                 ),
@@ -96,17 +96,17 @@ class _LoginPageState extends State<LoginPage> {
                   },
                 ),
               ),
-              SizedBox(height: spaceHeight * 0.1), // 20% of space height
+              SizedBox(height: spaceHeight * 0.1),
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  child: Text('Lupa Password?'),
+                  child: const Text('Lupa Password?'),
                   onPressed: () {
                     context.push(const ForgotPage());
                   },
                 ),
               ),
-              SizedBox(height: spaceHeight * 0.2), // 60% of space height
+              SizedBox(height: spaceHeight * 0.2),
               BlocListener<LoginBloc, LoginState>(
                 listener: (context, state) {
                   state.maybeWhen(
@@ -126,34 +126,35 @@ class _LoginPageState extends State<LoginPage> {
                   );
                 },
                 child: BlocBuilder<LoginBloc, LoginState>(
-                    builder: (context, state) {
-                  return state.maybeWhen(
-                    orElse: () {
-                      return SizedBox(
-                        width: screenSize.width * 0.9, // 80% of screen width
-                        height: buttonHeight,
-                        child: Button.filled(
-                          onPressed: () {
-                            context.read<LoginBloc>().add(
-                                  LoginEvent.login(
-                                    emailController.text,
-                                    passwordController.text,
-                                  ),
-                                );
-                          },
-                          label: 'Sign In',
-                        ),
-                      );
-                    },
-                    loading: () {
-                      return const Center(
-                        child: CircularProgressIndicator(),
-                      );
-                    },
-                  );
-                }),
+                  builder: (context, state) {
+                    return state.maybeWhen(
+                      orElse: () {
+                        return SizedBox(
+                          width: screenSize.width * 0.9,
+                          height: buttonHeight,
+                          child: Button.filled(
+                            onPressed: () {
+                              context.read<LoginBloc>().add(
+                                    LoginEvent.login(
+                                      emailController.text,
+                                      passwordController.text,
+                                    ),
+                                  );
+                            },
+                            label: 'Sign In',
+                          ),
+                        );
+                      },
+                      loading: () {
+                        return const Center(
+                          child: CircularProgressIndicator(),
+                        );
+                      },
+                    );
+                  },
+                ),
               ),
-              SizedBox(height: spaceHeight * 1.2), // 60% of space height
+              SizedBox(height: spaceHeight * 1.2),
               Align(
                 alignment: Alignment.bottomCenter,
                 child: Assets.images.component.image(
