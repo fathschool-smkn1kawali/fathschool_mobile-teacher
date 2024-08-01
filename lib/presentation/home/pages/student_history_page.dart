@@ -1,3 +1,5 @@
+import 'dart:math';
+
 import 'package:fath_school/data/models/response/student_attendance_response_model.dart';
 import 'package:fath_school/presentation/home/bloc/student_attendance/student_attendance_bloc.dart';
 import 'package:flutter/material.dart';
@@ -130,7 +132,6 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                     const SizedBox(height: 45.0),
                     BlocBuilder<StudentAttendanceBloc, StudentAttendanceState>(
                       builder: (context, state) {
-                        print('dataku : $state');
                         return state.maybeWhen(
                           orElse: () {
                             return const SizedBox.shrink();
@@ -145,13 +146,15 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                                     'Tidak ada absensi siswa yang dilakukan pada hari ini.'));
                           },
                           loaded: (data) => Column(
-                            // children: data.map((datum) {
-                            //   final className = datum.datumClass?.first.name?? 'Unknown Class';
-                            //   final hadir = datum.attendance?.status == 'present'? '1' : '0';
-                            //   final izin = datum.attendance?.status == 'izin'? '1' : '0';
-                            //   final tanpaKet = datum.attendance?.status == 'absent'? '1' : '0';
-                            //   return _buildClassTile(className, hadir, izin, tanpaKet, data);
-                            // }).toList(),
+                            children: data
+                                .map((datum) => _buildClassTile(
+                                      datum.courseName ?? '',
+                                      datum.total!.present.toString(),
+                                      datum.total!.permission.toString(),
+                                      datum.total!.absent.toString(),
+                                      datum,
+                                    ))
+                                .toList(),
                           ),
                           error: (message) {
                             return Center(
@@ -220,25 +223,19 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
         children: <Widget>[
           _buildCategoryDetails(
               "Hadir",
-              loadedData.data!
-                  .where((datum) => datum.attendance?.status == 'present')
-                  .toList()),
+              loadedData.students.present),
           _buildCategoryDetails(
               "Izin",
-              loadedData.data!
-                  .where((datum) => datum.attendance?.status == 'izin')
-                  .toList()),
+              loadedData.students.permission),
           _buildCategoryDetails(
               "Tanpa Ket",
-              loadedData.data!
-                  .where((datum) => datum.attendance?.status == 'absent')
-                  .toList()),
+              loadedData.students.absent),
         ],
       ),
     );
   }
 
-  Widget _buildCategoryDetails(String category, List<Datum> students) {
+  Widget _buildCategoryDetails(String category, List<Absent> students) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -249,8 +246,9 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
         ),
         ...students
             .map((datum) => _buildStudentDetails(
-                datum.attendance?.student?.name ?? '',
-                datum.attendance?.student?.id ?? 0))
+                datum.name ?? '',
+                datum.id ?? 0
+                ))
             .toList(),
       ],
     );

@@ -222,5 +222,142 @@ class AttendanceRemoteDatasource {
     } else {
       return const Left('Failed to get student attendance');
     }
+    // return Right(StudentAttendanceResponseModel(
+    //   data: [
+    //     Datum(
+    //       courseName: "Matematika",
+    //       students: Students(
+    //         present: [
+    //           Absent(
+    //             id: 1,
+    //             name: "John Doe",
+    //             email: "john@mail.com",
+    //             absenNumber: 1,
+    //           ),
+    //           Absent(
+    //             id: 5,
+    //             name: "Jenny Doe",
+    //             email: "jenny@mail.com",
+    //             absenNumber: 5,
+    //           )
+    //         ],
+    //         absent: [
+    //           Absent(
+    //             id: 2,
+    //             name: "Jane Doe",
+    //             email: "jane@mail.com",
+    //             absenNumber: 2,
+    //           ),
+    //           Absent(
+    //             id: 6,
+    //             name: "Jim Doe",
+    //             email: "jim@mail.com",
+    //             absenNumber: 6,
+    //           )
+    //         ],
+    //         permission: [
+    //           Absent(
+    //             id: 3,
+    //             name: "Jack Doe",
+    //             email: "jack@mail.com",
+    //             absenNumber: 3,
+    //           ),
+    //           Absent(
+    //             id: 7,
+    //             name: "Jude Doe",
+    //             email: "jude@mail.com",
+    //             absenNumber: 7,
+    //           )
+    //         ],
+    //         sick: [
+    //           Absent(
+    //             id: 4,
+    //             name: "Jill Doe",
+    //             email: "jill@mail.com",
+    //             absenNumber: 4,
+    //           ),
+    //           Absent(
+    //             id: 8,
+    //             name: "Jade Doe",
+    //             email: "jade@mail.com",
+    //             absenNumber: 8,
+    //           )
+    //         ]
+    //       ),
+    //       total: Total(
+    //         present: 2,
+    //         absent: 2,
+    //         permission: 2,
+    //         sick: 2,
+    //       ),
+    //     ),
+    //     Datum(
+    //       courseName: "Bahasa Indonesia",
+    //       students: Students(
+    //         present: [
+    //           Absent(
+    //             id: 9,
+    //             name: "John Doe",
+    //             email: "john@mail.com",
+    //             absenNumber: 1,
+    //           ),
+    //           Absent(
+    //             id: 13,
+    //             name: "Jenny Doe",
+    //             email: "jenny@mail.com",
+    //             absenNumber: 5,
+    //           ),
+    //           Absent(
+    //             id: 11,
+    //             name: "Jenny Doe",
+    //             email: "jenny@mail.com",
+    //             absenNumber: 5,
+    //           ),
+    //           Absent(
+    //             id: 12,
+    //             name: "Jenny Doe",
+    //             email: "jenny@mail.com",
+    //             absenNumber: 5,
+    //           )
+    //         ],
+    //         absent: [],
+    //         permission: [
+    //           Absent(
+    //             id: 10,
+    //             name: "Jack Doe",
+    //             email: "jack@mail.com",
+    //             absenNumber: 3,
+    //           ),
+    //           Absent(
+    //             id: 14,
+    //             name: "Jude Doe",
+    //             email: "jude@mail.com",
+    //             absenNumber: 7,
+    //           ),
+    //           Absent(
+    //             id: 15,
+    //             name: "Jude Doe",
+    //             email: "jude@mail.com",
+    //             absenNumber: 7,
+    //           ),
+    //           Absent(
+    //             id: 16,
+    //             name: "Jude Doe",
+    //             email: "jude@mail.com",
+    //             absenNumber: 7,
+    //           )
+    //         ],
+    //         sick: []
+    //       ),
+    //       total: Total(
+    //         present: 4,
+    //         absent: 0,
+    //         permission: 4,
+    //         sick: 0,
+    //       ),
+    //     )
+    //   ],
+    //   message: 'Success',
+    // ));
   }
 }
