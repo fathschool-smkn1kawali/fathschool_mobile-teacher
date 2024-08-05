@@ -7,6 +7,8 @@ import 'package:fath_school/core/core.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QRInPage extends StatefulWidget {
+  const QRInPage({super.key});
+
   @override
   _QRInPageState createState() => _QRInPageState();
 }
@@ -69,14 +71,14 @@ class _QRInPageState extends State<QRInPage> {
     await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('QR Code Invalid'),
-        content: Text('QR Code is incorrect'),
+        title: const Text('QR Code Invalid'),
+        content: const Text('QR Code is incorrect'),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: Text('OK'),
+            child: const Text('OK'),
           ),
         ],
       ),
@@ -113,7 +115,7 @@ class _QRInPageState extends State<QRInPage> {
               child: SafeArea(
                 child: Scaffold(
                   appBar: AppBar(
-                    title: Text('Masuk'),
+                    title: const Text('Masuk'),
                   ),
                   body: Stack(
                     children: [
@@ -183,7 +185,7 @@ class _QRInPageState extends State<QRInPage> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(
+                                        const Text(
                                           'Absensi Masuk',
                                           style: TextStyle(
                                             color: Colors.white,
@@ -194,22 +196,12 @@ class _QRInPageState extends State<QRInPage> {
                                           lesson.isNotEmpty
                                               ? lesson[0].className.toString()
                                               : 'Loading...',
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             color: Colors.white,
                                           ),
                                         )
                                       ],
                                     ),
-                                    // GestureDetector(
-                                    //   onTap: () {
-                                    //     // Navigate to location page
-                                    //     context.push(LocationPage(
-                                    //       latitude: latitude,
-                                    //       longitude: longitude,
-                                    //     ));
-                                    //   },
-                                    //   child: Icon(Icons.location_on, color: Colors.white, size: 30.0),
-                                    // ),
                                   ],
                                 ),
                               ),
@@ -223,7 +215,7 @@ class _QRInPageState extends State<QRInPage> {
                                       // Reverse camera functionality
                                       _scannerController.switchCamera();
                                     },
-                                    icon: Icon(Icons.flip_camera_android,
+                                    icon: const Icon(Icons.flip_camera_android,
                                         size: 48.0, color: Colors.white),
                                   ),
                                   IconButton(
@@ -231,7 +223,7 @@ class _QRInPageState extends State<QRInPage> {
                                       // Torch functionality
                                       _scannerController.toggleTorch();
                                     },
-                                    icon: Icon(Icons.flash_on,
+                                    icon: const Icon(Icons.flash_on,
                                         size: 48.0, color: Colors.white),
                                   ),
                                 ],
@@ -246,7 +238,125 @@ class _QRInPageState extends State<QRInPage> {
               ),
             );
           },
-          orElse: () => const Center(child: CircularProgressIndicator()),
+          orElse: () => SafeArea(
+            child: Scaffold(
+              appBar: AppBar(
+                title: const Text('Masuk'),
+              ),
+              body: Stack(
+                children: [
+                  Positioned(
+                    top: 0.0,
+                    left: 0.0,
+                    width: size.width,
+                    height: size.height,
+                    child: MobileScanner(
+                      controller: _scannerController,
+                      onDetect: (barcodeCapture) =>
+                          _onDetect(barcodeCapture, ''),
+                    ),
+                  ),
+                  // Overlay box
+                  Positioned(
+                    top: overlayTop,
+                    left: overlayLeft,
+                    child: Container(
+                      width: overlayWidth,
+                      height: overlayHeight,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: Colors.red,
+                          width: 3.0,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 20.0,
+                    left: 40.0,
+                    right: 40.0,
+                    child: Container(
+                      padding: const EdgeInsets.all(10.0),
+                      decoration: BoxDecoration(
+                        color: Colors.blue.withOpacity(0.47),
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      child: const Text(
+                        'Tidak ada jadwal',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 5.0,
+                    left: 0.0,
+                    right: 0.0,
+                    child: Padding(
+                      padding: const EdgeInsets.all(40.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(16.0),
+                            decoration: BoxDecoration(
+                              color: Colors.blue.withOpacity(0.47),
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            child: const Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Absensi Masuk',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    Text(
+                                      'Tidak ada jadwal',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 15.0),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              IconButton(
+                                onPressed: () {
+                                  // Reverse camera functionality
+                                  _scannerController.switchCamera();
+                                },
+                                icon: const Icon(Icons.flip_camera_android,
+                                    size: 48.0, color: Colors.white),
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  // Torch functionality
+                                  _scannerController.toggleTorch();
+                                },
+                                icon: const Icon(Icons.flash_on,
+                                    size: 48.0, color: Colors.white),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         );
       },
     );

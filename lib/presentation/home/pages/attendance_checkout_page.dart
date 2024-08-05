@@ -308,12 +308,12 @@ class _AttendanceCheckoutPageState extends State<AttendanceCheckoutPage> {
     }
   }
 
-    @override
-    void dispose() {
-      _controller?.stopImageStream();
-      _controller?.dispose();
-      super.dispose();
-    }
+  @override
+  void dispose() {
+    _controller?.stopImageStream();
+    _controller?.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {

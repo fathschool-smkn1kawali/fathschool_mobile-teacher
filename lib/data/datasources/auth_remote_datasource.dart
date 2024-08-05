@@ -4,6 +4,7 @@ import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/data/models/response/auth_response_model.dart';
 import 'package:fath_school/data/models/response/forgot_password_response_model.dart';
+import 'package:fath_school/data/models/response/setting_mobile_response_model.dart';
 import 'package:fath_school/data/models/response/student_details_response_model.dart';
 import 'package:fath_school/data/models/response/user_response_model.dart';
 import 'package:http/http.dart' as http;
@@ -208,6 +209,36 @@ class AuthRemoteDatasource {
       }
     } catch (e) {
       return Left('Failed to Update Profile: ${e.toString()}');
+    }
+  }
+
+  Future<Either<String, SettingMobileResponse>> getSettingMobile() async {
+    final authData = await AuthLocalDatasource().getAuthData();
+    final url = Uri.parse('${Variables.baseUrl}/api/mobile-settings');
+    final response = await http.get(
+      url,
+      headers: {
+        'Accept': 'application/json',
+        'Content-Type': 'application/json',
+        'Authorization': 'Bearer ${authData?.token}',
+      },
+    );
+
+    if (response.statusCode == 200) {
+      try {
+        final List<dynamic> jsonResponse = json.decode(response.body);
+        if (jsonResponse.isNotEmpty) {
+          final data = SettingMobileResponse.fromMap(
+              jsonResponse[0] as Map<String, dynamic>);
+          return Right(data);
+        } else {
+          return const Left('No data available');
+        }
+      } catch (e) {
+        return const Left('Failed to parse settings');
+      }
+    } else {
+      return const Left('Failed to get setting mobile');
     }
   }
 }

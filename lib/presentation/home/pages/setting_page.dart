@@ -45,17 +45,17 @@ class _SettingPageState extends State<SettingPage> {
       context: context,
       builder: (BuildContext context) {
         return AlertDialog(
-          title: Text('Ganti Foto Profile'),
-          content: Text('Apakah Anda yakin ingin mengubah gambar profil Anda?'),
+          title: const Text('Ganti Foto Profile'),
+          content: const Text('Apakah Anda yakin ingin mengubah gambar profil Anda?'),
           actions: <Widget>[
             TextButton(
-              child: Text('Batal'),
+              child: const Text('Batal'),
               onPressed: () {
                 Navigator.of(context).pop();
               },
             ),
             TextButton(
-              child: Text('Iya'),
+              child: const Text('Iya'),
               onPressed: () {
                 Navigator.of(context).pop();
                 _changeAvatar();
@@ -77,7 +77,7 @@ class _SettingPageState extends State<SettingPage> {
           backgroundColor: color,
           actions: <Widget>[
             TextButton(
-              child: Text('OK'),
+              child: const Text('OK'),
               onPressed: () {
                 Navigator.of(context).pop();
               },
@@ -283,9 +283,9 @@ class _SettingPageState extends State<SettingPage> {
                                           ),
                                           maxLines: 2,
                                         ),
-                                        Text(
+                                        const Text(
                                           'SMKN 1 KAWALI', // user?.role ?? 'Cashier',
-                                          style: const TextStyle(
+                                          style: TextStyle(
                                             fontSize: 20.0,
                                             color: Color.fromARGB(
                                                 255, 238, 255, 0),

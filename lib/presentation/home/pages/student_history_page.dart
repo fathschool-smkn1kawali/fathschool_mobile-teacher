@@ -136,7 +136,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                           orElse: () {
                             return const SizedBox.shrink();
                           },
-                          initial: () => Center(child: Text('Initial state')),
+                          initial: () => const Center(child: Text('Initial state')),
                           loading: () => const Center(
                             child: CircularProgressIndicator(),
                           ),
@@ -178,14 +178,14 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
       String tanpaKet, loadedData) {
     return Container(
       decoration: BoxDecoration(
-        color: Color(0xffF6F6F6),
+        color: const Color(0xffF6F6F6),
         borderRadius: BorderRadius.circular(10.0),
       ),
       child: ExpansionTile(
         title: Row(
           children: [
             Container(
-              padding: EdgeInsets.all(5.0),
+              padding: const EdgeInsets.all(5.0),
               decoration: BoxDecoration(
                 color: Colors.green,
                 borderRadius: BorderRadius.circular(6.0),
@@ -195,9 +195,9 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(DateFormat('dd').format(DateTime.now()),
-                      style: TextStyle(fontSize: 24, color: Colors.white)),
+                      style: const TextStyle(fontSize: 24, color: Colors.white)),
                   Text(DateFormat('EEE').format(DateTime.now()),
-                      style: TextStyle(fontSize: 16, color: Colors.white)),
+                      style: const TextStyle(fontSize: 16, color: Colors.white)),
                 ],
               ),
             ),
@@ -207,14 +207,14 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(className,
-                      style: TextStyle(
+                      style: const TextStyle(
                           fontSize: 18,
                           color: Colors.black,
                           fontFamily: 'roboto',
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text("Hadir: $hadir Izin: $izin Tanpa Ket: $tanpaKet",
-                      style: TextStyle(fontSize: 14, color: Colors.black)),
+                      style: const TextStyle(fontSize: 14, color: Colors.black)),
                 ],
               ),
             ),
@@ -242,7 +242,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
         Padding(
           padding: const EdgeInsets.all(16.0),
           child: Text(category,
-              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         ),
         ...students
             .map((datum) => _buildStudentDetails(
@@ -274,7 +274,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
           child: Row(
             children: [
               Expanded(
-                child: Text(name, style: TextStyle(fontSize: 16)),
+                child: Text(name, style: const TextStyle(fontSize: 16)),
               ),
             ],
           ),

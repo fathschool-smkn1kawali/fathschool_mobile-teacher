@@ -23,6 +23,7 @@ import 'package:fath_school/presentation/home/bloc/info/info_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrout_attendance/qrout_attendance_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/setting_mobile/setting_mobile_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/student_attendance/student_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/class_info/class_info_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/update_profile/update_profile_bloc.dart';
@@ -57,7 +58,6 @@ void main() async {
   await FirebaseMessangingRemoteDatasource().initialize();
   await initializeDateFormatting('id_ID', null).then((_) => runApp(MyApp()));
 }
-
 
 class MyApp extends StatelessWidget {
   const MyApp({super.key});
@@ -152,8 +152,7 @@ class MyApp extends StatelessWidget {
               GetDetailsPermissionBloc(PermissonRemoteDatasource()),
         ),
         BlocProvider(
-          create: (context) =>
-              InfoBloc(InfoRemoteDatasource()),
+          create: (context) => InfoBloc(InfoRemoteDatasource()),
         ),
         BlocProvider(
           create: (context) =>
@@ -166,6 +165,9 @@ class MyApp extends StatelessWidget {
         BlocProvider(
           create: (context) =>
               GetMobileNotificationBloc(MobileNotificationRemoteDatasource()),
+        ),
+        BlocProvider(
+          create: (context) => SettingMobileBloc(AuthRemoteDatasource()),
         ),
       ],
       child: MaterialApp(

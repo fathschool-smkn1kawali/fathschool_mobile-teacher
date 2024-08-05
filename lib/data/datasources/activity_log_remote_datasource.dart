@@ -1,6 +1,5 @@
 import 'dart:convert';
 
-import 'package:dartz/dartz.dart';
 import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/data/models/response/activitylog_response_model.dart';

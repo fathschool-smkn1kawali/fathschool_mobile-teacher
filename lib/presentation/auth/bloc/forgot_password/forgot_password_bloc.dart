@@ -1,6 +1,5 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
-import 'package:dartz/dartz.dart';
 import 'package:fath_school/data/datasources/auth_remote_datasource.dart';
 import 'package:fath_school/data/models/response/forgot_password_response_model.dart';
 

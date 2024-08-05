@@ -5,7 +5,6 @@ import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/data/models/response/leaves_type_response_model.dart';
 import 'package:fath_school/data/models/response/permission_response_model.dart';
-import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:image_picker/image_picker.dart';
 
@@ -30,9 +29,7 @@ class PermissonRemoteDatasource {
     request.files.add(await http.MultipartFile.fromPath('image', image!.path));
 
     http.StreamedResponse response = await request.send();
-
-    final String body = await response.stream.bytesToString();
-
+    
     if (response.statusCode == 201) {
       return const Right('Permission added successfully');
     } else {

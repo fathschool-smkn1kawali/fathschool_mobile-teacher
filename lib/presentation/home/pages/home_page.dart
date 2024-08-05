@@ -1,11 +1,12 @@
 import 'dart:async';
 
 import 'package:fath_school/core/constants/variables.dart';
+import 'package:fath_school/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/is_qredin/is_qredin_bloc.dart';
+import 'package:fath_school/presentation/home/bloc/setting_mobile/setting_mobile_bloc.dart';
 import 'package:fath_school/presentation/home/pages/info_page.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
-import 'package:flutter/widgets.dart';
 import 'package:fath_school/core/helper/radius_calculate.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/presentation/home/bloc/get_school/get_school_bloc.dart';
@@ -21,7 +22,6 @@ import 'package:fath_school/presentation/home/pages/permission_page.dart';
 import 'package:fath_school/presentation/home/pages/qr_in_page.dart';
 import 'package:fath_school/presentation/home/pages/qr_out_page.dart';
 import 'package:fath_school/presentation/home/pages/register_face_attendance_page.dart';
-import 'package:fath_school/presentation/home/pages/setting_page.dart';
 import 'package:fath_school/presentation/home/pages/student_history_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
@@ -57,6 +57,9 @@ class _HomePageState extends State<HomePage> {
     context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
     context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
     context.read<IsQredinBloc>().add(const IsQredinEvent.isQredin());
+    context
+        .read<SettingMobileBloc>()
+        .add(const SettingMobileEvent.getSettingMobile());
     _requestPermission();
   }
 
@@ -68,7 +71,9 @@ class _HomePageState extends State<HomePage> {
       });
     } catch (e) {
       // Tangani error di sini jika ada masalah dalam mendapatkan authData
-      print('Error fetching auth data: $e');
+      if (kDebugMode) {
+        print('Error fetching auth data: $e');
+      }
       setState(() {
         faceEmbedding = null; // Atur faceEmbedding ke null jika ada kesalahan
       });
@@ -85,7 +90,9 @@ class _HomePageState extends State<HomePage> {
     if (!_serviceEnabled) {
       _serviceEnabled = await location.requestService();
       if (!_serviceEnabled) {
-        print('Location service is disabled.');
+        if (kDebugMode) {
+          print('Location service is disabled.');
+        }
         return;
       }
     }
@@ -138,6 +145,9 @@ class _HomePageState extends State<HomePage> {
     context.read<IsCheckedinBloc>().add(const IsCheckedinEvent.isCheckedIn());
     context.read<GetSchoolBloc>().add(const GetSchoolEvent.getSchool());
     context.read<IsQredinBloc>().add(const IsQredinEvent.isQredin());
+    context
+        .read<SettingMobileBloc>()
+        .add(const SettingMobileEvent.getSettingMobile());
     await _startListeningToPositionStream();
     await _fetchUserName();
     await _requestPermission();
@@ -289,11 +299,12 @@ class _HomePageState extends State<HomePage> {
                             }
                           },
                         ),
-                        BlocBuilder<GetSchoolBloc, GetSchoolState>(
+                        BlocBuilder<SettingMobileBloc, SettingMobileState>(
                           builder: (context, state) {
                             return state.maybeWhen(
-                              success: (data) {
-                                final productionStatus = data.productionStatus;
+                              loaded: (data) {
+                                final productionStatus =
+                                    data.productionVersionTeacher ?? '';
 
                                 if (_role == 'Student' && !_isAlertShown) {
                                   WidgetsBinding.instance
@@ -315,14 +326,13 @@ class _HomePageState extends State<HomePage> {
                                       _isAlertShown = true;
                                     });
                                   });
-                                  return const SizedBox
-                                      .shrink(); // Return an empty widget
+                                  return const SizedBox.shrink();
                                 } else if (productionStatus != 'Alpha' &&
                                     !_isAlertShown) {
                                   WidgetsBinding.instance
                                       .addPostFrameCallback((_) {
                                     showClosableAlert(
-                                        context, data.linkGooglePlay!);
+                                        context, data.googlePlayLinkTeacher!);
                                     setState(() {
                                       _isAlertShown = true;
                                     });
@@ -510,7 +520,9 @@ class _HomePageState extends State<HomePage> {
                                       return;
                                     }
 
-                                    print('jarak radius:  $distanceKm');
+                                    if (kDebugMode) {
+                                      print('jarak radius:  $distanceKm');
+                                    }
 
                                     if (distanceKm > radiusPoint) {
                                       ScaffoldMessenger.of(context)
@@ -577,7 +589,7 @@ class _HomePageState extends State<HomePage> {
                                     ),
                                   );
                                 } else {
-                                  context.push(QRInPage());
+                                  context.push(const QRInPage());
                                 }
                               },
                             );
@@ -616,7 +628,7 @@ class _HomePageState extends State<HomePage> {
                                     ),
                                   );
                                 } else {
-                                  context.push(QROutPage());
+                                  context.push(const QROutPage());
                                 }
                               },
                             );
@@ -727,7 +739,9 @@ class _HomePageState extends State<HomePage> {
                                       return;
                                     }
 
-                                    print('jarak radius:  $distanceKm');
+                                    if (kDebugMode) {
+                                      print('jarak radius:  $distanceKm');
+                                    }
 
                                     if (distanceKm > radiusPoint) {
                                       ScaffoldMessenger.of(context)
@@ -879,13 +893,40 @@ void showMaintenanceAlert(BuildContext context) {
     builder: (BuildContext context) {
       return WillPopScope(
         onWillPop: () async => false,
-        child: const AlertDialog(
-          title: Text('Aplikasi Sedang Dalam Pemeliharaan'),
-          content: Text(
+        child: AlertDialog(
+          title: const Text('Aplikasi Sedang Dalam Pemeliharaan'),
+          content: const Text(
             "Kami sedang melakukan pemeliharaan rutin untuk meningkatkan kualitas layanan kami. Aplikasi ini akan kembali dapat diakses segera setelah pemeliharaan selesai.\n\n"
             "Kami mohon maaf atas ketidaknyamanan ini dan terima kasih atas kesabaran Anda.\n\n"
             "Salam,\nTim Pengembang",
           ),
+          actions: [
+            BlocBuilder<LogoutBloc, LogoutState>(
+              builder: (context, state) {
+                return state.maybeWhen(
+                  orElse: () {
+                    return ElevatedButton(
+                      onPressed: () {
+                        context
+                            .read<LogoutBloc>()
+                            .add(const LogoutEvent.logout());
+                      },
+                      style: ElevatedButton.styleFrom(
+                        foregroundColor: AppColors.white,
+                        backgroundColor: AppColors.red, // Warna teks
+                      ),
+                      child: const Text('Logout'),
+                    );
+                  },
+                  loading: () {
+                    return const Center(
+                      child: CircularProgressIndicator(),
+                    );
+                  },
+                );
+              },
+            ),
+          ],
         ),
       );
     },

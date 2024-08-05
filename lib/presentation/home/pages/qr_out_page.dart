@@ -7,6 +7,8 @@ import 'package:fath_school/core/core.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QROutPage extends StatefulWidget {
+  const QROutPage({super.key});
+
   @override
   _QroutPageState createState() => _QroutPageState();
 }
@@ -69,14 +71,14 @@ class _QroutPageState extends State<QROutPage> {
     await showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        title: Text('QR Code Invalid'),
-        content: Text('QR Code is incorrect'),
+        title: const Text('QR Code Invalid'),
+        content: const Text('QR Code is incorrect'),
         actions: [
           TextButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: Text('OK'),
+            child: const Text('OK'),
           ),
         ],
       ),
@@ -113,7 +115,7 @@ class _QroutPageState extends State<QROutPage> {
               child: SafeArea(
                 child: Scaffold(
                   appBar: AppBar(
-                    title: Text('Keluar'),
+                    title: const Text('Keluar'),
                   ),
                   body: Stack(
                     children: [
@@ -183,7 +185,7 @@ class _QroutPageState extends State<QROutPage> {
                                       crossAxisAlignment:
                                           CrossAxisAlignment.start,
                                       children: [
-                                        Text(
+                                        const Text(
                                           'Absensi Keluar',
                                           style: TextStyle(
                                             color: Colors.white,
@@ -194,22 +196,12 @@ class _QroutPageState extends State<QROutPage> {
                                           lesson.isNotEmpty
                                               ? lesson[0].className.toString()
                                               : 'Loading...',
-                                          style: TextStyle(
+                                          style: const TextStyle(
                                             color: Colors.white,
                                           ),
                                         ),
                                       ],
                                     ),
-                                    // GestureDetector(
-                                    //   onTap: () {
-                                    //     // Navigate to location page
-                                    //     context.push(LocationPage(
-                                    //       latitude: latitude,
-                                    //       longitude: longitude,
-                                    //     ));
-                                    //   },
-                                    //   child: Icon(Icons.location_on, color: Colors.white, size: 30.0),
-                                    // ),
                                   ],
                                 ),
                               ),
@@ -223,7 +215,7 @@ class _QroutPageState extends State<QROutPage> {
                                       // Reverse camera functionality
                                       _scannerController.switchCamera();
                                     },
-                                    icon: Icon(Icons.flip_camera_android,
+                                    icon: const Icon(Icons.flip_camera_android,
                                         size: 48.0, color: Colors.white),
                                   ),
                                   IconButton(
@@ -231,7 +223,7 @@ class _QroutPageState extends State<QROutPage> {
                                       // Torch functionality
                                       _scannerController.toggleTorch();
                                     },
-                                    icon: Icon(Icons.flash_on,
+                                    icon: const Icon(Icons.flash_on,
                                         size: 48.0, color: Colors.white),
                                   ),
                                 ],

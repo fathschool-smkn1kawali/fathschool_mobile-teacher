@@ -1,7 +1,6 @@
 import 'package:fath_school/data/models/response/student_details_response_model.dart';
 import 'package:fath_school/presentation/home/bloc/get_details_student/get_details_student_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:fath_school/core/core.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_svg/svg.dart';
 
@@ -47,13 +46,13 @@ class _StudentInfoPageState extends State<StudentInfoPage> {
               BlocBuilder<GetDetailsStudentBloc, GetDetailsStudentState>(
                 builder: (context, state) {
                   if (state is GetDetailsStudentLoading) {
-                    return Center(child: CircularProgressIndicator());
+                    return const Center(child: CircularProgressIndicator());
                   } else if (state is GetDetailsStudentLoaded) {
                     return _buildUserDetails(state.userdetails, widget.absenNo);
                   } else if (state is GetDetailsStudentError) {
                     return Center(child: Text(state.message));
                   } else {
-                    return Center(child: Text("Unknown state"));
+                    return const Center(child: Text("Unknown state"));
                   }
                 },
               )
@@ -79,7 +78,7 @@ Widget _buildUserDetails(StudentDetailsResponseModel userdetails, int absenNo) {
                     color: Colors.grey.withOpacity(0.25),
                     spreadRadius: 2,
                     blurRadius: 4,
-                    offset: Offset(0, 4))
+                    offset: const Offset(0, 4))
               ]),
           width: double.infinity,
           child: Column(
@@ -102,7 +101,7 @@ Widget _buildUserDetails(StudentDetailsResponseModel userdetails, int absenNo) {
                 ),
               ),
               Padding(
-                padding: EdgeInsetsDirectional.symmetric(
+                padding: const EdgeInsetsDirectional.symmetric(
                     vertical: 20.0, horizontal: 25.0),
                 child: Align(
                   alignment: Alignment.centerLeft,
@@ -116,7 +115,7 @@ Telepon: ${userdetails.phone}
 Nama Ortu/Wali: -
 Telp. Ortu/Wali: -
                                         ''',
-                    style: TextStyle(
+                    style: const TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 20.0,
                         fontWeight: FontWeight.w900,

@@ -1,4 +1,4 @@
-package com.example.fath_school
+package com.fath_school_gtk
 
 import io.flutter.embedding.android.FlutterActivity
 

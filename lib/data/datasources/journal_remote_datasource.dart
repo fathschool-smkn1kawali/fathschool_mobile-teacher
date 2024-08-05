@@ -5,7 +5,6 @@ import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/data/models/response/journal_response_model.dart';
 import 'package:http/http.dart' as http;
-import 'package:image_picker/image_picker.dart';
 
 class JournalRemoteDatasource {
    Future<Either<String, String>> addJournal(

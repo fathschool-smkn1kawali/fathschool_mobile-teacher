@@ -269,9 +269,6 @@ class _RegisterFaceAttendencePageState
                         );
                       },
                       success: (data) {
-                        // AuthLocalDataSource()
-                        //     .reSaveAuthData(responseModel.user!);
-                        // Navigator.pop(context);
                         AuthLocalDatasource().updateAuthData(data);
                         Navigator.of(context).pushAndRemoveUntil(
                           MaterialPageRoute(
