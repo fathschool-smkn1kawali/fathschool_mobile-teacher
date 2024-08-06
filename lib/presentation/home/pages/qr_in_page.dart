@@ -245,15 +245,19 @@ class _QRInPageState extends State<QRInPage> {
               ),
               body: Stack(
                 children: [
+                  // Jika kamera tidak diakses, tampilkan loading indicator
                   Positioned(
                     top: 0.0,
                     left: 0.0,
                     width: size.width,
                     height: size.height,
-                    child: MobileScanner(
-                      controller: _scannerController,
-                      onDetect: (barcodeCapture) =>
-                          _onDetect(barcodeCapture, ''),
+                    child: Container(
+                      color: Colors.black.withOpacity(
+                          0.5), // Menambahkan latar belakang semi-transparan
+                      child: const Center(
+                        child:
+                            CircularProgressIndicator(), // Loading indicator di tengah
+                      ),
                     ),
                   ),
                   // Overlay box
@@ -321,7 +325,7 @@ class _QRInPageState extends State<QRInPage> {
                                       style: TextStyle(
                                         color: Colors.white,
                                       ),
-                                    )
+                                    ),
                                   ],
                                 ),
                               ],
@@ -334,7 +338,7 @@ class _QRInPageState extends State<QRInPage> {
                               IconButton(
                                 onPressed: () {
                                   // Reverse camera functionality
-                                  _scannerController.switchCamera();
+                                  // _scannerController.switchCamera();
                                 },
                                 icon: const Icon(Icons.flip_camera_android,
                                     size: 48.0, color: Colors.white),
@@ -342,7 +346,7 @@ class _QRInPageState extends State<QRInPage> {
                               IconButton(
                                 onPressed: () {
                                   // Torch functionality
-                                  _scannerController.toggleTorch();
+                                  // _scannerController.toggleTorch();
                                 },
                                 icon: const Icon(Icons.flash_on,
                                     size: 48.0, color: Colors.white),

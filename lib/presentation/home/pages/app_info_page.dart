@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:fath_school/core/assets/assets.gen.dart';
 import 'package:fath_school/core/components/components.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class AppInfoPage extends StatefulWidget {
@@ -13,18 +14,28 @@ class AppInfoPage extends StatefulWidget {
 }
 
 class _AppInfoPageState extends State<AppInfoPage> {
+  String? _currentAppVersion;
+
   @override
   void initState() {
     super.initState();
     context
         .read<SettingMobileBloc>()
         .add(const SettingMobileEvent.getSettingMobile());
+    _getAppVersion();
   }
 
   Future<void> _refreshData() async {
     context
         .read<SettingMobileBloc>()
         .add(const SettingMobileEvent.getSettingMobile());
+  }
+
+  Future<void> _getAppVersion() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+    setState(() {
+      _currentAppVersion = packageInfo.version;
+    });
   }
 
   @override
@@ -40,7 +51,6 @@ class _AppInfoPageState extends State<AppInfoPage> {
         ),
         Scaffold(
           appBar: AppBar(
-              // backgroundColor: Colors.transparent,
               title: const Text("Info Aplikasi"),
               backgroundColor: Colors.transparent),
           backgroundColor: Colors.transparent,
@@ -156,6 +166,20 @@ ${data.conclusionApps}
                   ),
                 );
               },
+            ),
+          ),
+        ),
+        Align(
+          alignment: Alignment.bottomCenter,
+          child: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(
+              'Versi Aplikasi: $_currentAppVersion',
+              style: const TextStyle(
+                fontSize: 14.0,
+                fontWeight: FontWeight.w400,
+                color: Colors.black,
+              ),
             ),
           ),
         ),

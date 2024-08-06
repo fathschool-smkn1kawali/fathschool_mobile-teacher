@@ -27,6 +27,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:location/location.dart';
 import 'package:intl/intl.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../../core/core.dart';
@@ -49,6 +50,7 @@ class _HomePageState extends State<HomePage> {
   String? _role = '';
   String? _profilePhotoPath = '';
   bool _isAlertShown = false;
+  String? _currentAppVersion;
 
   @override
   void initState() {
@@ -61,6 +63,7 @@ class _HomePageState extends State<HomePage> {
         .read<SettingMobileBloc>()
         .add(const SettingMobileEvent.getSettingMobile());
     _requestPermission();
+    _getAppVersion();
   }
 
   Future<void> _initializeFaceEmbedding() async {
@@ -151,6 +154,13 @@ class _HomePageState extends State<HomePage> {
     await _startListeningToPositionStream();
     await _fetchUserName();
     await _requestPermission();
+  }
+
+  Future<void> _getAppVersion() async {
+    final packageInfo = await PackageInfo.fromPlatform();
+    setState(() {
+      _currentAppVersion = packageInfo.version;
+    });
   }
 
   @override
@@ -305,17 +315,7 @@ class _HomePageState extends State<HomePage> {
                               loaded: (data) {
                                 final productionStatus =
                                     data.productionVersionTeacher ?? '';
-
-                                if (_role == 'Student' && !_isAlertShown) {
-                                  WidgetsBinding.instance
-                                      .addPostFrameCallback((_) {
-                                    showRoleAlert(context);
-                                    setState(() {
-                                      _isAlertShown = true;
-                                    });
-                                  });
-                                  return const SizedBox.shrink();
-                                }
+                                final appVersion = data.appVersionTeacher ?? '';
 
                                 if (productionStatus == 'Maintenance' &&
                                     !_isAlertShown) {
@@ -327,12 +327,24 @@ class _HomePageState extends State<HomePage> {
                                     });
                                   });
                                   return const SizedBox.shrink();
-                                } else if (productionStatus != 'Alpha' &&
+                                } else if (_currentAppVersion != null &&
+                                    appVersion != _currentAppVersion &&
                                     !_isAlertShown) {
+                                  if (kDebugMode) {
+                                    print(
+                                        'Current App Version: $_currentAppVersion');
+                                  }
+                                  if (kDebugMode) {
+                                    print(
+                                        'App Version from State: $appVersion');
+                                  }
                                   WidgetsBinding.instance
                                       .addPostFrameCallback((_) {
                                     showClosableAlert(
-                                        context, data.googlePlayLinkTeacher!);
+                                        context,
+                                        data.googlePlayLinkTeacher!,
+                                        appVersion,
+                                        _currentAppVersion);
                                     setState(() {
                                       _isAlertShown = true;
                                     });
@@ -860,7 +872,8 @@ Future<void> _launchURL(String urlString) async {
 }
 
 // Fungsi untuk menampilkan alert yang bisa ditutup
-void showClosableAlert(BuildContext context, String url) {
+void showClosableAlert(BuildContext context, String url, String version,
+    String? currentAppVersion) {
   showDialog(
     context: context,
     barrierDismissible: false,
@@ -869,8 +882,10 @@ void showClosableAlert(BuildContext context, String url) {
         onWillPop: () async => false,
         child: AlertDialog(
           title: const Text('Pembaruan Diperlukan'),
-          content: const Text(
-              'Sekarang aplikasi sudah tersedia di Google Play Store, Silahkan unduh.'),
+          content: Text(
+            "Versi terbaru dari aplikasi sudah tersedia (v$version). Saat ini Anda menggunakan versi v$currentAppVersion.\n\n"
+            "Untuk mendapatkan fitur terbaru dan perbaikan, silakan unduh versi terbaru dari aplikasi di Google Play Store.",
+          ),
           actions: <Widget>[
             TextButton(
               child: const Text('Download'),
