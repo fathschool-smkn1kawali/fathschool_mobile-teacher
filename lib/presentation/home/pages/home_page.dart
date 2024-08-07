@@ -626,8 +626,8 @@ class _HomePageState extends State<HomePage> {
                                 if (!isCheckin) {
                                   ScaffoldMessenger.of(context).showSnackBar(
                                     const SnackBar(
-                                      content:
-                                          Text('Anda belum melakukan QR In'),
+                                      content: Text(
+                                          'Anda tidak bisa melakukan QR out'),
                                       backgroundColor: AppColors.red,
                                     ),
                                   );

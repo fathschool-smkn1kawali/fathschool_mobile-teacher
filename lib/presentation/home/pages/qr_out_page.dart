@@ -238,7 +238,129 @@ class _QroutPageState extends State<QROutPage> {
               ),
             );
           },
-          orElse: () => const Center(child: CircularProgressIndicator()),
+          orElse: () => SafeArea(
+            child: Scaffold(
+              appBar: AppBar(
+                title: const Text('Masuk'),
+              ),
+              body: Stack(
+                children: [
+                  // Jika kamera tidak diakses, tampilkan loading indicator
+                  Positioned(
+                    top: 0.0,
+                    left: 0.0,
+                    width: size.width,
+                    height: size.height,
+                    child: Container(
+                      color: Colors.black.withOpacity(
+                          0.5), // Menambahkan latar belakang semi-transparan
+                      child: const Center(
+                        child:
+                            CircularProgressIndicator(), // Loading indicator di tengah
+                      ),
+                    ),
+                  ),
+                  // Overlay box
+                  Positioned(
+                    top: overlayTop,
+                    left: overlayLeft,
+                    child: Container(
+                      width: overlayWidth,
+                      height: overlayHeight,
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: Colors.red,
+                          width: 3.0,
+                        ),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    top: 20.0,
+                    left: 40.0,
+                    right: 40.0,
+                    child: Container(
+                      padding: const EdgeInsets.all(10.0),
+                      decoration: BoxDecoration(
+                        color: Colors.blue.withOpacity(0.47),
+                        borderRadius: BorderRadius.circular(10.0),
+                      ),
+                      child: const Text(
+                        'Tidak ada jadwal',
+                        textAlign: TextAlign.center,
+                        style: TextStyle(color: Colors.white),
+                      ),
+                    ),
+                  ),
+                  Positioned(
+                    bottom: 5.0,
+                    left: 0.0,
+                    right: 0.0,
+                    child: Padding(
+                      padding: const EdgeInsets.all(40.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(16.0),
+                            decoration: BoxDecoration(
+                              color: Colors.blue.withOpacity(0.47),
+                              borderRadius: BorderRadius.circular(10.0),
+                            ),
+                            child: const Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                              children: [
+                                Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      'Absensi Masuk',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                    Text(
+                                      'Tidak ada jadwal',
+                                      style: TextStyle(
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(height: 15.0),
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              IconButton(
+                                onPressed: () {
+                                  // Reverse camera functionality
+                                  // _scannerController.switchCamera();
+                                },
+                                icon: const Icon(Icons.flip_camera_android,
+                                    size: 48.0, color: Colors.white),
+                              ),
+                              IconButton(
+                                onPressed: () {
+                                  // Torch functionality
+                                  // _scannerController.toggleTorch();
+                                },
+                                icon: const Icon(Icons.flash_on,
+                                    size: 48.0, color: Colors.white),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
         );
       },
     );
