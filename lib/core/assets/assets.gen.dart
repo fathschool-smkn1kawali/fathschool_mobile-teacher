@@ -130,6 +130,10 @@ class $AssetsImagesGen {
   AssetGenImage get bgSecond =>
       const AssetGenImage('assets/images/bg_second.png');
 
+  /// File path: assets/images/bg_second.png
+  AssetGenImage get bgUpdate =>
+      const AssetGenImage('assets/images/bg_update.png');
+
   /// File path: assets/images/failed.png
   AssetGenImage get failed => const AssetGenImage('assets/images/failed.png');
 

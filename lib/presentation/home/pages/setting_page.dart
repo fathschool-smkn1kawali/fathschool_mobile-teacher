@@ -46,7 +46,8 @@ class _SettingPageState extends State<SettingPage> {
       builder: (BuildContext context) {
         return AlertDialog(
           title: const Text('Ganti Foto Profile'),
-          content: const Text('Apakah Anda yakin ingin mengubah gambar profil Anda?'),
+          content: const Text(
+              'Apakah Anda yakin ingin mengubah gambar profil Anda?'),
           actions: <Widget>[
             TextButton(
               child: const Text('Batal'),
@@ -107,7 +108,7 @@ class _SettingPageState extends State<SettingPage> {
             padding: const EdgeInsets.symmetric(horizontal: 25.0),
             decoration: BoxDecoration(
               image: DecorationImage(
-                image: Assets.images.bgSecond.provider(),
+                image: Assets.images.bgUpdate.provider(),
                 alignment: Alignment.topCenter,
                 fit: BoxFit.cover,
               ),

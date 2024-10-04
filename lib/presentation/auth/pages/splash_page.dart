@@ -3,9 +3,9 @@ import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/presentation/auth/pages/onboarding_1_page.dart';
 import 'package:fath_school/presentation/home/pages/main_page.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-
-import '../../../core/core.dart';
+import 'package:fath_school/presentation/auth/pages/login_page.dart';
 import 'login_page.dart';
+import '../../../core/core.dart';
 
 class SplashPage extends StatefulWidget {
   const SplashPage({super.key});
@@ -28,12 +28,14 @@ class _SplashPageState extends State<SplashPage> {
     if (isAuth) {
       Future.delayed(
         const Duration(seconds: 2),
-        () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const MainPage())),
+        () => Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const MainPage())),
       );
     } else {
       Future.delayed(
         const Duration(seconds: 2),
-        () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const OnBoarding1Page())),
+        () => Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const LoginPage())),
       );
     }
   }
@@ -45,10 +47,9 @@ class _SplashPageState extends State<SplashPage> {
         width: double.infinity,
         decoration: const BoxDecoration(
             image: DecorationImage(
-              image: AssetImage("assets/images/bg_color.png"),
-              fit: BoxFit.cover,
-              )
-          ),
+          image: AssetImage("assets/images/bg_color.png"),
+          fit: BoxFit.cover,
+        )),
         child: Column(
           children: [
             const Spacer(),
@@ -57,7 +58,7 @@ class _SplashPageState extends State<SplashPage> {
               child: Assets.images.logoSMKN1Kawali.image(),
             ),
             const Spacer(),
-            Assets.images.component.image(height: 70),
+            Assets.images.component.image(height: 85),
             const SpaceHeight(20.0),
           ],
         ),

@@ -185,7 +185,7 @@ class _HomePageState extends State<HomePage> {
               padding: const EdgeInsets.all(16.0),
               decoration: BoxDecoration(
                 image: DecorationImage(
-                  image: Assets.images.bgSecond.provider(),
+                  image: Assets.images.bgUpdate.provider(),
                   alignment: Alignment.topCenter,
                 ),
               ),
@@ -410,6 +410,9 @@ class _HomePageState extends State<HomePage> {
                               orElse: () => 0.0,
                               success: (data) => double.parse(data.radius!),
                             );
+
+                            // menu datang
+
                             return BlocConsumer<IsCheckedinBloc,
                                 IsCheckedinState>(
                               listener: (context, state) {
@@ -785,7 +788,7 @@ class _HomePageState extends State<HomePage> {
 
                                     // context.push(const SettingPage());
                                   },
-                                  label: 'Attendance Using Face ID',
+                                  label: 'Kehadiranr Wajah & GPS',
                                   icon: Assets.icons.attendance.svg(),
                                   color: AppColors.primary,
                                 );
@@ -850,7 +853,7 @@ class _HomePageState extends State<HomePage> {
                               ),
                             );
                           },
-                          label: 'Attendance Using Face ID',
+                          label: 'Kehadiran dengan ID Wajah',
                           icon: Assets.icons.attendance.svg(),
                           color: AppColors.red,
                         ),
