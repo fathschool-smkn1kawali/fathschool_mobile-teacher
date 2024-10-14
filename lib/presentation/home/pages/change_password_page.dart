@@ -6,7 +6,7 @@ import 'package:fath_school/presentation/home/bloc/change_password/change_passwo
 import '../../../core/core.dart'; // Sesuaikan dengan path yang benarimport 'change_password_bloc.dart'; // Import Bloc yang telah Anda buat
 
 class ChangePasswordPage extends StatefulWidget {
-  const ChangePasswordPage({Key? key}) : super(key: key); // Perbaiki parameter key
+  const ChangePasswordPage({super.key}); // Perbaiki parameter key
 
   @override
   State<ChangePasswordPage> createState() => _ChangePasswordPageState();
@@ -136,7 +136,7 @@ class _ChangePasswordPageState extends State<ChangePasswordPage> {
                             ),
                           child: state is ChangePasswordLoading
                               ? const CircularProgressIndicator()
-                              : Text('Ubah'),
+                              : const Text('Ubah'),
                         );
                       },
                     ),

@@ -6,7 +6,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 
 class PermissionListPage extends StatefulWidget {
-  const PermissionListPage({Key? key}) : super(key: key);
+  const PermissionListPage({super.key});
 
   @override
   State<PermissionListPage> createState() => _PermissionListPageState();

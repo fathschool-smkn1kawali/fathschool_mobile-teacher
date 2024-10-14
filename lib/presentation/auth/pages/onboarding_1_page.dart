@@ -39,7 +39,7 @@ class _OnBoarding1PageState extends State<OnBoarding1Page> {
             Padding(
               padding: EdgeInsets.all(horizontalPadding),
               child: Image(
-                image: AssetImage('assets/images/on1.png'),
+                image: const AssetImage('assets/images/on1.png'),
                 height: imageHeight,
               ),
             ),
@@ -63,7 +63,7 @@ Banyak Aplikasi Sekolah Tapi Tidak Terintegrasi ?
                 context.push(const OnBoarding2Page());
               },
               child: Image(
-                image: AssetImage('assets/images/next.png'),
+                image: const AssetImage('assets/images/next.png'),
                 width: buttonSize,
                 height: buttonSize,
               ),

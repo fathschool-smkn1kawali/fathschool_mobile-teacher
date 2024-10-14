@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:fath_school/data/datasources/permisson_remote_datasource.dart';
 import 'package:fath_school/data/models/response/permission_response_model.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
 part 'get_permission_list_event.dart';

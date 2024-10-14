@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
-import 'package:fath_school/presentation/auth/pages/onboarding_1_page.dart';
 import 'package:fath_school/presentation/home/pages/main_page.dart';
-import 'package:shared_preferences/shared_preferences.dart';
 import 'package:fath_school/presentation/auth/pages/login_page.dart';
-import 'login_page.dart';
 import '../../../core/core.dart';
 
 class SplashPage extends StatefulWidget {

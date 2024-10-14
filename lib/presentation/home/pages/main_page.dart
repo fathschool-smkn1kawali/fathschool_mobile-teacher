@@ -1,7 +1,6 @@
 import 'package:fath_school/presentation/home/bloc/get_school/get_school_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/presentation/home/pages/activity_logs_page.dart';
-import 'package:fath_school/presentation/home/pages/history_page.dart';
 import 'package:fath_school/presentation/home/pages/home_page.dart';
 import 'package:fath_school/presentation/home/pages/notification_page.dart';
 import 'package:fath_school/presentation/home/pages/setting_page.dart';

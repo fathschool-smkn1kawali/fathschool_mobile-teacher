@@ -41,7 +41,7 @@ class _OnBoarding4PageState extends State<OnBoarding4Page> {
             Padding(
               padding: EdgeInsets.all(horizontalPadding * 0.2),
               child: Image(
-                image: AssetImage('assets/images/on4.png'),
+                image: const AssetImage('assets/images/on4.png'),
                 height: imageHeight,
               ),
             ),
@@ -73,7 +73,7 @@ SMKS Muhammadiyah 3 Bandung
                       context.push(const OnBoarding3Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/back.png'),
+                      image: const AssetImage('assets/images/back.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),
@@ -83,7 +83,7 @@ SMKS Muhammadiyah 3 Bandung
                       context.push(const LoginPage());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/toLogin.png'),
+                      image: const AssetImage('assets/images/toLogin.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),

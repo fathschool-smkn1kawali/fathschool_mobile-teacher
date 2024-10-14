@@ -48,13 +48,13 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                 BlocBuilder<ClassInfoDetailsBloc, ClassInfoDetailsState>(
                   builder: (context, state) {
                     if (state is ClassInfoDetailsLoading) {
-                      return Center(child: CircularProgressIndicator());
+                      return const Center(child: CircularProgressIndicator());
                     } else if (state is ClassInfoDetailsLoaded) {
                       return _buildClassInfo(state.classInfo);
                     } else if (state is ClassInfoDetailsError) {
                       return Center(child: Text(state.message));
                     } else {
-                      return Center(child: Text("Unknown state"));
+                      return const Center(child: Text("Unknown state"));
                     }
                   },
                 ),
@@ -80,7 +80,7 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                   color: Colors.grey.withOpacity(0.25),
                   spreadRadius: 2,
                   blurRadius: 4,
-                  offset: Offset(0, 4),
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
@@ -92,11 +92,11 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
                   Padding(
-                    padding: EdgeInsetsDirectional.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         vertical: 0.0, horizontal: 15.0),
                     child: Text(
                       classInfo.className,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 56.0,
                         fontWeight: FontWeight.w900,
@@ -105,11 +105,11 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                     ),
                   ),
                   Padding(
-                    padding: EdgeInsetsDirectional.symmetric(
+                    padding: const EdgeInsetsDirectional.symmetric(
                         vertical: 0.0, horizontal: 15.0),
                     child: Text(
                       "Total ${classInfo.users.length} Siswa",
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 16.0,
                         fontWeight: FontWeight.normal,
@@ -135,7 +135,7 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                           color: Colors.grey.withOpacity(0.25),
                           spreadRadius: 2,
                           blurRadius: 4,
-                          offset: Offset(0, 4),
+                          offset: const Offset(0, 4),
                         ),
                       ],
                     ),
@@ -155,11 +155,11 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Padding(
-                            padding: EdgeInsetsDirectional.symmetric(
+                            padding: const EdgeInsetsDirectional.symmetric(
                                 vertical: 0.0, horizontal: 15.0),
                             child: Text(
                               user.userName,
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontFamily: 'roboto',
                                 fontSize: 25.0,
                                 fontWeight: FontWeight.w900,
@@ -168,11 +168,11 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                             ),
                           ),
                           Padding(
-                            padding: EdgeInsetsDirectional.symmetric(
+                            padding: const EdgeInsetsDirectional.symmetric(
                                 vertical: 0.0, horizontal: 15.0),
                             child: Text(
                               "Nomor Absen ${user.absenNumber}",
-                              style: TextStyle(
+                              style: const TextStyle(
                                 fontFamily: 'roboto',
                                 fontSize: 16.0,
                                 fontWeight: FontWeight.normal,
@@ -185,7 +185,7 @@ class _ClassDetailPageState extends State<ClassDetailPage> {
                     ),
                   ),
                 ))
-            .toList(),
+            ,
       ],
     );
   }

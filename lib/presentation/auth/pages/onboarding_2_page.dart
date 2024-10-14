@@ -41,7 +41,7 @@ class _OnBoarding2PageState extends State<OnBoarding2Page> {
             Padding(
               padding: EdgeInsets.all(horizontalPadding),
               child: Image(
-                image: AssetImage('assets/images/on2.png'),
+                image: const AssetImage('assets/images/on2.png'),
                 height: imageHeight,
               ),
             ),
@@ -85,7 +85,7 @@ FathSchool adalah sistem informasi sekolah terintegrasi yang menawarkan solusi l
                       context.push(const OnBoarding1Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/back.png'),
+                      image: const AssetImage('assets/images/back.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),
@@ -95,7 +95,7 @@ FathSchool adalah sistem informasi sekolah terintegrasi yang menawarkan solusi l
                       context.push(const OnBoarding3Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/next.png'),
+                      image: const AssetImage('assets/images/next.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),

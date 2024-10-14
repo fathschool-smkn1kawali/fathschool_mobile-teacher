@@ -12,7 +12,7 @@ class GetListJournalLoading extends GetListJournalState {}
 class GetListJournalLoaded extends GetListJournalState {
   final List<JournalResponseModel> journal;
 
-  GetListJournalLoaded(this.journal);
+  const GetListJournalLoaded(this.journal);
 
   @override
   List<Object?> get props => [journal];
@@ -21,7 +21,7 @@ class GetListJournalLoaded extends GetListJournalState {
 class GetListJournalError extends GetListJournalState {
   final String message;
 
-  GetListJournalError(this.message);
+  const GetListJournalError(this.message);
 
   @override
   List<Object?> get props => [message];

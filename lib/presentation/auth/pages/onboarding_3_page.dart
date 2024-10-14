@@ -40,7 +40,7 @@ class _OnBoarding3PageState extends State<OnBoarding3Page> {
             Padding(
               padding: EdgeInsets.all(horizontalPadding),
               child: Image(
-                image: AssetImage('assets/images/on3.png'),
+                image: const AssetImage('assets/images/on3.png'),
                 height: imageHeight,
               ),
             ),
@@ -70,7 +70,7 @@ Dikembangkan oleh PT. Fath Synergy Group & SMKN 1 Kawali
                       context.push(const OnBoarding2Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/back.png'),
+                      image: const AssetImage('assets/images/back.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),
@@ -80,7 +80,7 @@ Dikembangkan oleh PT. Fath Synergy Group & SMKN 1 Kawali
                       context.push(const OnBoarding4Page());
                     },
                     child: Image(
-                      image: AssetImage('assets/images/next.png'),
+                      image: const AssetImage('assets/images/next.png'),
                       width: buttonSize,
                       height: buttonSize,
                     ),

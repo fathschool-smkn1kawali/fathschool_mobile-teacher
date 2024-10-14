@@ -83,8 +83,8 @@ class _CustomTimePickerState extends State<CustomTimePicker> {
               borderRadius: BorderRadius.circular(16.0),
               borderSide: const BorderSide(color: Colors.grey),
             ),
-            prefixIcon: Padding(
-              padding: const EdgeInsets.all(12.0),
+            prefixIcon: const Padding(
+              padding: EdgeInsets.all(12.0),
               child: Icon(Icons.access_time),
             ),
             hintText: widget.initialTime != null

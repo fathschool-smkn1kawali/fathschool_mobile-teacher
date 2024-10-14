@@ -73,7 +73,7 @@ class _NotificationPageState extends State<NotificationPage> {
                                         color: Colors.grey.withOpacity(0.25),
                                         spreadRadius: 2,
                                         blurRadius: 4,
-                                        offset: Offset(0, 4)
+                                        offset: const Offset(0, 4)
                                       )
                                     ]
                                   ),
@@ -87,12 +87,12 @@ class _NotificationPageState extends State<NotificationPage> {
                                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                         children: [
                                           Padding(
-                                            padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
+                                            padding: const EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
                                             child: Align(
                                               alignment: Alignment.centerLeft,
                                               child: Text(
                                                 '${data[index].sendAt ?? ""} WIB',
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontFamily: 'roboto',
                                                   fontSize: 25.0,
                                                   fontWeight: FontWeight.w900,
@@ -102,12 +102,12 @@ class _NotificationPageState extends State<NotificationPage> {
                                             ),
                                           ),
                                           Padding(
-                                            padding: EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
+                                            padding: const EdgeInsetsDirectional.symmetric(vertical: 0.0, horizontal: 15.0),
                                             child: Align(
                                               alignment: Alignment.centerLeft,
                                               child: Text(
                                                 data[index].title ?? "",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontFamily: 'roboto',
                                                   fontSize: 16.0,
                                                   fontWeight: FontWeight.normal,

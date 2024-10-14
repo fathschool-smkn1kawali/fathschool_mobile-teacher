@@ -1,5 +1,4 @@
 // ignore_for_file: public_member_api_docs, sort_constructors_first
-import 'package:fath_school/presentation/home/pages/home_page.dart';
 import 'package:fath_school/presentation/home/pages/main_page.dart';
 import 'package:flutter/material.dart';
 import 'package:fath_school/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';

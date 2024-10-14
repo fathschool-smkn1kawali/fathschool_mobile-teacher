@@ -1,6 +1,4 @@
-import 'dart:math';
 
-import 'package:fath_school/core/core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:fath_school/data/datasources/journal_remote_datasource.dart';

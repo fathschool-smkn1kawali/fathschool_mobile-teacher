@@ -23,7 +23,7 @@ class HistoryAttendance extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(16.0),
       decoration: BoxDecoration(
-        color: isAttendanceIn ? AppColors.primary : Color.fromARGB(255, 146, 18, 18),
+        color: isAttendanceIn ? AppColors.primary : const Color.fromARGB(255, 146, 18, 18),
         borderRadius: BorderRadius.circular(16.0),
       ),
       child: Column(

@@ -13,7 +13,7 @@ class GetPermissionListLoading extends GetPermissionListState {}
 class GetPermissionListLoaded extends GetPermissionListState {
   final List<PermissionResponseModel> permissions;
 
-  GetPermissionListLoaded(this.permissions);
+  const GetPermissionListLoaded(this.permissions);
 
   @override
   List<Object?> get props => [permissions];
@@ -22,7 +22,7 @@ class GetPermissionListLoaded extends GetPermissionListState {
 class GetPermissionListError extends GetPermissionListState {
   final String message;
 
-  GetPermissionListError(this.message);
+  const GetPermissionListError(this.message);
 
   @override
   List<Object?> get props => [message];

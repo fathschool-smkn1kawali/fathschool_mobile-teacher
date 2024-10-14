@@ -3,7 +3,6 @@ import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendan
 import 'package:fath_school/presentation/home/pages/qr_success_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fath_school/core/core.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QRInPage extends StatefulWidget {

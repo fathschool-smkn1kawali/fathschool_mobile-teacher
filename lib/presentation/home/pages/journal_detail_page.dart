@@ -80,7 +80,7 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                   color: Colors.grey.withOpacity(0.25),
                   spreadRadius: 2,
                   blurRadius: 4,
-                  offset: Offset(0, 4),
+                  offset: const Offset(0, 4),
                 ),
               ],
             ),
@@ -88,13 +88,13 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
             child: Column(
               children: [
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(
+                  padding: const EdgeInsetsDirectional.symmetric(
                       vertical: 20.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       journal.courseName,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 25.0,
                         fontWeight: FontWeight.w900,
@@ -104,14 +104,14 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(
+                  padding: const EdgeInsetsDirectional.symmetric(
                       vertical: 0.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       DateFormat("EEEE, d MMMM yyyy", "id_ID")
                           .format(journal.date),
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 16.0,
                         fontWeight: FontWeight.normal,
@@ -122,13 +122,13 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                 ),
                 const SizedBox(height: 15),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(
+                  padding: const EdgeInsetsDirectional.symmetric(
                       vertical: 0.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       journal.time,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 15.0,
                         fontWeight: FontWeight.normal,
@@ -139,13 +139,13 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                 ),
                 const SizedBox(height: 15),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(
+                  padding: const EdgeInsetsDirectional.symmetric(
                       vertical: 0.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       journal.description,
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 19.0,
                         fontWeight: FontWeight.normal,
@@ -170,13 +170,13 @@ class _JournalDetailPageState extends State<JournalDetailPage> {
                 ),
                 const SizedBox(height: 130),
                 Padding(
-                  padding: EdgeInsetsDirectional.symmetric(
+                  padding: const EdgeInsetsDirectional.symmetric(
                       vertical: 20.0, horizontal: 15.0),
                   child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text(
                       "Security Code: ${journal.securityCode}",
-                      style: TextStyle(
+                      style: const TextStyle(
                         fontFamily: 'roboto',
                         fontSize: 25.0,
                         fontWeight: FontWeight.bold,

@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:equatable/equatable.dart';
 import 'package:fath_school/data/datasources/class_info_remote_datasource.dart';
-import 'package:fath_school/data/models/response/activitylog_response_model.dart';
 import 'package:fath_school/data/models/response/class_info_response_model.dart';
 
 part 'class_info_event.dart';

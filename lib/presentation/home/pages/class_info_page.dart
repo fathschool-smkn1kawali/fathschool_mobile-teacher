@@ -2,7 +2,7 @@ import 'package:fath_school/data/datasources/class_info_remote_datasource.dart';
 import 'package:fath_school/presentation/home/bloc/class_info/class_info_bloc.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:fath_school/core/core.dart'; // Sesuaikan dengan import yang sesuai di aplikasi Anda
+// Sesuaikan dengan import yang sesuai di aplikasi Anda
 import 'package:fath_school/presentation/home/pages/class_detail_page.dart'; // Jika diperlukan
 
 class ClassInfoPage extends StatefulWidget {

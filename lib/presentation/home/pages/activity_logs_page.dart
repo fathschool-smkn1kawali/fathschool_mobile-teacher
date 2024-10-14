@@ -147,7 +147,7 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('Koneksi Terputus'),
+                        const Text('Koneksi Terputus'),
                         const SizedBox(height: 10),
                         ElevatedButton(
                           onPressed: _refresh,
@@ -161,7 +161,7 @@ class _ActivityLogsPageState extends State<ActivityLogsPage> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Text('Tidak ada aktifitas'),
+                        const Text('Tidak ada aktifitas'),
                         const SizedBox(height: 10),
                         ElevatedButton(
                           onPressed: _refresh,

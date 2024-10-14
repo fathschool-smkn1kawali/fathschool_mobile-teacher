@@ -1,7 +1,6 @@
 import 'package:bloc/bloc.dart';
 import 'package:fath_school/data/datasources/journal_remote_datasource.dart';
 import 'package:fath_school/data/models/response/journal_response_model.dart';
-import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:equatable/equatable.dart';
 
 

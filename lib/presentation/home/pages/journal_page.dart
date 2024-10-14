@@ -15,7 +15,7 @@ import 'package:fath_school/core/core.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class JournalPage extends StatefulWidget {
-  const JournalPage({Key? key}) : super(key: key);
+  const JournalPage({super.key});
 
   @override
   _JournalPageState createState() => _JournalPageState();
@@ -150,12 +150,12 @@ class _JournalPageState extends State<JournalPage> {
                         color: Colors.grey,
                         radius: const Radius.circular(18.0),
                         dashPattern: const [8, 5],
-                        child: Center(
+                        child: const Center(
                           child: SizedBox(
                             height: 200.0,
                             child: Column(
                               mainAxisAlignment: MainAxisAlignment.center,
-                              children: const [
+                              children: [
                                 Icon(Icons.image, size: 40),
                                 SizedBox(height: 18.0),
                                 Text('Lampiran'),

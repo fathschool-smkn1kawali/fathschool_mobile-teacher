@@ -1,15 +1,10 @@
-import 'dart:io';
 
 import 'package:camera/camera.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import 'package:fath_school/core/assets/assets.gen.dart';
-import 'package:fath_school/core/components/spaces.dart';
-import 'package:fath_school/core/constants/colors.dart';
 import 'package:fath_school/core/ml/recognition_embedding.dart';
 import 'package:fath_school/core/ml/recognizer.dart';
 import 'package:fath_school/data/datasources/auth_local_datasource.dart';
-import 'package:fath_school/presentation/auth/bloc/logout/logout_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/update_user_register_face/update_user_register_face_bloc.dart';
 import 'package:fath_school/presentation/home/pages/main_page.dart';
 import 'package:fath_school/presentation/home/widgets/face_detector_painter.dart';

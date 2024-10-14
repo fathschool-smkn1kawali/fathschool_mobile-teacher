@@ -19,7 +19,7 @@ class MobileNotificationRemoteDatasource {
       if (response.statusCode == 200) {
         return Right(MobileNotificationResponseModel.fromJson(response.body));
       } else {
-        return Left('Failed to get mobile notification');
+        return const Left('Failed to get mobile notification');
       }
       // return Right(MobileNotificationResponseModel(
       //   status: 'success',

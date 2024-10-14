@@ -56,7 +56,7 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                               color: Colors.grey.withOpacity(0.25),
                               spreadRadius: 2,
                               blurRadius: 4,
-                              offset: Offset(0, 4)
+                              offset: const Offset(0, 4)
                             )
                           ]
                         ),
@@ -86,12 +86,12 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                       return Column(
                                         children: [
                                           Padding(
-                                            padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
+                                            padding: const EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
                                             child: Align(
                                               alignment: Alignment.centerLeft,
                                               child: Text(
                                                 '${data[index].sendAt ?? ""} WIB',
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontFamily: 'roboto',
                                                   fontSize: 25.0,
                                                   fontWeight: FontWeight.w900,
@@ -101,12 +101,12 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                             ),
                                           ),
                                           Padding(
-                                            padding: EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
+                                            padding: const EdgeInsetsDirectional.symmetric(vertical: 10.0, horizontal: 15.0),
                                             child: Align(
                                               alignment: Alignment.centerLeft,
                                               child: Text(
                                                 data[index].title ?? "",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontFamily: 'roboto',
                                                   fontSize: 25.0,
                                                   fontWeight: FontWeight.w900,
@@ -117,12 +117,12 @@ class _NotificationDetailPageState extends State<NotificationDetailPage> {
                                           ),
                                           const SpaceHeight(15),
                                           Padding(
-                                            padding: EdgeInsets.fromLTRB(15, 0, 15, 20),
+                                            padding: const EdgeInsets.fromLTRB(15, 0, 15, 20),
                                             child: Align(
                                               alignment: Alignment.centerLeft,
                                               child: Text(
                                                 data[index].message ?? "",
-                                                style: TextStyle(
+                                                style: const TextStyle(
                                                   fontFamily: 'roboto',
                                                   fontSize: 18.0,
                                                   fontWeight: FontWeight.normal,

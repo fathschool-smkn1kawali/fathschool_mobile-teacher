@@ -69,7 +69,7 @@ class _ForgotPageState extends State<ForgotPage> {
               Align(
                 alignment: Alignment.centerRight,
                 child: TextButton(
-                  child: Text('Sudah Punya Akun?'),
+                  child: const Text('Sudah Punya Akun?'),
                   onPressed: () {
                     context.push(const LoginPage());
                   },

@@ -249,7 +249,7 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                 datum.name ?? '',
                 datum.id ?? 0
                 ))
-            .toList(),
+            ,
       ],
     );
   }
