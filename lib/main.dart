@@ -1,11 +1,9 @@
 import 'package:fath_school/data/datasources/activity_log_remote_datasource.dart';
-import 'package:fath_school/data/datasources/auth_local_datasource.dart';
 import 'package:fath_school/data/datasources/firebase_messanging_remote_datasource.dart';
 import 'package:fath_school/data/datasources/info_remote_datasource.dart';
 import 'package:fath_school/data/datasources/journal_remote_datasource.dart';
 import 'package:fath_school/data/datasources/class_info_remote_datasource.dart';
 import 'package:fath_school/data/datasources/mobile_notification_remote_datasource.dart';
-import 'package:fath_school/data/models/response/info_response_model.dart';
 import 'package:fath_school/presentation/auth/bloc/forgot_password/forgot_password_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/add_journal/add_journal_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/change_password/change_password_bloc.dart';
@@ -40,7 +38,6 @@ import 'package:fath_school/presentation/home/bloc/get_school/get_school_bloc.da
 import 'package:fath_school/presentation/home/bloc/is_checkedin/is_checkedin_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/update_user_register_face/update_user_register_face_bloc.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:http/http.dart' as http;
 import 'package:intl/date_symbol_data_local.dart';
 
 import 'core/core.dart';
@@ -56,7 +53,8 @@ void main() async {
     options: DefaultFirebaseOptions.currentPlatform,
   );
   await FirebaseMessangingRemoteDatasource().initialize();
-  await initializeDateFormatting('id_ID', null).then((_) => runApp(const MyApp()));
+  await initializeDateFormatting('id_ID', null)
+      .then((_) => runApp(const MyApp()));
 }
 
 class MyApp extends StatelessWidget {

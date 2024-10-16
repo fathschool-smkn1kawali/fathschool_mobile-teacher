@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fath_school/presentation/auth/pages/onboarding_1_page.dart';
 import 'package:fath_school/presentation/auth/pages/onboarding_3_page.dart';
-import '../../../core/core.dart';
 
 class OnBoarding2Page extends StatefulWidget {
   const OnBoarding2Page({super.key});
@@ -19,11 +18,14 @@ class _OnBoarding2PageState extends State<OnBoarding2Page> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final double verticalPadding = screenSize.height * 0.07; // 7% of screen height
-    final double horizontalPadding = screenSize.width * 0.1; // 10% of screen width
+    final double verticalPadding =
+        screenSize.height * 0.07; // 7% of screen height
+    final double horizontalPadding =
+        screenSize.width * 0.1; // 10% of screen width
     final double imageHeight = screenSize.height * 0.19; // 40% of screen height
     final double titleFontSize = screenSize.width * 0.08; // 8% of screen width
-    final double descriptionFontSize = screenSize.width * 0.05; // 5% of screen width
+    final double descriptionFontSize =
+        screenSize.width * 0.05; // 5% of screen width
     final double buttonSize = screenSize.width * 0.15; // 15% of screen width
 
     return Scaffold(
@@ -46,7 +48,9 @@ class _OnBoarding2PageState extends State<OnBoarding2Page> {
               ),
             ),
             Padding(
-              padding: EdgeInsets.symmetric(horizontal: horizontalPadding, vertical: verticalPadding * 0.2),
+              padding: EdgeInsets.symmetric(
+                  horizontal: horizontalPadding,
+                  vertical: verticalPadding * 0.2),
               child: Text(
                 '''
 Kenalkan Aplikasi FathSchool

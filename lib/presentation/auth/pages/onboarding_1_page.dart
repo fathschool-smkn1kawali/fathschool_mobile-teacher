@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:fath_school/presentation/auth/pages/onboarding_2_page.dart';
-import '../../../core/core.dart';
 
 class OnBoarding1Page extends StatefulWidget {
   const OnBoarding1Page({super.key});
@@ -18,8 +17,10 @@ class _OnBoarding1PageState extends State<OnBoarding1Page> {
   @override
   Widget build(BuildContext context) {
     final Size screenSize = MediaQuery.of(context).size;
-    final double verticalPadding = screenSize.height * 0.07; // 7% of screen height
-    final double horizontalPadding = screenSize.width * 0.1; // 10% of screen width
+    final double verticalPadding =
+        screenSize.height * 0.07; // 7% of screen height
+    final double horizontalPadding =
+        screenSize.width * 0.1; // 10% of screen width
     final double imageHeight = screenSize.height * 0.4; // 40% of screen height
     final double fontSize = screenSize.width * 0.08; // 8% of screen width
     final double buttonSize = screenSize.width * 0.15; // 15% of screen width
@@ -57,7 +58,8 @@ Banyak Aplikasi Sekolah Tapi Tidak Terintegrasi ?
                 ),
               ),
             ),
-            SizedBox(height: verticalPadding * 0.2), // Adjust the spacing as needed
+            SizedBox(
+                height: verticalPadding * 0.2), // Adjust the spacing as needed
             GestureDetector(
               onTap: () {
                 context.push(const OnBoarding2Page());

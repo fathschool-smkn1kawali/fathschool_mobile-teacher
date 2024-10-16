@@ -5,7 +5,6 @@ import 'package:fath_school/presentation/home/widgets/history_location.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
 // import 'package:calendar_timeline_sbk/calendar_timeline.dart';
-import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:table_calendar/table_calendar.dart';
@@ -20,7 +19,6 @@ class HistoryPage extends StatefulWidget {
 }
 
 class _HistoryPageState extends State<HistoryPage> {
-
   late DateTime _focusedDay;
   late DateTime _selectedDay;
   late CalendarFormat _formattedCalendar;
@@ -38,7 +36,9 @@ class _HistoryPageState extends State<HistoryPage> {
 
   Future<void> _getAttendanceForCurrentDate() async {
     final currentDate = DateFormat('yyyy-MM-dd').format(DateTime.now());
-    context.read<GetAttendanceByDateBloc>().add(GetAttendanceByDateEvent.getAttendanceByDate(currentDate));
+    context
+        .read<GetAttendanceByDateBloc>()
+        .add(GetAttendanceByDateEvent.getAttendanceByDate(currentDate));
   }
 
   Future<void> _refreshData() async {
@@ -58,11 +58,10 @@ class _HistoryPageState extends State<HistoryPage> {
       children: [
         Container(
           decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage("assets/images/bg_color.png"),
-              fit: BoxFit.fill,
-              )
-          ),
+              image: DecorationImage(
+            image: AssetImage("assets/images/bg_color.png"),
+            fit: BoxFit.fill,
+          )),
         ),
         Scaffold(
           appBar: AppBar(
@@ -78,8 +77,8 @@ class _HistoryPageState extends State<HistoryPage> {
                 TableCalendar(
                   locale: 'id',
                   calendarFormat: _formattedCalendar,
-                  focusedDay: _focusedDay, 
-                  firstDay: DateTime(2019, 1, 15), 
+                  focusedDay: _focusedDay,
+                  firstDay: DateTime(2019, 1, 15),
                   lastDay: DateTime.now().add(const Duration(days: 7)),
                   selectedDayPredicate: (day) => isSameDay(_selectedDay, day),
                   onDaySelected: (selectedDay, focusedDay) {
@@ -87,10 +86,12 @@ class _HistoryPageState extends State<HistoryPage> {
                       _selectedDay = selectedDay;
                       _focusedDay = focusedDay;
                     });
-                    final selectedDate = DateFormat('yyyy-MM-dd').format(selectedDay);
+                    final selectedDate =
+                        DateFormat('yyyy-MM-dd').format(selectedDay);
                     context.read<GetAttendanceByDateBloc>().add(
-                      GetAttendanceByDateEvent.getAttendanceByDate(selectedDate),
-                    );
+                          GetAttendanceByDateEvent.getAttendanceByDate(
+                              selectedDate),
+                        );
                   },
                   availableCalendarFormats: const {
                     CalendarFormat.month: 'Bulanan',
@@ -104,13 +105,9 @@ class _HistoryPageState extends State<HistoryPage> {
                   },
                   calendarStyle: const CalendarStyle(
                     selectedDecoration: BoxDecoration(
-                      color: Color(0xff060165),
-                      shape: BoxShape.circle
-                    ),
+                        color: Color(0xff060165), shape: BoxShape.circle),
                     todayDecoration: BoxDecoration(
-                      color: Colors.blueAccent,
-                      shape: BoxShape.circle
-                    ),
+                        color: Colors.blueAccent, shape: BoxShape.circle),
                     weekendTextStyle: TextStyle(
                       color: Colors.redAccent,
                     ),
@@ -150,27 +147,32 @@ class _HistoryPageState extends State<HistoryPage> {
                       ),
                       empty: () {
                         return const Center(
-                            child: Text('Tidak ada absensi yang anda lakukan pada hari ini.'));
+                            child: Text(
+                                'Tidak ada absensi yang anda lakukan pada hari ini.'));
                       },
                       loaded: (attendance) {
                         final latlonIn = attendance.latlonIn;
                         final latlonOut = attendance.latlonOut;
-        
-                        final latlongInParts = latlonIn?.split(',') ?? ['0.0', '0.0'];
+
+                        final latlongInParts =
+                            latlonIn?.split(',') ?? ['0.0', '0.0'];
                         final latitudeIn = double.parse(latlongInParts.first);
                         final longitudeIn = double.parse(latlongInParts.last);
-        
-                        final latlongOutParts = latlonOut?.split(',') ?? ['0.0', '0.0'];
+
+                        final latlongOutParts =
+                            latlonOut?.split(',') ?? ['0.0', '0.0'];
                         final latitudeOut = double.parse(latlongOutParts.first);
                         final longitudeOut = double.parse(latlongOutParts.last);
-        
+
                         return Column(
                           mainAxisAlignment: MainAxisAlignment.start,
                           children: [
                             HistoryAttendance(
                               statusAbsen: 'Datang',
                               // time: attendance.timeIn != null ? _convertToGmt7(attendance.timeIn!) : 'N/A',
-                              time: attendance.timeIn != null ? attendance.timeIn! : 'N/A',
+                              time: attendance.timeIn != null
+                                  ? attendance.timeIn!
+                                  : 'N/A',
                               date: attendance.date.toString(),
                             ),
                             const SpaceHeight(10.0),
@@ -179,13 +181,17 @@ class _HistoryPageState extends State<HistoryPage> {
                                     latitude: latitudeIn,
                                     longitude: longitudeIn,
                                   )
-                                : const Center(child: Text('Anda tidak melakukan absensi datang.')),
+                                : const Center(
+                                    child: Text(
+                                        'Anda tidak melakukan absensi datang.')),
                             const SpaceHeight(25),
                             HistoryAttendance(
                               statusAbsen: 'Pulang',
                               isAttendanceIn: false,
                               // time: attendance.timeOut != null ? _convertToGmt7(attendance.timeOut!) : 'N/A',
-                              time: attendance.timeOut != null ? attendance.timeOut! : 'N/A',
+                              time: attendance.timeOut != null
+                                  ? attendance.timeOut!
+                                  : 'N/A',
                               date: attendance.date.toString(),
                             ),
                             const SpaceHeight(10.0),
@@ -195,7 +201,9 @@ class _HistoryPageState extends State<HistoryPage> {
                                     latitude: latitudeOut,
                                     longitude: longitudeOut,
                                   )
-                                : const Center(child: Text('Anda belum melakukan absensi pulang.')),
+                                : const Center(
+                                    child: Text(
+                                        'Anda belum melakukan absensi pulang.')),
                           ],
                         );
                       },

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:fath_school/presentation/auth/pages/login_page.dart';
 import 'package:fath_school/presentation/auth/pages/onboarding_3_page.dart';
-import '../../../core/core.dart';
 
 class OnBoarding4Page extends StatefulWidget {
   const OnBoarding4Page({super.key});

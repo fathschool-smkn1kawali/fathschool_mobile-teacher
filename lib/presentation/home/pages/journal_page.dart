@@ -6,8 +6,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:intl/intl.dart';
 import 'package:fath_school/core/components/custom_date_picker.dart';
 import 'package:fath_school/core/components/custom_time_picker.dart';
-import 'package:fath_school/core/components/custom_text_field.dart';
-import 'package:fath_school/core/constants/variables.dart';
 import 'package:fath_school/presentation/home/bloc/add_journal/add_journal_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
 import 'package:fath_school/presentation/home/pages/main_page.dart';
@@ -68,7 +66,8 @@ class _JournalPageState extends State<JournalPage> {
   }
 
   String formatTime(TimeOfDay time) {
-    final formattedTime = '${time.hour}:${time.minute.toString().padLeft(2, '0')}:00';
+    final formattedTime =
+        '${time.hour}:${time.minute.toString().padLeft(2, '0')}:00';
     return formattedTime;
   }
 
@@ -235,7 +234,7 @@ class _JournalPageState extends State<JournalPage> {
                             );
                           }
                         },
-                       label: 'Kirim Jurnal',
+                        label: 'Kirim Jurnal',
                       );
                     },
                     loading: () => const Center(

@@ -1,9 +1,6 @@
-import 'dart:math';
-
 import 'package:fath_school/data/models/response/student_attendance_response_model.dart';
 import 'package:fath_school/presentation/home/bloc/student_attendance/student_attendance_bloc.dart';
 import 'package:flutter/material.dart';
-import 'package:fath_school/presentation/home/bloc/get_attendance_by_date/get_attendance_by_date_bloc.dart';
 import 'package:fath_school/presentation/home/pages/student_info_page.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:intl/intl.dart';
@@ -11,8 +8,6 @@ import 'package:timezone/timezone.dart' as tz;
 import 'package:timezone/data/latest.dart' as tz;
 import 'package:intl/date_symbol_data_local.dart';
 import 'package:table_calendar/table_calendar.dart';
-
-import '../../../core/core.dart';
 
 class StudentHistoryPage extends StatefulWidget {
   const StudentHistoryPage({super.key});
@@ -136,7 +131,8 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                           orElse: () {
                             return const SizedBox.shrink();
                           },
-                          initial: () => const Center(child: Text('Initial state')),
+                          initial: () =>
+                              const Center(child: Text('Initial state')),
                           loading: () => const Center(
                             child: CircularProgressIndicator(),
                           ),
@@ -195,9 +191,11 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(DateFormat('dd').format(DateTime.now()),
-                      style: const TextStyle(fontSize: 24, color: Colors.white)),
+                      style:
+                          const TextStyle(fontSize: 24, color: Colors.white)),
                   Text(DateFormat('EEE').format(DateTime.now()),
-                      style: const TextStyle(fontSize: 16, color: Colors.white)),
+                      style:
+                          const TextStyle(fontSize: 16, color: Colors.white)),
                 ],
               ),
             ),
@@ -214,22 +212,17 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
                           fontWeight: FontWeight.w600)),
                   const SizedBox(height: 4),
                   Text("Hadir: $hadir Izin: $izin Tanpa Ket: $tanpaKet",
-                      style: const TextStyle(fontSize: 14, color: Colors.black)),
+                      style:
+                          const TextStyle(fontSize: 14, color: Colors.black)),
                 ],
               ),
             ),
           ],
         ),
         children: <Widget>[
-          _buildCategoryDetails(
-              "Hadir",
-              loadedData.students.present),
-          _buildCategoryDetails(
-              "Izin",
-              loadedData.students.permission),
-          _buildCategoryDetails(
-              "Tanpa Ket",
-              loadedData.students.absent),
+          _buildCategoryDetails("Hadir", loadedData.students.present),
+          _buildCategoryDetails("Izin", loadedData.students.permission),
+          _buildCategoryDetails("Tanpa Ket", loadedData.students.absent),
         ],
       ),
     );
@@ -242,14 +235,11 @@ class _StudentHistoryPageState extends State<StudentHistoryPage> {
         Padding(
           padding: const EdgeInsets.all(16.0),
           child: Text(category,
-              style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              style:
+                  const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
         ),
-        ...students
-            .map((datum) => _buildStudentDetails(
-                datum.name ?? '',
-                datum.id ?? 0
-                ))
-            ,
+        ...students.map(
+            (datum) => _buildStudentDetails(datum.name ?? '', datum.id ?? 0)),
       ],
     );
   }
