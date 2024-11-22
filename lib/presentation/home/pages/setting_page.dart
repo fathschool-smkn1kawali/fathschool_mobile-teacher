@@ -276,7 +276,7 @@ class _SettingPageState extends State<SettingPage> {
                                           maxLines: 2,
                                         ),
                                         Text(
-                                          user?.idReference ?? 'Cashier',
+                                          user?.idReference ?? '-',
                                           style: const TextStyle(
                                             fontSize: 18.0,
                                             color: AppColors.white,
@@ -284,7 +284,7 @@ class _SettingPageState extends State<SettingPage> {
                                           maxLines: 2,
                                         ),
                                         const Text(
-                                          'SMKN 1 KAWALI', // user?.role ?? 'Cashier',
+                                          'SMKN 1 KAWALI', // user?.role ?? '-',
                                           style: TextStyle(
                                             fontSize: 20.0,
                                             color: Color.fromARGB(

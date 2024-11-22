@@ -30,8 +30,10 @@ class AuthRemoteDatasource {
       final data = jsonDecode(response.body);
       final userRole = data['user']['role'];
 
-      if (userRole != 'Teacher') {
-        return const Left('Anda tidak memiliki akses');
+      if (userRole != 'Teacher' &&
+          userRole != 'Administration' &&
+          userRole != 'Tata Usaha') {
+        return Left('Role Anda sebagai "$userRole" tidak memiliki akses');
       }
 
       final authData = AuthResponseModel.fromJson(response.body);

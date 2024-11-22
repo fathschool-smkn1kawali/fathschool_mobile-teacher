@@ -216,7 +216,7 @@ class _HomePageState extends State<HomePage> {
                       const SpaceWidth(12.0),
                       Expanded(
                         child: Text(
-                          'Hello, ${_userName ?? 'Hello, Chopper Sensei'}',
+                          'Hello, ${_userName ?? 'Hello'}',
                           style: const TextStyle(
                             fontSize: 18.0,
                             color: AppColors.white,
@@ -226,12 +226,25 @@ class _HomePageState extends State<HomePage> {
                       ),
                     ],
                   ),
-                  const SpaceHeight(24.0),
+
+                  // Row Hero
+                  const SpaceHeight(25.0),
                   Container(
-                    padding: const EdgeInsets.all(24.0),
+                    padding: const EdgeInsets.all(16.0),
+                    margin: const EdgeInsets.symmetric(
+                        horizontal: 16.0), // Margin kanan dan kiri
                     decoration: BoxDecoration(
-                      color: AppColors.white,
-                      borderRadius: BorderRadius.circular(20.0),
+                      color: const Color.fromARGB(255, 214, 252, 3),
+                      borderRadius: BorderRadius.circular(16.0),
+                      boxShadow: const [
+                        BoxShadow(
+                          color: Color.fromARGB(100, 0, 0, 0), // Warna shadow
+                          offset: Offset(
+                              0, 4), // Posisi shadow (horizontal, vertical)
+                          blurRadius: 6.0, // Jarak kabur shadow
+                          spreadRadius: 1.0, // Penyebaran shadow
+                        ),
+                      ],
                     ),
                     child: Column(
                       children: [
@@ -247,19 +260,21 @@ class _HomePageState extends State<HomePage> {
                           DateFormat("EEEE, d MMMM yyyy", "id_ID")
                               .format(DateTime.now()),
                           style: const TextStyle(
-                            color: AppColors.grey,
+                            color: Color.fromARGB(255, 51, 47, 47),
                             fontSize: 12.0,
                           ),
                         ),
                         const SpaceHeight(18.0),
-                        const Divider(),
-                        const SpaceHeight(30.0),
+                        const Divider(
+                          color: AppColors.primary, //
+                        ),
+                        const SpaceHeight(18.0),
                         Text(
                           DateFormat("EEEE, d MMMM yyyy", "id_ID")
                               .format(DateTime.now()),
                           style: const TextStyle(
                             fontWeight: FontWeight.w600,
-                            color: AppColors.grey,
+                            color: Color.fromARGB(255, 51, 47, 47),
                           ),
                         ),
                         const SpaceHeight(6.0),
@@ -294,15 +309,15 @@ class _HomePageState extends State<HomePage> {
                               return const Text(
                                 'Kamu berada di jangkauan absensi',
                                 style: TextStyle(
-                                  color: AppColors.green,
+                                  color: Color.fromARGB(255, 51, 47, 47),
                                   fontSize: 12.0,
                                 ),
                               );
                             } else {
                               return Text(
-                                'Kamu berada di luar jangkauan absensi sejauh $formattedDistance KM',
+                                'Kamu berada di luar jangkauan sejauh $formattedDistance KM',
                                 style: const TextStyle(
-                                  color: AppColors.grey,
+                                  color: AppColors.primary,
                                   fontSize: 12.0,
                                 ),
                               );
@@ -381,8 +396,9 @@ class _HomePageState extends State<HomePage> {
                         ),
                       ],
                     ),
-                  ),
-                  const SpaceHeight(40.0),
+                  ), // Akhir Hero
+
+                  const SpaceHeight(25.0),
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 16.0),
                     child: GridView(
@@ -788,7 +804,7 @@ class _HomePageState extends State<HomePage> {
 
                                     // context.push(const SettingPage());
                                   },
-                                  label: 'Kehadiranr Wajah & GPS',
+                                  label: 'Kehadiran Wajah & GPS',
                                   icon: Assets.icons.attendance.svg(),
                                   color: AppColors.primary,
                                 );
