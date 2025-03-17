@@ -19,19 +19,23 @@ mixin _$QrinAttendanceEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String classListsId) qrin,
+    required TResult Function(
+            String classListsId, String latitude, String longitude)
+        qrin,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String classListsId)? qrin,
+    TResult? Function(String classListsId, String latitude, String longitude)?
+        qrin,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String classListsId)? qrin,
+    TResult Function(String classListsId, String latitude, String longitude)?
+        qrin,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -113,7 +117,9 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String classListsId) qrin,
+    required TResult Function(
+            String classListsId, String latitude, String longitude)
+        qrin,
   }) {
     return started();
   }
@@ -122,7 +128,8 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String classListsId)? qrin,
+    TResult? Function(String classListsId, String latitude, String longitude)?
+        qrin,
   }) {
     return started?.call();
   }
@@ -131,7 +138,8 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String classListsId)? qrin,
+    TResult Function(String classListsId, String latitude, String longitude)?
+        qrin,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -196,12 +204,13 @@ class __$$QrinImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? classListsId = null,
+    Object? latitude = null,
+    Object? longitude = null,
   }) {
     return _then(_$QrinImpl(
-      null == classListsId
-          ? _value.classListsId
-          : classListsId // ignore: cast_nullable_to_non_nullable
-              as String,
+      null == classListsId ? _value.classListsId : classListsId as String,
+      null == latitude ? _value.latitude : latitude as String,
+      null == longitude ? _value.longitude : longitude as String,
     ));
   }
 }
@@ -209,10 +218,12 @@ class __$$QrinImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$QrinImpl implements _Qrin {
-  const _$QrinImpl(this.classListsId);
+  const _$QrinImpl(this.classListsId, this.latitude, this.longitude);
 
   @override
   final String classListsId;
+  final String latitude;
+  final String longitude;
 
   @override
   String toString() {
@@ -241,29 +252,33 @@ class _$QrinImpl implements _Qrin {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String classListsId) qrin,
+    required TResult Function(
+            String classListsId, String latitude, String longitude)
+        qrin,
   }) {
-    return qrin(classListsId);
+    return qrin(classListsId, latitude, longitude);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String classListsId)? qrin,
+    TResult? Function(String classListsId, String latitude, String longitude)?
+        qrin,
   }) {
-    return qrin?.call(classListsId);
+    return qrin?.call(classListsId, latitude, longitude);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String classListsId)? qrin,
+    TResult Function(String classListsId, String latitude, String longitude)?
+        qrin,
     required TResult orElse(),
   }) {
     if (qrin != null) {
-      return qrin(classListsId);
+      return qrin(classListsId, latitude, longitude);
     }
     return orElse();
   }
@@ -301,9 +316,12 @@ class _$QrinImpl implements _Qrin {
 }
 
 abstract class _Qrin implements QrinAttendanceEvent {
-  const factory _Qrin(final String classListsId) = _$QrinImpl;
+  const factory _Qrin(final String classListsId, final String latitude,
+      final String longitude) = _$QrinImpl;
 
   String get classListsId;
+  String get latitude;
+  String get longitude;
   @JsonKey(ignore: true)
   _$$QrinImplCopyWith<_$QrinImpl> get copyWith =>
       throw _privateConstructorUsedError;

@@ -19,19 +19,23 @@ mixin _$QroutAttendanceEvent {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String classListsId) qrout,
+    required TResult Function(
+            String classListsId, String latitude, String longitude)
+        qrout,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String classListsId)? qrout,
+    TResult? Function(String classListsId, String latitude, String longitude)?
+        qrout,
   }) =>
       throw _privateConstructorUsedError;
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String classListsId)? qrout,
+    TResult Function(String classListsId, String latitude, String longitude)?
+        qrout,
     required TResult orElse(),
   }) =>
       throw _privateConstructorUsedError;
@@ -114,7 +118,9 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String classListsId) qrout,
+    required TResult Function(
+            String classListsId, String latitude, String longitude)
+        qrout,
   }) {
     return started();
   }
@@ -123,7 +129,8 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String classListsId)? qrout,
+    TResult? Function(String classListsId, String latitude, String longitude)?
+        qrout,
   }) {
     return started?.call();
   }
@@ -132,7 +139,8 @@ class _$StartedImpl implements _Started {
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String classListsId)? qrout,
+    TResult Function(String classListsId, String latitude, String longitude)?
+        qrout,
     required TResult orElse(),
   }) {
     if (started != null) {
@@ -198,12 +206,16 @@ class __$$QroutImplCopyWithImpl<$Res>
   @override
   $Res call({
     Object? classListsId = null,
+    Object? latitude = null,
+    Object? longitude = null,
   }) {
     return _then(_$QroutImpl(
       null == classListsId
           ? _value.classListsId
           : classListsId // ignore: cast_nullable_to_non_nullable
               as String,
+      null == latitude ? _value.latitude : latitude as String,
+      null == longitude ? _value.longitude : longitude as String,
     ));
   }
 }
@@ -211,10 +223,12 @@ class __$$QroutImplCopyWithImpl<$Res>
 /// @nodoc
 
 class _$QroutImpl implements _Qrout {
-  const _$QroutImpl(this.classListsId);
+  const _$QroutImpl(this.classListsId, this.latitude, this.longitude);
 
   @override
   final String classListsId;
+  final String latitude;
+  final String longitude;
 
   @override
   String toString() {
@@ -243,29 +257,33 @@ class _$QroutImpl implements _Qrout {
   @optionalTypeArgs
   TResult when<TResult extends Object?>({
     required TResult Function() started,
-    required TResult Function(String classListsId) qrout,
+    required TResult Function(
+            String classListsId, String latitude, String longitude)
+        qrout,
   }) {
-    return qrout(classListsId);
+    return qrout(classListsId, latitude, longitude);
   }
 
   @override
   @optionalTypeArgs
   TResult? whenOrNull<TResult extends Object?>({
     TResult? Function()? started,
-    TResult? Function(String classListsId)? qrout,
+    TResult? Function(String classListsId, String latitude, String longitude)?
+        qrout,
   }) {
-    return qrout?.call(classListsId);
+    return qrout?.call(classListsId, latitude, longitude);
   }
 
   @override
   @optionalTypeArgs
   TResult maybeWhen<TResult extends Object?>({
     TResult Function()? started,
-    TResult Function(String classListsId)? qrout,
+    TResult Function(String classListsId, String latitude, String longitude)?
+        qrout,
     required TResult orElse(),
   }) {
     if (qrout != null) {
-      return qrout(classListsId);
+      return qrout(classListsId, latitude, longitude);
     }
     return orElse();
   }
@@ -303,9 +321,13 @@ class _$QroutImpl implements _Qrout {
 }
 
 abstract class _Qrout implements QroutAttendanceEvent {
-  const factory _Qrout(final String classListsId) = _$QroutImpl;
+  const factory _Qrout(
+          final String classListsId, String latitude, String longitude) =
+      _$QroutImpl;
 
   String get classListsId;
+  String get latitude;
+  String get longitude;
   @JsonKey(ignore: true)
   _$$QroutImplCopyWith<_$QroutImpl> get copyWith =>
       throw _privateConstructorUsedError;

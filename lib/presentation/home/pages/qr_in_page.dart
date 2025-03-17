@@ -1,8 +1,11 @@
+import 'dart:convert';
+
 import 'package:fath_school/presentation/home/bloc/get_lesson/get_lesson_bloc.dart';
 import 'package:fath_school/presentation/home/bloc/qrin_attendance/qrin_attendance_bloc.dart';
 import 'package:fath_school/presentation/home/pages/qr_success_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:location/location.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QRInPage extends StatefulWidget {
@@ -41,7 +44,7 @@ class _QRInPageState extends State<QRInPage> {
             50; // Added padding
       });
 
-      // Check if barcode corners are within overlay bounds
+      // 🔹 Periksa apakah barcode berada dalam area overlay
       bool isWithinOverlay = barcode.corners.every((point) {
         return point.dx >= overlayLeft &&
             point.dx <= overlayLeft + overlayWidth &&
@@ -55,15 +58,66 @@ class _QRInPageState extends State<QRInPage> {
           scannedData = barcode.rawValue ?? 'Unknown data';
         });
 
+        // 🔹 Ambil lokasi pengguna saat scan
+        Location location = Location();
+
+        bool serviceEnabled = await location.serviceEnabled();
+        if (!serviceEnabled) {
+          serviceEnabled = await location.requestService();
+          if (!serviceEnabled) {
+            _showLocationErrorDialog(
+                "GPS harus diaktifkan untuk melakukan absensi.");
+            return;
+          }
+        }
+
+        PermissionStatus permissionGranted = await location.hasPermission();
+        if (permissionGranted == PermissionStatus.denied) {
+          permissionGranted = await location.requestPermission();
+          if (permissionGranted != PermissionStatus.granted) {
+            _showLocationErrorDialog("Izin lokasi diperlukan untuk absensi.");
+            return;
+          }
+        }
+
+        LocationData locationData = await location.getLocation();
+        double latitude = locationData.latitude ?? 0.0;
+        double longitude = locationData.longitude ?? 0.0;
+
+        print("Lokasi pengguna: Lat: $latitude, Lng: $longitude");
+
+        // 🔹 Kirim event ke Bloc jika QR Code sesuai
         if ((scannedData) == qrCodeId) {
-          context
-              .read<QrinAttendanceBloc>()
-              .add(QrinAttendanceEvent.qrin(qrCodeId));
+          context.read<QrinAttendanceBloc>().add(
+                QrinAttendanceEvent.qrin(
+                  qrCodeId,
+                  latitude.toString(),
+                  longitude.toString(),
+                ),
+              );
         } else {
           await _showInvalidQRCodeDialog();
         }
       }
     }
+  }
+
+  void _showLocationErrorDialog(String message) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("Kesalahan Lokasi"),
+          content: Text(message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<void> _showInvalidQRCodeDialog() async {
@@ -125,8 +179,13 @@ class _QRInPageState extends State<QRInPage> {
                         height: size.height,
                         child: MobileScanner(
                           controller: _scannerController,
-                          onDetect: (barcodeCapture) => _onDetect(
-                              barcodeCapture, lesson[0].qrCodeId ?? ''),
+                          onDetect: (barcodeCapture) async {
+                            // Panggil _onDetect dengan lokasi yang diperoleh
+                            _onDetect(
+                              barcodeCapture,
+                              lesson[0].qrCodeId ?? '',
+                            );
+                          },
                         ),
                       ),
                       // Overlay box

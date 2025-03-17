@@ -16,7 +16,11 @@ class QroutAttendanceBloc
   ) : super(const _Initial()) {
     on<_Qrout>((event, emit) async {
       emit(const _Loading());
-      final requestModel = QrInOutRequestModel(qrCodeId: event.classListsId);
+      final requestModel = QrInOutRequestModel(
+        qrCodeId: event.classListsId,
+        latitude: event.latitude,
+        longitude: event.longitude,
+      );
       final result = await datasource.qrout(requestModel);
       result.fold(
         (l) => emit(_Error(l)),

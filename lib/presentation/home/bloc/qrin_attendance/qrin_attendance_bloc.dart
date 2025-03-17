@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:bloc/bloc.dart';
 import 'package:fath_school/data/models/request/qrinout_request_model.dart';
 import 'package:fath_school/data/models/response/qrinout_response_model.dart';
@@ -17,7 +19,10 @@ class QrinAttendanceBloc
   ) : super(const _Initial()) {
     on<_Qrin>((event, emit) async {
       emit(const _Loading());
-      final requestModel = QrInOutRequestModel(qrCodeId: event.classListsId);
+      final requestModel = QrInOutRequestModel(
+          qrCodeId: event.classListsId,
+          latitude: event.latitude,
+          longitude: event.longitude);
       final result = await datasource.qrin(requestModel);
       result.fold(
         (l) => emit(_Error(l)),

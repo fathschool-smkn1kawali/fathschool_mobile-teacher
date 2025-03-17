@@ -3,6 +3,7 @@ import 'package:fath_school/presentation/home/bloc/qrout_attendance/qrout_attend
 import 'package:fath_school/presentation/home/pages/qr_success_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:location/location.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 class QROutPage extends StatefulWidget {
@@ -35,13 +36,13 @@ class _QroutPageState extends State<QROutPage> {
       setState(() {
         overlayLeft = barcode.corners.first.dx;
         overlayTop = barcode.corners.first.dy;
-        overlayWidth = (barcode.corners[2].dx - barcode.corners[0].dx) +
-            50; // Added padding
-        overlayHeight = (barcode.corners[2].dy - barcode.corners[0].dy) +
-            50; // Added padding
+        overlayWidth =
+            (barcode.corners[2].dx - barcode.corners[0].dx) + 50; // Padding
+        overlayHeight =
+            (barcode.corners[2].dy - barcode.corners[0].dy) + 50; // Padding
       });
 
-      // Check if barcode corners are within overlay bounds
+      // Cek apakah barcode ada dalam area overlay
       bool isWithinOverlay = barcode.corners.every((point) {
         return point.dx >= overlayLeft &&
             point.dx <= overlayLeft + overlayWidth &&
@@ -52,18 +53,59 @@ class _QroutPageState extends State<QROutPage> {
       if (isWithinOverlay) {
         setState(() {
           isScanned = true;
-          scannedData = barcode.rawValue ?? 'Unknown data';
+          scannedData = barcode.rawValue?.trim() ?? 'Unknown data';
         });
 
-        if ((scannedData) == qrCodeId) {
-          context
-              .read<QroutAttendanceBloc>()
-              .add(QroutAttendanceEvent.qrout(qrCodeId));
+        // Ambil lokasi pengguna
+        Location location = Location();
+
+        bool serviceEnabled = await location.serviceEnabled();
+        if (!serviceEnabled) {
+          serviceEnabled = await location.requestService();
+          if (!serviceEnabled) {
+            _showLocationErrorDialog(
+                "GPS harus diaktifkan untuk melakukan absensi.");
+            return;
+          }
+        }
+
+        // Dapatkan lokasi pengguna
+        LocationData locationData = await location.getLocation();
+        double latitude = locationData.latitude ?? 0.0;
+        double longitude = locationData.longitude ?? 0.0;
+
+        print("Lokasi pengguna: Lat: $latitude, Lng: $longitude");
+
+        // Validasi QR Code
+        if (scannedData == qrCodeId.trim()) {
+          context.read<QroutAttendanceBloc>().add(QroutAttendanceEvent.qrout(
+                qrCodeId,
+                latitude.toString(),
+                longitude.toString(),
+              ));
         } else {
           await _showInvalidQRCodeDialog();
         }
       }
     }
+  }
+
+  void _showLocationErrorDialog(String message) {
+    showDialog(
+      context: context,
+      builder: (context) {
+        return AlertDialog(
+          title: Text("Kesalahan Lokasi"),
+          content: Text(message),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(context),
+              child: Text("OK"),
+            ),
+          ],
+        );
+      },
+    );
   }
 
   Future<void> _showInvalidQRCodeDialog() async {
