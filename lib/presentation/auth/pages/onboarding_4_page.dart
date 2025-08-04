@@ -69,7 +69,10 @@ SMKS Muhammadiyah 3 Bandung
                 children: [
                   GestureDetector(
                     onTap: () {
-                      context.push(const OnBoarding3Page());
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const OnBoarding3Page()),
+                      );
                     },
                     child: Image(
                       image: const AssetImage('assets/images/back.png'),
@@ -79,7 +82,10 @@ SMKS Muhammadiyah 3 Bandung
                   ),
                   GestureDetector(
                     onTap: () {
-                      context.push(const LoginPage());
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const LoginPage()),
+                      );
                     },
                     child: Image(
                       image: const AssetImage('assets/images/toLogin.png'),

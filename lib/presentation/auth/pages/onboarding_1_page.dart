@@ -62,7 +62,10 @@ Banyak Aplikasi Sekolah Tapi Tidak Terintegrasi ?
                 height: verticalPadding * 0.2), // Adjust the spacing as needed
             GestureDetector(
               onTap: () {
-                context.push(const OnBoarding2Page());
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(builder: (_) => const OnBoarding2Page()),
+                );
               },
               child: Image(
                 image: const AssetImage('assets/images/next.png'),

@@ -174,7 +174,7 @@ class MyApp extends StatelessWidget {
           colorScheme: ColorScheme.fromSeed(seedColor: AppColors.primary),
           dividerTheme:
               DividerThemeData(color: AppColors.light.withOpacity(0.5)),
-          dialogTheme: const DialogTheme(elevation: 0),
+          dialogTheme: const DialogThemeData(elevation: 0),
           textTheme: GoogleFonts.kumbhSansTextTheme(
             Theme.of(context).textTheme,
           ),

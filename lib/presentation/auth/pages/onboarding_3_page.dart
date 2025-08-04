@@ -66,7 +66,10 @@ Dikembangkan oleh PT. Fath Synergy Group & SMKN 1 Kawali
                 children: [
                   GestureDetector(
                     onTap: () {
-                      context.push(const OnBoarding2Page());
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const OnBoarding2Page()),
+                      );
                     },
                     child: Image(
                       image: const AssetImage('assets/images/back.png'),
@@ -76,7 +79,10 @@ Dikembangkan oleh PT. Fath Synergy Group & SMKN 1 Kawali
                   ),
                   GestureDetector(
                     onTap: () {
-                      context.push(const OnBoarding4Page());
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const OnBoarding4Page()),
+                      );
                     },
                     child: Image(
                       image: const AssetImage('assets/images/next.png'),

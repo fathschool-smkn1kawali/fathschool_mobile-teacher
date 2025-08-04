@@ -86,7 +86,10 @@ FathSchool adalah sistem informasi sekolah terintegrasi yang menawarkan solusi l
                 children: [
                   GestureDetector(
                     onTap: () {
-                      context.push(const OnBoarding1Page());
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const OnBoarding1Page()),
+                      );
                     },
                     child: Image(
                       image: const AssetImage('assets/images/back.png'),
@@ -96,7 +99,10 @@ FathSchool adalah sistem informasi sekolah terintegrasi yang menawarkan solusi l
                   ),
                   GestureDetector(
                     onTap: () {
-                      context.push(const OnBoarding3Page());
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (_) => const OnBoarding3Page()),
+                      );
                     },
                     child: Image(
                       image: const AssetImage('assets/images/next.png'),
